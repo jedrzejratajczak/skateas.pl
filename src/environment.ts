@@ -3,10 +3,10 @@ export const MONGODB_HOST = process.env.MONGODB_HOST as string;
 export const MONGODB_PASS = process.env.MONGODB_PASS as string;
 export const MONGODB_USER = process.env.MONGODB_USER as string;
 
-// Brevo
-export const BREVO_API_KEY = process.env.BREVO_API_KEY as string;
-export const BREVO_SENDER_EMAIL = process.env.BREVO_SENDER_EMAIL as string;
-export const BREVO_SENDER_NAME = process.env.BREVO_SENDER_NAME as string;
+// Resend
+export const RESEND_API_KEY = process.env.RESEND_API_KEY as string;
+export const RESEND_SENDER_EMAIL = process.env.RESEND_SENDER_EMAIL as string;
+export const RESEND_SENDER_NAME = process.env.RESEND_SENDER_NAME as string;
 
 // ImgBB
 export const IMGBB_API_KEY = process.env.IMGBB_API_KEY as string;

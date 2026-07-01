@@ -1,7 +1,7 @@
 import {
-  BREVO_API_KEY,
-  BREVO_SENDER_EMAIL,
-  BREVO_SENDER_NAME
+  RESEND_API_KEY,
+  RESEND_SENDER_EMAIL,
+  RESEND_SENDER_NAME
 } from '@/environment';
 
 type Email = {
@@ -55,24 +55,24 @@ const buildHtml = (type: EmailData['type'], data: Record<string, any>) => {
 
 export const emailService = {
   sendEmail: async ({ to, type, data }: EmailData) => {
-    const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+    const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: {
         'accept': 'application/json',
-        'api-key': BREVO_API_KEY,
+        'authorization': `Bearer ${RESEND_API_KEY}`,
         'content-type': 'application/json'
       },
       body: JSON.stringify({
-        sender: { email: BREVO_SENDER_EMAIL, name: BREVO_SENDER_NAME },
-        to: [{ email: to }],
+        from: `${RESEND_SENDER_NAME} <${RESEND_SENDER_EMAIL}>`,
+        to: [to],
         subject: type,
-        htmlContent: buildHtml(type, data)
+        html: buildHtml(type, data)
       })
     });
 
     if (!response.ok) {
       const errorBody = await response.json().catch(() => null);
-      throw { message: 'Brevo API error', status: response.status, details: errorBody };
+      throw { message: 'Resend API error', status: response.status, details: errorBody };
     }
 
     return response.json();
