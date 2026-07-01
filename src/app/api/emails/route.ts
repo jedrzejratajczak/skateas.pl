@@ -1,11 +1,7 @@
 import { verify } from 'hcaptcha';
 import { NextRequest, NextResponse } from 'next/server';
 
-import {
-  RESEND_API_KEY,
-  RESEND_SENDER_EMAIL,
-  RESEND_SENDER_NAME
-} from '@/environment';
+import { RESEND_API_KEY } from '@/environment';
 
 export const POST = async (req: NextRequest) => {
   try {
@@ -29,7 +25,7 @@ export const POST = async (req: NextRequest) => {
         'content-type': 'application/json'
       },
       body: JSON.stringify({
-        from: `${RESEND_SENDER_NAME} <${RESEND_SENDER_EMAIL}>`,
+        from: 'Akademia Skateboardingu <formularz@skateas.pl>',
         to: [destination.email],
         reply_to: data.email,
         subject: 'Formularz skateas.pl',

@@ -1,8 +1,4 @@
-import {
-  RESEND_API_KEY,
-  RESEND_SENDER_EMAIL,
-  RESEND_SENDER_NAME
-} from '@/environment';
+import { RESEND_API_KEY } from '@/environment';
 
 type Email = {
   to: string;
@@ -63,7 +59,7 @@ export const emailService = {
         'content-type': 'application/json'
       },
       body: JSON.stringify({
-        from: `${RESEND_SENDER_NAME} <${RESEND_SENDER_EMAIL}>`,
+        from: 'Akademia Skateboardingu <formularz@skateas.pl>',
         to: [to],
         subject: type,
         html: buildHtml(type, data)
