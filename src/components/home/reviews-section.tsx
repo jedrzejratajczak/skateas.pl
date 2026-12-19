@@ -36,25 +36,19 @@ export function ReviewsSection() {
             >
               <figure
                 className={cn(
-                  'flex h-full flex-col gap-4 rounded-card border-t-2 bg-surface-soft p-6 lg:p-7',
+                  'flex h-full flex-col gap-4 rounded-card border border-t-2 border-line bg-surface-soft p-6 lg:p-7',
                   lead && 'bg-surface-raised',
-                  tone === 'yellow' && 'border-brand-yellow',
-                  tone === 'mint' && 'border-brand-mint',
-                  tone === 'blue' && 'border-brand-blue',
-                  tone === 'lilac' && 'border-brand-lilac'
+                  tone === 'yellow' && 'border-t-brand-yellow',
+                  tone === 'mint' && 'border-t-brand-mint',
+                  tone === 'blue' && 'border-t-brand-blue',
+                  tone === 'lilac' && 'border-t-brand-lilac'
                 )}
               >
                 <div className="flex items-start justify-between">
-                  <p className="flex gap-1 text-brand-yellow">
-                    <span className="sr-only">Ocena 5 na 5</span>
-                    {[1, 2, 3, 4, 5].map(star => (
-                      <StarIcon key={star} className="size-5" />
-                    ))}
-                  </p>
                   <span
                     aria-hidden="true"
                     className={cn(
-                      'font-display text-[4rem] leading-[0.6]',
+                      '-mt-5 font-display text-[4rem] leading-none',
                       tone === 'yellow' && 'text-brand-yellow',
                       tone === 'mint' && 'text-brand-mint',
                       tone === 'blue' && 'text-brand-blue',
@@ -63,6 +57,12 @@ export function ReviewsSection() {
                   >
                     „
                   </span>
+                  <p className="flex gap-1 text-brand-yellow">
+                    <span className="sr-only">Ocena 5 na 5</span>
+                    {[1, 2, 3, 4, 5].map(star => (
+                      <StarIcon key={star} className="size-5" />
+                    ))}
+                  </p>
                 </div>
                 <blockquote
                   className={cn(

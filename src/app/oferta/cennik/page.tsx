@@ -70,7 +70,7 @@ function PriceCard({ card }: { card: PricingCard }) {
       </ul>
       <div className="mt-auto flex flex-col gap-3 pt-2">
         {card.action.type === 'signup' ? (
-          <SignupButton kind={card.action.kind}>
+          <SignupButton kind={card.action.kind} variant="tone" tone={card.tone}>
             {card.action.label}
           </SignupButton>
         ) : (

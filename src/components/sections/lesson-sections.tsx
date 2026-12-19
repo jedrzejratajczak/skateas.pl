@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 import { SignupButton } from '@/components/forms/signup';
 import { PhoneReveal, WhatsAppButton } from '@/components/ui/contact-actions';
@@ -18,13 +19,15 @@ export function ItemCards({
   subtitle,
   tone,
   items,
-  children
+  children,
+  footer
 }: {
   title: string;
   subtitle?: string;
   tone: Tone;
   items: Item[];
   children?: string;
+  footer?: ReactNode;
 }) {
   return (
     <Section className="flex flex-col gap-8 lg:gap-10">
@@ -66,6 +69,7 @@ export function ItemCards({
           </li>
         ))}
       </ul>
+      {footer}
     </Section>
   );
 }

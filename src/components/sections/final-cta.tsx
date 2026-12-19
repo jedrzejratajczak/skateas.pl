@@ -16,10 +16,13 @@ export function FinalCta({ kind }: { kind?: LessonKind }) {
       <Section className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
         <div data-reveal="" className="flex flex-col gap-4">
           <h2 className="font-display text-title lg:text-title-lg">
-            Gotowi na
-            <span className="block ps-5 text-brand-yellow-ink lg:ps-10">
-              pierwsze zajęcia?
-              <ExclamationMarks className="ms-2 inline-block w-10 -translate-y-3 text-brand-yellow-ink/50 lg:w-14" />
+            <span className="text-brand-yellow-ink">Gotowi na</span>
+            <span className="block ps-5 lg:ps-10">
+              pierwsze{' '}
+              <span className="whitespace-nowrap">
+                zajęcia?
+                <ExclamationMarks className="ms-2 inline-block w-10 -translate-y-3 text-brand-yellow-ink/50 lg:w-14" />
+              </span>
             </span>
           </h2>
           <p className="max-w-prose text-body text-ink/80 lg:text-body-lg">

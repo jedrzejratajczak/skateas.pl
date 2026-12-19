@@ -5,7 +5,6 @@ import { OfferHero } from '@/components/sections/offer-hero';
 import { Button } from '@/components/ui/button';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { FacebookIcon, FileIcon, InstagramIcon } from '@/components/ui/icons';
-import { Section } from '@/components/ui/section';
 import { trips as page } from '@/content/events';
 import { offerByKey } from '@/content/offers';
 import { site } from '@/content/site';
@@ -50,32 +49,34 @@ export default function TripsPage() {
         subtitle="działa"
         tone={offer.tone}
         items={page.details}
+        footer={
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <Button
+              href={site.socials.facebook}
+              variant="secondary"
+              icon={<FacebookIcon className="size-5" />}
+            >
+              Terminy na Facebooku
+            </Button>
+            <Button
+              href={site.socials.instagram}
+              variant="secondary"
+              icon={<InstagramIcon className="size-5" />}
+            >
+              Terminy na Instagramie
+            </Button>
+            <Button
+              href={site.documents.tripConsent}
+              variant="secondary"
+              icon={<FileIcon className="size-5" />}
+            >
+              Zgoda na wycieczkę (PDF)
+            </Button>
+          </div>
+        }
       >
         {page.audience}
       </ItemCards>
-      <Section className="flex flex-col gap-4 pt-0 sm:flex-row sm:flex-wrap lg:pt-0">
-        <Button
-          href={site.socials.facebook}
-          variant="secondary"
-          icon={<FacebookIcon className="size-5" />}
-        >
-          Terminy na Facebooku
-        </Button>
-        <Button
-          href={site.socials.instagram}
-          variant="secondary"
-          icon={<InstagramIcon className="size-5" />}
-        >
-          Terminy na Instagramie
-        </Button>
-        <Button
-          href={site.documents.tripConsent}
-          variant="secondary"
-          icon={<FileIcon className="size-5" />}
-        >
-          Zgoda na wycieczkę (PDF)
-        </Button>
-      </Section>
       <ContactSection
         title="Zapytaj"
         subtitle="o wyjazd"
