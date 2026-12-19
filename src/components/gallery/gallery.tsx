@@ -91,6 +91,9 @@ export function Gallery({ photos }: { photos: Picture[] }) {
               className="group/photo block w-full cursor-zoom-in overflow-hidden rounded-panel bg-surface-raised"
             >
               <ViewTransition
+                key={
+                  morphIndex === index && openIndex === null ? 'named' : 'plain'
+                }
                 name={
                   morphIndex === index && openIndex === null
                     ? MORPH_NAME

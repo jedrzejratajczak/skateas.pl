@@ -64,8 +64,9 @@ export function Dialog({
       }}
       className={cn(
         'fixed inset-0 m-0 size-full max-h-none max-w-none bg-black/75 p-0 text-fg backdrop:bg-transparent',
-        variant === 'center' && 'grid place-items-center p-5',
-        variant === 'sheet' && 'grid items-end md:place-items-center md:p-6',
+        variant === 'center' && 'place-items-center p-5 open:grid',
+        variant === 'sheet' &&
+          'items-end open:grid md:place-items-center md:p-6',
         variant === 'fullscreen' && 'bg-black/95'
       )}
     >
