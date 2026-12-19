@@ -1,71 +1,55 @@
-import '@/tailwind';
+import '@/styles/globals.css';
 
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { Inter, Poetsen_One, Roboto } from 'next/font/google';
+import type { ReactNode } from 'react';
 
-import { Footer, Navbar } from '@/home';
+import { Footer } from '@/components/layout/footer';
+import { Navbar } from '@/components/layout/navbar';
+import { StructuredData } from '@/components/layout/structured-data';
+import { site } from '@/content/site';
+import { cn } from '@/lib/cn';
+import { baseOpenGraph } from '@/lib/metadata';
 
-export default function RootLayout({
-  children
-}: {
-  children: React.ReactNode;
-}) {
-  return (
-    <html lang="pl">
-      <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'LocalBusiness',
-              name: 'Akademia Skateboardingu',
-              description:
-                'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu',
-              url: 'https://skateas.pl',
-              telephone: '+48 123 456 789',
-              address: {
-                '@type': 'PostalAddress',
-                addressLocality: 'Wrocław',
-                addressCountry: 'PL'
-              },
-              geo: {
-                '@type': 'GeoCoordinates',
-                latitude: '51.1079',
-                longitude: '17.0385'
-              },
-              openingHours: 'Mo-Su 09:00-18:00',
-              priceRange: '80-200 PLN',
-              areaServed: 'Wrocław',
-              serviceType: 'Zajęcia z deskorolki dla dzieci',
-              keywords:
-                'zajęcia z deskorolki dla dzieci Wrocław, szkoła deskorolki dla dzieci, nauka jazdy na deskorolce dla dzieci, aktywność na świeżym powietrzu'
-            })
-          }}
-        />
-      </head>
-      <body className="bg-[#171717] font-inter">
-        <Navbar />
-        {children}
-        <Footer />
-      </body>
-    </html>
-  );
-}
+const inter = Inter({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-inter-face'
+});
+
+const roboto = Roboto({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-roboto-face'
+});
+
+const poetsenOne = Poetsen_One({
+  weight: '400',
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-poetsen-one-face'
+});
+
+const description =
+  'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu. Zajęcia z deskorolki, nauka jazdy na deskorolce, aktywność na świeżym powietrzu. Zapisz dziecko na zajęcia!';
+
+export const viewport: Viewport = {
+  themeColor: '#171717'
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://skateas.pl'),
+  metadataBase: new URL(site.url),
   title: 'Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
-  description:
-    'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu. Zajęcia z deskorolki, nauka jazdy na deskorolce, aktywność na świeżym powietrzu. Zapisz dziecko na zajęcia!',
+  description,
   keywords:
     'zajęcia z deskorolki dla dzieci Wrocław, szkoła deskorolki dla dzieci, nauka jazdy na deskorolce dla dzieci, aktywność na świeżym powietrzu, skateboard Wrocław',
+  alternates: { canonical: '/' },
   openGraph: {
+    ...baseOpenGraph,
     title: 'Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
     description:
       'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu. Zapisz dziecko na zajęcia z deskorolki!',
-    type: 'website',
-    locale: 'pl_PL',
-    siteName: 'Akademia Skateboardingu'
+    url: '/'
   },
   icons: {
     icon: [
@@ -152,3 +136,30 @@ export const metadata: Metadata = {
     ]
   }
 };
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html
+      lang="pl"
+      className={cn(
+        inter.variable,
+        poetsenOne.variable,
+        roboto.variable,
+        'has-[dialog[open]]:overflow-hidden'
+      )}
+    >
+      <body className="bg-surface font-inter">
+        <StructuredData />
+        <a
+          href="#tresc"
+          className="sr-only z-50 rounded-full bg-brand-yellow px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+        >
+          Przejdź do treści
+        </a>
+        <Navbar />
+        <main id="tresc">{children}</main>
+        <Footer />
+      </body>
+    </html>
+  );
+}
