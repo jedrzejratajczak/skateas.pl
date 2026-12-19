@@ -55,7 +55,7 @@ export function Button(props: LinkProps | ActionProps) {
         tone === 'mint' &&
           'border-brand-mint-strong bg-brand-mint hover:border-brand-mint-deep hover:bg-brand-mint-strong',
         tone === 'lilac' &&
-          'border-brand-lilac-strong bg-brand-lilac hover:border-brand-lilac-deep hover:bg-brand-lilac-strong',
+          'border-brand-lilac-strong bg-brand-lilac hover:border-brand-lilac-deep hover:bg-brand-lilac-strong hover:text-black',
         isAction && 'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
         className
       )}
