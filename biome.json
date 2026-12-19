@@ -6,15 +6,38 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": [
-      "**",
-      "!**/.next",
-      "!**/next-env.d.ts",
-      "!public"
-    ]
+    "includes": ["**", "!**/.next", "!**/out", "!**/next-env.d.ts", "!public"]
   },
   "formatter": {
-    "enabled": false
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 80
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double",
+      "trailingCommas": "none",
+      "arrowParentheses": "asNeeded",
+      "semicolons": "always"
+    }
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": false
+    },
+    "linter": {
+      "enabled": false
+    }
+  },
+  "css": {
+    "parser": {
+      "tailwindDirectives": true
+    }
+  },
+  "tailwind": {
+    "stylesheet": "./src/styles/globals.css"
   },
   "assist": {
     "actions": {
@@ -30,18 +53,35 @@
       "react": "recommended"
     },
     "rules": {
-      "recommended": false,
-      "suspicious": {
-        "noArrayIndexKey": "off"
-      },
-      "security": {
-        "noDangerouslySetInnerHtml": "off"
+      "recommended": true,
+      "nursery": {
+        "useTailwindSortedClasses": {
+          "level": "error",
+          "fix": "safe"
+        }
       }
     }
   },
-  "css": {
-    "parser": {
-      "tailwindDirectives": true
+  "overrides": [
+    {
+      "includes": ["src/app/layout.tsx"],
+      "linter": {
+        "rules": {
+          "security": {
+            "noDangerouslySetInnerHtml": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/styles/globals.css"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noDescendingSpecificity": "off"
+          }
+        }
+      }
     }
-  }
+  ]
 }

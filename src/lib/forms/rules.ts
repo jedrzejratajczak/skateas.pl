@@ -1,0 +1,63 @@
+export type FormValues = Record<string, string>;
+export type Rule = (value: string) => string | undefined;
+export type Schema = Record<string, Rule[]>;
+export type FormErrors = Record<string, string>;
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE = /^[0-9]{9}$/;
+export const MAX_LENGTH = 5000;
+
+export const required =
+  (message: string): Rule =>
+  value =>
+    value.trim() ? undefined : message;
+
+export const matches =
+  (pattern: RegExp, message: string): Rule =>
+  value =>
+    value === '' || pattern.test(value) ? undefined : message;
+
+export const oneOf =
+  (options: readonly string[], message: string): Rule =>
+  value =>
+    value === '' || options.includes(value) ? undefined : message;
+
+export const accepted =
+  (message: string): Rule =>
+  value =>
+    value === 'on' ? undefined : message;
+
+export const maxLength =
+  (limit: number, message: string): Rule =>
+  value =>
+    value.length <= limit ? undefined : message;
+
+export const email = (message: string) => matches(EMAIL, message);
+export const phone = (message: string) => matches(PHONE, message);
+
+export function validate(schema: Schema, values: FormValues): FormErrors {
+  const errors: FormErrors = {};
+  for (const [field, rules] of Object.entries(schema)) {
+    const value = values[field] ?? '';
+    const message = [
+      maxLength(MAX_LENGTH, 'Wpisany tekst jest za długi'),
+      ...rules
+    ]
+      .map(rule => rule(value))
+      .find(Boolean);
+    if (message) {
+      errors[field] = message;
+    }
+  }
+  return errors;
+}
+
+export function readValues(data: unknown, fields: string[]): FormValues {
+  const source = typeof data === 'object' && data !== null ? data : {};
+  const values: FormValues = {};
+  for (const field of fields) {
+    const value = (source as Record<string, unknown>)[field];
+    values[field] = typeof value === 'string' ? value : '';
+  }
+  return values;
+}

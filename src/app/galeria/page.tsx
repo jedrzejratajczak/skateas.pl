@@ -1,76 +1,67 @@
 import Image from 'next/image';
 
-import { SectionContainer } from '@/components/home';
-import { QuestionFormSection, Title } from '@/home';
+import { ContactSection } from '@/components/sections/contact-section';
+import { Section } from '@/components/ui/section';
+import { Title } from '@/components/ui/title';
+import { galleryPhotos } from '@/content/images';
+import { cn } from '@/lib/cn';
+import { pageMetadata } from '@/lib/metadata';
 
-const fotoConfig = [
-  'row-span-2',
-  'aspect-[120/90]',
-  'aspect-[120/90]',
-  'col-span-2 aspect-[260/100]',
-  'aspect-[120/90]',
-  'aspect-[120/90]',
-  'col-span-2 row-span-2 aspect-[120/90]',
-  'aspect-[120/90]',
-  'row-span-2',
-  'aspect-[120/90]',
-  'col-span-2 aspect-[260/100]',
-  'aspect-[120/90]',
-  'aspect-[120/90]',
-  'col-span-2 row-span-2 aspect-[120/90]'
-];
+export const metadata = pageMetadata({
+  path: '/galeria',
+  title: 'Galeria zdjęć z zajęć | Akademia Skateboardingu',
+  description:
+    'Zdjęcia z zajęć, warsztatów, wyjazdów i zawodów Akademii Skateboardingu. Zobacz, jak dzieci uczą się jazdy na deskorolce we Wrocławiu.'
+});
 
-const photos = [
-  '/home/gallery/gallery1.webp',
-  '/home/gallery/gallery2.webp',
-  '/home/gallery/gallery3.webp',
-  '/home/gallery/gallery4.webp',
-  '/home/gallery/gallery5.webp',
-  '/home/gallery/gallery6.webp',
-  '/home/gallery/gallery7.webp',
-  '/home/gallery/gallery8.webp',
-  '/home/gallery/gallery9.webp',
-  '/home/gallery/gallery10.webp',
-  '/home/gallery/gallery11.webp',
-  '/home/gallery/gallery12.webp',
-  '/home/gallery/gallery13.webp',
-  '/home/gallery/gallery14.webp'
-];
-
-export default function Gallery() {
+export default function GalleryPage() {
   return (
     <>
-      <SectionContainer className="m-auto flex max-w-[950px]! flex-col text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
-        <Title title="Galeria" titleClassName="text-[#5EE9D3]" />
+      <Section className="m-auto flex max-w-[950px]! flex-col text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
+        <Title level="h1" title="Galeria" titleClassName="text-brand-mint" />
         <p className="mt-10">
-          Zarzyj do naszej galerii zdjęć, aby zobaczyć niesamowite chwile z
-          życia Akademii Skateboardingu! Znajdziesz tu ujęcia z naszych zajęć,
-          warsztatów, wyjazdów oraz zawodów.
+          Zajrzyj do naszej galerii zdjęć, aby zobaczyć niesamowite chwile
+          z&nbsp;życia Akademii Skateboardingu! Znajdziesz tu ujęcia z naszych
+          zajęć, warsztatów, wyjazdów oraz zawodów.
         </p>
         <p className="mb-10">
           Zobacz, jak nasi uczniowie rozwijają swoje umiejętności, zdobywają
           nowe triki i świetnie się bawią w gronie rówieśników. Każde zdjęcie to
           mała opowieść o pasji, przygodzie i radości z jazdy na deskorolce!
         </p>
-        <div className="grid grid-cols-2 gap-3 sm:gap-5">
-          {photos.map((photo, index) => (
-            <div
-              key={photo}
-              className={`relative bg-[#6FADE2] ${fotoConfig[index]}`}
-            >
-              <Image
-                src={photo}
-                alt=""
-                className="pointer-events-none"
-                fill
-                sizes="100vw"
-                style={{ objectFit: 'cover' }}
-              />
-            </div>
-          ))}
-        </div>
-      </SectionContainer>
-      <QuestionFormSection />
+        <ul className="grid grid-cols-2 gap-3 sm:gap-5">
+          {galleryPhotos.map((photo, index) => {
+            const spansBoth =
+              photo.layout === 'wide' || photo.layout === 'large';
+            return (
+              <li
+                key={photo.src}
+                className={cn(
+                  'relative bg-photo',
+                  photo.layout === 'standard' && 'aspect-[120/90]',
+                  photo.layout === 'tall' && 'row-span-2',
+                  photo.layout === 'wide' && 'col-span-2 aspect-[260/100]',
+                  photo.layout === 'large' &&
+                    'col-span-2 row-span-2 aspect-[120/90]'
+                )}
+              >
+                <Image
+                  src={photo.src}
+                  alt={`Zdjęcie z zajęć akademii ${index + 1}`}
+                  className="pointer-events-none object-cover"
+                  fill
+                  sizes={
+                    spansBoth
+                      ? '(min-width: 950px) 870px, 100vw'
+                      : '(min-width: 950px) 430px, 50vw'
+                  }
+                />
+              </li>
+            );
+          })}
+        </ul>
+      </Section>
+      <ContactSection />
     </>
   );
 }

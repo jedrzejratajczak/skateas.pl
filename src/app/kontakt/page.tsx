@@ -1,30 +1,37 @@
-import type { Metadata } from 'next';
+import {
+  CONTACT_SECTION_ID,
+  ContactSection
+} from '@/components/sections/contact-section';
+import { PhoneReveal } from '@/components/ui/phone-reveal';
+import { NextSectionButton } from '@/components/ui/scroll-button';
+import { Section } from '@/components/ui/section';
+import { Title } from '@/components/ui/title';
+import { site } from '@/content/site';
+import { pageMetadata } from '@/lib/metadata';
 
-import { PhoneNumber, SectionContainer } from '@/components/home';
-import { NextSectionButton, QuestionFormSection, Title } from '@/home';
-
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: '/kontakt',
   title:
     'Kontakt - Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
   description:
     'Skontaktuj się z Akademią Skateboardingu. Zajęcia z deskorolki dla dzieci we Wrocławiu. Zapytaj o terminy, ceny i dostępność miejsc.',
   keywords:
     'kontakt szkoła deskorolki, zajęcia z deskorolki dla dzieci Wrocław, skateboard instruktor kontakt'
-};
+});
 
-export default function Contact() {
+export default function ContactPage() {
   return (
     <>
-      <SectionContainer className="flex flex-col gap-10 text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
-        <Title title="Kontakt" titleClassName="text-[#7DD2FB]" />
+      <Section className="flex flex-col gap-10 text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
+        <Title level="h1" title="Kontakt" titleClassName="text-brand-blue" />
         <div>
           <p className="mb-2">
             Numer konta do przelewu znajdziesz w{' '}
             <a
-              href="/home/docs/regulamin.pdf"
+              href={site.documents.rules}
               rel="noopener noreferrer"
               target="_blank"
-              className="text-[#FBD24D] hover:text-[#FABE24]"
+              className="text-brand-yellow hover:text-brand-yellow-strong"
             >
               regulaminie
             </a>
@@ -33,13 +40,13 @@ export default function Contact() {
           <p>Chcesz o coś zapytać? Potrzebujesz więcej informacji?</p>
           <p>Napisz do mnie na numer telefonu lub przez WhatsApp.</p>
         </div>
-        <PhoneNumber />
+        <PhoneReveal />
         <p>
           Możesz także skontaktować się ze mną za pomocą formularza kontaktowego
         </p>
-        <NextSectionButton sectionId="pytania" />
-      </SectionContainer>
-      <QuestionFormSection />
+        <NextSectionButton target={CONTACT_SECTION_ID} />
+      </Section>
+      <ContactSection />
     </>
   );
 }
