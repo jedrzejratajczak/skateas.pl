@@ -4,114 +4,123 @@ import type { ReactNode } from 'react';
 
 import { CurrentYear } from '@/components/ui/current-year';
 import { FacebookIcon, InstagramIcon } from '@/components/ui/icons';
-import { anchors } from '@/content/anchors';
+import { documents } from '@/content/documents';
 import { offerLinks } from '@/content/navigation';
 import { site, socialLinks } from '@/content/site';
+import { cn } from '@/lib/cn';
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
-    <li className="max-w-fit font-roboto text-xs hover:text-purple-400 lg:text-base">
+    <li>
       {href.endsWith('.pdf') ? (
-        <a href={href} target="_blank" rel="noreferrer noopener">
+        <a
+          href={href}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="inline-flex min-h-11 items-center text-small text-fg-muted transition-colors duration-[120ms] hover:text-brand-yellow lg:min-h-9"
+        >
           {children}
         </a>
       ) : (
-        <Link href={href}>{children}</Link>
+        <Link
+          href={href}
+          className="inline-flex min-h-11 items-center text-small text-fg-muted transition-colors duration-[120ms] hover:text-brand-yellow lg:min-h-9"
+        >
+          {children}
+        </Link>
       )}
     </li>
   );
 }
 
-function FooterHeading({ children }: { children: ReactNode }) {
+function FooterColumn({
+  title,
+  wide = false,
+  children
+}: {
+  title: string;
+  wide?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <h2 className="mb-2 max-w-fit border-b border-amber-300 pb-2 font-poetsen-one text-base lg:text-xl">
-      {children}
-    </h2>
+    <div className={cn(wide && 'col-span-2 lg:col-span-1')}>
+      <h2 className="mb-3 font-display text-body-lg text-fg">{title}</h2>
+      <ul className="flex flex-col">{children}</ul>
+    </div>
   );
 }
 
 export function Footer() {
   return (
-    <footer className="w-full bg-black text-white">
-      <div className="m-auto flex max-w-[2000px] flex-col justify-between gap-5 px-5 py-6 sm:flex-row sm:flex-wrap sm:px-12 md:px-12 lg:px-16">
-        <nav aria-label="Menu w stopce">
-          <FooterHeading>Menu</FooterHeading>
-          <ul className="flex flex-col gap-2">
-            <FooterLink href="/">Strona główna</FooterLink>
-            <li className="max-w-fit font-roboto text-xs lg:text-base">
-              <p>Oferta</p>
-              <ul className="mt-2 flex flex-col gap-2 pl-4">
-                {offerLinks
-                  .filter(link => link.href !== '/oferta/cennik')
-                  .map(link => (
-                    <FooterLink key={link.href} href={link.href}>
-                      {link.name}
-                    </FooterLink>
-                  ))}
-              </ul>
-            </li>
-            <FooterLink href={`/#${anchors.instructor}`}>Instruktor</FooterLink>
-            <FooterLink href={`/#${anchors.reviews}`}>Opinie</FooterLink>
-            <FooterLink href="/galeria">Galeria</FooterLink>
-            <FooterLink href="/kontakt">Kontakt</FooterLink>
-          </ul>
-        </nav>
-        <div className="flex flex-col">
-          <FooterHeading>Dokumenty</FooterHeading>
-          <ul className="flex flex-col gap-2">
-            <FooterLink href={site.documents.privacyPolicy}>
-              Polityka prywatności
-            </FooterLink>
-            <FooterLink href={site.documents.rules}>Regulamin</FooterLink>
-            <FooterLink href={site.documents.participationConsent}>
-              Zgoda na udział w zajęciach
-            </FooterLink>
-            <FooterLink href="/oferta/cennik">Cennik</FooterLink>
-            <FooterLink href={site.documents.tripConsent}>
-              Zgoda na wycieczkę
-            </FooterLink>
-          </ul>
-        </div>
-        <div className="flex w-full flex-col items-end lg:w-fit">
-          <div className="flex items-center gap-2 lg:gap-4">
+    <footer className="bg-footer">
+      <div className="mx-auto grid w-full max-w-page grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-12">
+        <div className="col-span-2 flex flex-col gap-4 lg:col-span-1">
+          <Link
+            href="/"
+            className="group/brand flex items-center gap-3 self-start"
+          >
             <Image
-              src="/home/logo.webp"
+              src="/favicon/android-chrome-192x192.png"
               alt=""
-              width={20}
-              height={20}
-              className="pointer-events-none lg:scale-150"
+              width={36}
+              height={36}
+              className="transition-transform duration-[300ms] ease-standard motion-reduce:transition-none pointer-fine:group-hover/brand:-rotate-12"
             />
-            <p className="py-1 text-end font-poetsen-one text-sm text-white lg:text-xl">
+            <span className="font-display text-card text-fg transition-colors duration-[120ms] group-hover/brand:text-brand-yellow">
               {site.name}
-            </p>
-          </div>
-          <p className="font-roboto text-xs font-semibold text-amber-300 lg:text-sm">
-            Jeździj z nami!
+            </span>
+          </Link>
+          <p className="max-w-xs text-small text-fg-subtle">
+            Szkoła deskorolki dla dzieci we Wrocławiu i w Rawiczu. Jeździj z
+            nami!
           </p>
-          <ul className="flex gap-2 pt-2 lg:gap-4 lg:text-sm">
+          <ul className="-ms-2.5 flex gap-1">
             {socialLinks.map(link => {
               const Icon =
                 link.network === 'facebook' ? FacebookIcon : InstagramIcon;
               return (
-                <li key={link.href} className="hover:text-purple-400">
+                <li key={link.href}>
                   <a
                     href={link.href}
                     aria-label={link.label}
                     target="_blank"
                     rel="noreferrer noopener"
+                    className="grid size-11 place-items-center rounded-full text-fg transition-colors duration-[120ms] hover:bg-fg/10 hover:text-brand-yellow"
                   >
-                    <Icon size={16} className="lg:scale-150" />
+                    <Icon className="size-6" />
                   </a>
                 </li>
               );
             })}
           </ul>
         </div>
+        <FooterColumn title="Oferta">
+          {offerLinks.map(link => (
+            <FooterLink key={link.href} href={link.href}>
+              {link.name}
+            </FooterLink>
+          ))}
+        </FooterColumn>
+        <FooterColumn title="Informacje">
+          <FooterLink href="/oferta/cennik">Cennik</FooterLink>
+          <FooterLink href="/galeria">Galeria</FooterLink>
+          <FooterLink href="/kontakt">Kontakt</FooterLink>
+          <FooterLink href="/dokumenty">Dokumenty</FooterLink>
+          <FooterLink href={site.privacyPolicy}>
+            Polityka prywatności
+          </FooterLink>
+        </FooterColumn>
+        <FooterColumn title="Do pobrania" wide>
+          {documents.map(document => (
+            <FooterLink key={document.href} href={document.href}>
+              {document.title}
+            </FooterLink>
+          ))}
+        </FooterColumn>
       </div>
-      <div className="border-t border-amber-300 px-5 py-2 text-center font-poetsen-one text-xs">
-        <CurrentYear initial={new Date().getFullYear()} /> © Copyright{' '}
-        {site.name}
-      </div>
+      <p className="border-t border-line px-5 py-5 text-center text-small text-fg-subtle">
+        © <CurrentYear initial={new Date().getFullYear()} /> {site.name}
+      </p>
     </footer>
   );
 }

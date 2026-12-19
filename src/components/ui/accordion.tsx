@@ -3,70 +3,47 @@
 import { useId, useState } from 'react';
 
 import { cn } from '@/lib/cn';
-import type { Tone } from '@/lib/tone';
 
-type AccordionProps = { title: string; text: string; tone: Tone };
+import { PlusIcon } from './icons';
 
-export function Accordion({ title, text, tone }: AccordionProps) {
+type AccordionItemProps = { title: string; children: string };
+
+export function AccordionItem({ title, children }: AccordionItemProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
   return (
-    <div className="relative mx-auto md:max-w-[70%] lg:max-w-[60%] xl:max-w-[50%] 2xl:max-w-[900px]">
+    <div className="border-b-2 border-line">
       <h3>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen(current => !current)}
-          className={cn(
-            'flex w-full items-center justify-between border px-5 py-1 font-poetsen-one transition-all duration-100 lg:h-20',
-            tone === 'blue' &&
-              'border-brand-blue-strong bg-brand-blue text-brand-blue-ink',
-            tone === 'lilac' &&
-              'border-brand-lilac-strong bg-brand-lilac text-brand-lilac-ink',
-            tone === 'yellow' &&
-              'border-brand-yellow-strong bg-brand-yellow text-brand-yellow-ink',
-            tone === 'mint' &&
-              'border-brand-mint-strong bg-brand-mint text-brand-mint-ink',
-            !open && 'delay-150',
-            open
-              ? 'rounded-t-[20px] lg:rounded-t-[32px]'
-              : 'rounded-[20px] lg:rounded-[32px]'
-          )}
+          className="group/accordion flex min-h-14 w-full items-center justify-between gap-4 py-4 text-start text-body font-medium text-fg transition-colors duration-[120ms] lg:text-body-lg pointer-fine:hover:bg-surface-soft/50"
         >
-          <span className="text-base lg:text-xl">{title}</span>
-          <span
-            aria-hidden="true"
-            className={cn(
-              'relative bottom-px text-4xl text-transparent lg:text-5xl',
-              tone === 'blue' &&
-                '[-webkit-text-stroke:3px_var(--color-brand-blue-ink)]',
-              tone === 'lilac' &&
-                '[-webkit-text-stroke:3px_var(--color-brand-lilac-ink)]',
-              tone === 'yellow' &&
-                '[-webkit-text-stroke:3px_var(--color-brand-yellow-ink)]',
-              tone === 'mint' &&
-                '[-webkit-text-stroke:3px_var(--color-brand-mint-ink)]'
-            )}
-          >
-            {open ? '-' : '+'}
+          {title}
+          <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-brand-yellow transition-colors duration-[120ms] group-hover/accordion:border-brand-yellow">
+            <PlusIcon
+              className={cn(
+                'size-5 transition-transform duration-[220ms] ease-standard motion-reduce:transition-none',
+                open && 'rotate-45'
+              )}
+            />
           </span>
         </button>
       </h3>
       <div
         id={panelId}
         inert={!open}
-        className={cn(
-          'overflow-hidden rounded-b-[20px] text-white transition-all lg:rounded-b-[32px] lg:text-xl',
-          tone === 'blue' && 'border-brand-blue-strong',
-          tone === 'lilac' && 'border-brand-lilac-strong',
-          tone === 'yellow' && 'border-brand-yellow-strong',
-          tone === 'mint' && 'border-brand-mint-strong',
-          open ? 'max-h-[450px] border px-4 py-3 delay-100' : 'max-h-0'
-        )}
+        data-open={open}
+        className="accordion-panel"
       >
-        {text}
+        <div className="overflow-hidden">
+          <p className="max-w-prose pe-12 pb-5 text-body text-fg-muted">
+            {children}
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -1,21 +1,20 @@
 import '@/styles/globals.css';
 
 import type { Metadata, Viewport } from 'next';
-import { Inter, Poetsen_One, Roboto } from 'next/font/google';
+import { Barlow_Condensed, Caveat, Roboto } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { PdfViewerProvider } from '@/components/documents/pdf-viewer';
+import { SignupProvider } from '@/components/forms/signup';
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
+import { PageTransition } from '@/components/layout/page-transition';
+import { SmoothWheel } from '@/components/layout/smooth-wheel';
+import { StickyCta } from '@/components/layout/sticky-cta';
 import { StructuredData } from '@/components/layout/structured-data';
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
 import { baseOpenGraph } from '@/lib/metadata';
-
-const inter = Inter({
-  subsets: ['latin', 'latin-ext'],
-  display: 'swap',
-  variable: '--font-inter-face'
-});
 
 const roboto = Roboto({
   subsets: ['latin', 'latin-ext'],
@@ -23,32 +22,37 @@ const roboto = Roboto({
   variable: '--font-roboto-face'
 });
 
-const poetsenOne = Poetsen_One({
-  weight: '400',
+const barlowCondensed = Barlow_Condensed({
+  weight: ['700', '800'],
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  variable: '--font-poetsen-one-face'
+  variable: '--font-barlow-condensed-face'
+});
+
+const caveat = Caveat({
+  weight: '700',
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-caveat-face'
 });
 
 const description =
-  'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu. Zajęcia z deskorolki, nauka jazdy na deskorolce, aktywność na świeżym powietrzu. Zapisz dziecko na zajęcia!';
+  'Zajęcia z deskorolki dla dzieci we Wrocławiu i w Rawiczu z certyfikowanym instruktorem. Grupy 300 zł miesięcznie, lekcje 120 zł. Sprzęt w cenie.';
 
 export const viewport: Viewport = {
-  themeColor: '#171717'
+  themeColor: '#111214'
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: 'Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
+  title: 'Zajęcia z deskorolki dla dzieci: Wrocław i Rawicz',
   description,
-  keywords:
-    'zajęcia z deskorolki dla dzieci Wrocław, szkoła deskorolki dla dzieci, nauka jazdy na deskorolce dla dzieci, aktywność na świeżym powietrzu, skateboard Wrocław',
   alternates: { canonical: '/' },
+  twitter: { card: 'summary_large_image' },
   openGraph: {
     ...baseOpenGraph,
-    title: 'Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
-    description:
-      'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu. Zapisz dziecko na zajęcia z deskorolki!',
+    title: 'Zajęcia z deskorolki dla dzieci: Wrocław i Rawicz',
+    description,
     url: '/'
   },
   icons: {
@@ -56,8 +60,7 @@ export const metadata: Metadata = {
       {
         rel: 'icon',
         type: 'image/x-icon',
-        url: '/favicon_blue/favicon.ico',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/favicon.ico'
       },
       {
         rel: 'icon',
@@ -68,8 +71,7 @@ export const metadata: Metadata = {
       {
         rel: 'apple-touch-icon',
         type: 'image/png',
-        url: '/favicon_blue/apple-touch-icon.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/apple-touch-icon.png'
       },
       {
         rel: 'apple-touch-icon',
@@ -81,8 +83,7 @@ export const metadata: Metadata = {
         rel: 'icon',
         type: 'image/png',
         sizes: '192x192',
-        url: '/favicon_blue/android-chrome-192x192.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/android-chrome-192x192.png'
       },
       {
         rel: 'icon',
@@ -95,8 +96,7 @@ export const metadata: Metadata = {
         rel: 'icon',
         type: 'image/png',
         sizes: '512x512',
-        url: '/favicon_blue/android-chrome-512x512.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/android-chrome-512x512.png'
       },
       {
         rel: 'icon',
@@ -109,8 +109,7 @@ export const metadata: Metadata = {
         rel: 'icon',
         type: 'image/png',
         sizes: '32x32',
-        url: '/favicon_blue/favicon-32x32.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/favicon-32x32.png'
       },
       {
         rel: 'icon',
@@ -123,8 +122,7 @@ export const metadata: Metadata = {
         rel: 'icon',
         type: 'image/png',
         sizes: '16x16',
-        url: '/favicon_blue/favicon-16x16.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/favicon-16x16.png'
       },
       {
         rel: 'icon',
@@ -141,24 +139,33 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="pl"
+      data-scroll-behavior="smooth"
       className={cn(
-        inter.variable,
-        poetsenOne.variable,
+        barlowCondensed.variable,
+        caveat.variable,
         roboto.variable,
-        'has-[dialog[open]]:overflow-hidden'
+        'scroll-pt-20 has-[[data-menu-open]]:overflow-hidden has-[dialog[open]]:overflow-hidden motion-safe:scroll-smooth'
       )}
     >
-      <body className="bg-surface font-inter">
+      <body className="bg-surface font-sans text-fg antialiased">
         <StructuredData />
         <a
           href="#tresc"
-          className="sr-only z-50 rounded-full bg-brand-yellow px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+          className="sr-only z-50 rounded-full bg-brand-yellow px-5 py-3 font-medium text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Przejdź do treści
         </a>
-        <Navbar />
-        <main id="tresc">{children}</main>
-        <Footer />
+        <PdfViewerProvider>
+          <SignupProvider>
+            <Navbar />
+            <main id="tresc" className="overflow-x-clip">
+              <PageTransition>{children}</PageTransition>
+            </main>
+            <Footer />
+            <StickyCta />
+            <SmoothWheel />
+          </SignupProvider>
+        </PdfViewerProvider>
       </body>
     </html>
   );

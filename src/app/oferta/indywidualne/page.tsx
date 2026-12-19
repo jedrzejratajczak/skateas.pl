@@ -1,85 +1,95 @@
-import { ContactSection } from '@/components/sections/contact-section';
+import { SignupButton } from '@/components/forms/signup';
+import { JsonLd } from '@/components/layout/structured-data';
 import {
-  LessonLocations,
-  LessonTerms,
-  WhyLessons
+  BenefitList,
+  ItemCards,
+  LocationsSection,
+  TermsSection
 } from '@/components/sections/lesson-sections';
 import { OfferHero } from '@/components/sections/offer-hero';
+import { WhatsAppButton } from '@/components/ui/contact-actions';
+import { ProgressionStepsDoodle } from '@/components/ui/icons';
+import { individualLessons as page } from '@/content/lessons';
+import { offerByKey } from '@/content/offers';
 import { pageMetadata } from '@/lib/metadata';
+import { breadcrumbs, service } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/indywidualne',
-  title: 'Zajęcia indywidualne z deskorolki Wrocław | Akademia Skateboardingu',
+  title: 'Lekcje indywidualne jazdy na deskorolce: Wrocław i Rawicz',
   description:
-    'Indywidualne lekcje jazdy na deskorolce we Wrocławiu dla dzieci i dorosłych. Program dopasowany do umiejętności, pełna uwaga instruktora, elastyczne terminy.',
-  keywords:
-    'zajęcia indywidualne deskorolka, lekcje jazdy na deskorolce Wrocław, instruktor deskorolki'
+    'Lekcje jazdy na deskorolce jeden na jeden we Wrocławiu i w Rawiczu dla dzieci i dorosłych. 120 zł za 60 minut, w 2-3 osoby 100 zł od osoby. Elastyczne terminy.',
+  image: 'indywidualne'
 });
+
+const offer = offerByKey('individual');
 
 export default function IndividualLessonsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbs('/oferta/indywidualne', 'Zajęcia indywidualne')}
+      />
+      <JsonLd
+        data={service({
+          name: 'Lekcje indywidualne jazdy na deskorolce',
+          description:
+            'Lekcje jeden na jeden albo w 2-3 osoby dla dzieci i dorosłych, z programem dopasowanym do umiejętności.',
+          path: '/oferta/indywidualne',
+          prices: [
+            { price: '120', unitText: 'za lekcję 60 minut' },
+            {
+              price: '100',
+              unitText: 'od osoby za lekcję 60 minut w 2-3 osoby'
+            }
+          ]
+        })}
+      />
       <OfferHero
-        title="Zajęcia"
-        subtitle="indywidualne"
-        titleClassName="text-brand-mint"
+        title={page.title}
+        subtitle={page.subtitle}
+        lead={page.lead}
+        price={offer.price}
+        priceNote={offer.priceNote}
         image={{
-          src: '/home/offers/offer1.webp',
-          alt: 'Indywidualna lekcja jazdy na deskorolce'
+          src: offer.image,
+          alt: offer.imageAlt,
+          focus: offer.imageFocus
         }}
-      >
-        Zajęcia indywidualne w&nbsp;naszej Akademii skateboardingu
-        to&nbsp;idealne rozwiązanie dla&nbsp;tych, którzy pragną szybkich
-        postępów i&nbsp;pełnej uwagi instruktora. Podczas lekcji jeden
-        na&nbsp;jeden, instruktor dostosowuje program do&nbsp;indywidualnych
-        potrzeb i&nbsp;umiejętności uczestnika, zapewniając maksymalną
-        efektywność nauki. To&nbsp;doskonała okazja, by&nbsp;skupić
-        się&nbsp;na&nbsp;szczegółach, poprawić technikę i&nbsp;opanować wybrane
-        triki w&nbsp;komfortowym tempie.
-      </OfferHero>
-      <WhyLessons
-        titleClassName="text-brand-yellow"
-        signupTone="yellow"
-        pricingTone="mint"
-      >
-        <p>
-          Nasze lekcje są&nbsp;idealne zarówno dla&nbsp;początkujących, którzy
-          dopiero stawiają pierwsze kroki na&nbsp;deskorolce,
-          jak&nbsp;i&nbsp;dla&nbsp;zaawansowanych skaterów, którzy chcą
-          doskonalić swoje umiejętności i&nbsp;uczyć się&nbsp;nowych trików.
-        </p>
-        <p>
-          Dzięki indywidualnemu podejściu instruktora, każdy uczestnik może
-          liczyć na&nbsp;dostosowany do&nbsp;swoich potrzeb program nauki, który
-          pomoże mu&nbsp;osiągnąć zamierzone cele.
-        </p>
-      </WhyLessons>
-      <LessonLocations
-        subtitle="zajęć indywidualnych"
-        titleClassName="text-brand-lilac -left-4"
+        actions={
+          <>
+            <SignupButton kind="individual" size="lg" arrow>
+              {page.signupLabel}
+            </SignupButton>
+            <WhatsAppButton size="lg" />
+          </>
+        }
       />
-      <LessonTerms
+      <ItemCards
+        gadget={
+          <ProgressionStepsDoodle className="hidden w-24 shrink-0 text-fg/80 sm:block lg:w-28" />
+        }
+        title={page.audienceTitle}
+        subtitle={page.audienceSubtitle}
+        items={page.audience}
+      />
+      <BenefitList
+        title="Co zyskuje"
+        subtitle="Twoje dziecko"
+        items={page.benefits}
+      />
+      <LocationsSection />
+      <TermsSection
+        title={page.termsTitle}
+        text={page.terms}
         kind="individual"
-        subtitle="zajęć indywidualnych"
-        titleClassName="text-brand-blue -left-10 md:-left-16"
-        signupTone="blue"
-        signupLabel="Zapisz na zajęcia"
-        intro={
-          <>
-            Terminy zajęć indywidualnych są&nbsp;ustalane elastycznie,
-            aby&nbsp;dopasować się&nbsp;do&nbsp;Twojego grafiku.
-            Aby&nbsp;zapisać dziecko, skontaktuj się&nbsp;z&nbsp;nami przez
-            WhatsApp:
-          </>
-        }
-        outro={
-          <>
-            W wiadomości prosimy o&nbsp;podanie preferowanych dni, abyśmy mogli
-            jak najlepiej dostosować termin zajęć do Waszych potrzeb.
-          </>
-        }
+        signupLabel={page.signupLabel}
+        related={[
+          { href: '/oferta/grupowe', label: 'Wolisz zajęcia w grupie?' },
+          { href: '/oferta/cennik', label: 'Zobacz cennik' },
+          { href: '/kontakt', label: 'Masz pytanie? Napisz' }
+        ]}
       />
-      <ContactSection />
     </>
   );
 }

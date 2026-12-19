@@ -2,16 +2,20 @@
 
 import { Button } from '@/components/ui/button';
 
-import { ConsentField, RequiredNote, TextAreaField, TextField } from './fields';
+import {
+  PrivacyNotice,
+  RequiredNote,
+  TextAreaField,
+  TextField
+} from './fields';
 import { HCaptcha } from './h-captcha';
 import { MESSAGE_SENT, StatusDialogs } from './status-dialogs';
 import { useFormSubmission } from './use-form-submission';
 
-export function ContactForm() {
+export function ContactForm({ placeholder }: { placeholder?: string }) {
   const {
     errors,
     status,
-    hasToken,
     sending,
     captchaKey,
     onVerify,
@@ -27,7 +31,7 @@ export function ContactForm() {
       aria-label="Formularz kontaktowy"
       onSubmit={onSubmit}
       onChange={onChange}
-      className="mx-auto flex w-full flex-col items-center justify-center gap-4 py-3 md:max-w-[75%] lg:max-w-[65%] xl:max-w-[55%] 2xl:max-w-[1000px]"
+      className="flex w-full flex-col gap-5"
     >
       <StatusDialogs
         status={status}
@@ -37,7 +41,6 @@ export function ContactForm() {
       <TextField
         name="name"
         label="Imię i nazwisko"
-        placeholder="Wpisz imię i nazwisko"
         autoComplete="name"
         required
         error={errors.name}
@@ -46,7 +49,6 @@ export function ContactForm() {
         name="email"
         type="email"
         label="E-mail"
-        placeholder="Wpisz adres e-mail"
         autoComplete="email"
         required
         error={errors.email}
@@ -54,12 +56,11 @@ export function ContactForm() {
       <TextAreaField
         name="message"
         label="Wiadomość"
-        placeholder="Napisz wiadomość..."
-        rows={8}
+        placeholder={placeholder}
+        rows={6}
         required
         error={errors.message}
       />
-      <ConsentField error={errors.consent} />
       <RequiredNote />
       <HCaptcha
         key={captchaKey}
@@ -67,9 +68,15 @@ export function ContactForm() {
         onExpire={onExpire}
         error={errors.captcha}
       />
-      <Button tone="lilac" type="submit" inactive={!hasToken} busy={sending}>
+      <Button
+        type="submit"
+        size="lg"
+        busy={sending}
+        className="w-full sm:w-auto sm:self-start"
+      >
         Wyślij wiadomość
       </Button>
+      <PrivacyNotice kind="contact" />
     </form>
   );
 }

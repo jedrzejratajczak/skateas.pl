@@ -25,11 +25,6 @@ export const oneOf =
   value =>
     value === '' || options.includes(value) ? undefined : message;
 
-export const accepted =
-  (message: string): Rule =>
-  value =>
-    value === 'on' ? undefined : message;
-
 export const maxLength =
   (limit: number, message: string): Rule =>
   value =>

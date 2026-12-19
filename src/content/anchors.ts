@@ -1,8 +1,9 @@
 export const anchors = {
-  academy: 'akademia',
   offers: 'oferta',
+  steps: 'jak-zaczac',
   instructor: 'instruktor',
   reviews: 'opinie',
-  contact: 'pytania',
-  terms: 'terminy'
+  faq: 'pytania',
+  terms: 'terminy',
+  contact: 'kontakt'
 } as const;

@@ -1,62 +1,81 @@
-import type { Tone } from '../lib/tone';
+import type { LessonKind } from '../lib/forms/schemas';
 
-export type OfferCard = {
+export type OfferKey = 'group' | 'individual' | 'trips' | 'workshops';
+
+export type Offer = {
+  key: OfferKey;
   title: string;
-  text: string;
   href: string;
   image: string;
-  tone: Tone;
-  lowered?: boolean;
+  imageAlt: string;
+  imageFocus: string;
+  price: string;
+  priceNote?: string;
+  summary: string;
+  lessonKind?: LessonKind;
 };
 
-export const offerCards: OfferCard[] = [
+export const offers: Offer[] = [
   {
-    title: 'Zajęcia indywidualne',
-    text: 'Spersonalizowana nauka na lekcjach indywidualnych',
-    href: '/oferta/indywidualne',
-    image: '/home/offers/offer1.webp',
-    tone: 'mint'
-  },
-  {
+    key: 'group',
     title: 'Zajęcia grupowe',
-    text: 'Wspólny rozwój i zabawa w grupie',
     href: '/oferta/grupowe',
     image: '/home/offers/offer2.webp',
-    tone: 'yellow',
-    lowered: true
+    imageAlt: 'Uczestnicy zajęć grupowych z deskorolkami',
+    imageFocus: '50% 40%',
+    price: '300 zł / miesiąc',
+    summary:
+      'Regularna nauka w grupie rówieśników, od pierwszych kroków na desce po triki.',
+    lessonKind: 'group'
   },
   {
+    key: 'individual',
+    title: 'Zajęcia indywidualne',
+    href: '/oferta/indywidualne',
+    image: '/home/gallery/gallery10.webp',
+    imageAlt: 'Młodzież z deskorolkami podczas warsztatów w plenerze',
+    imageFocus: '75% 25%',
+    price: '120 zł / 60 min',
+    priceNote: '100 zł od osoby przy 2-3 osobach',
+    summary:
+      'Lekcje jeden na jeden albo w 2-3 osoby, dla dzieci i dorosłych, w terminie dopasowanym do Was.',
+    lessonKind: 'individual'
+  },
+  {
+    key: 'trips',
     title: 'Wyjazdy',
-    text: 'Jednodniowe wypady pełne wrażeń i ekspresowej nauki',
     href: '/oferta/wyjazdy',
     image: '/home/offers/offer3.webp',
-    tone: 'blue'
+    imageAlt: 'Grupa dzieci z deskorolkami i instruktor na rampie skateparku',
+    imageFocus: '50% 30%',
+    price: 'Cena zależy od miejsca',
+    summary:
+      'Jednodniowe wypady na skateparki w innych miastach, np. do Rawicza, Leszna i Opola.'
   },
   {
+    key: 'workshops',
     title: 'Warsztaty',
-    text: 'Przeprowadzenie warsztatów deskorolkowych dla grup',
     href: '/oferta/warsztaty',
-    image: '/home/offers/offer4.webp',
-    tone: 'lilac',
-    lowered: true
+    image: '/home/gallery/gallery2.webp',
+    imageAlt: 'Warsztaty w sali: dzieci w kaskach ćwiczą na deskorolkach',
+    imageFocus: '50% 55%',
+    price: 'Wycena indywidualna',
+    summary:
+      'Warsztaty dla grup 10-15 osób: szkoły, kolonie, eventy i urodziny, ze sprzętem i przeszkodami.'
   }
 ];
 
-export const workshopProvisions = [
-  {
-    icon: '/home/icons/skateboard.svg',
-    label: 'kompletny sprzęt, w tym deskorolki, kaski, ochraniacze'
-  },
-  {
-    icon: '/home/icons/check.svg',
-    label: 'profesjonalną opiekę wykwalifikowanych instruktorów'
-  },
-  {
-    icon: '/home/icons/skateboarder.svg',
-    label: 'dostosowany trening deskorolkowy'
-  },
-  {
-    icon: '/home/icons/ramp.svg',
-    label: 'przeszkody, w celu urozmaicenia nauki i zabawy'
+export const offerByKey = (key: OfferKey) => {
+  const offer = offers.find(item => item.key === key);
+  if (!offer) {
+    throw new Error(`Unknown offer ${key}`);
   }
-];
+  return offer;
+};
+
+export const cooperation = {
+  title: 'Współpraca',
+  href: '/oferta/wspolpraca',
+  summary:
+    'Warsztaty, zajęcia i eventy skateboardowe dla miast, fundacji i organizacji, zwłaszcza w wakacje.'
+};

@@ -1,36 +1,31 @@
-import type { Tone } from '../lib/tone';
 import { site } from './site';
 
 export type DocumentEntry = {
   title: string;
-  tone: Tone;
+  description: string;
   href: string;
-  label: string;
 };
 
 export const documents: DocumentEntry[] = [
   {
     title: 'Regulamin',
-    tone: 'lilac',
-    href: site.documents.rules,
-    label: 'Pobierz regulamin'
+    description: 'Zasady zajęć i numer konta do przelewu.',
+    href: site.documents.rules
   },
   {
     title: 'Zgoda na udział w zajęciach',
-    tone: 'blue',
-    href: site.documents.participationConsent,
-    label: 'Pobierz zgodę'
-  },
-  {
-    title: 'Cennik',
-    tone: 'yellow',
-    href: '/oferta/cennik',
-    label: 'Zobacz cennik'
+    description: 'Zgoda rodzica na udział dziecka w zajęciach.',
+    href: site.documents.participationConsent
   },
   {
     title: 'Zgoda na wycieczkę',
-    tone: 'mint',
-    href: site.documents.tripConsent,
-    label: 'Pobierz zgodę'
+    description: 'Potrzebna przy wyjazdach na skateparki w innych miastach.',
+    href: site.documents.tripConsent
+  },
+  {
+    title: 'Certyfikat instruktora',
+    description:
+      'Certyfikat ukończenia kursu instruktora deskorolki Polish Skate Federation (2020).',
+    href: site.documents.certificate
   }
 ];

@@ -1,82 +1,99 @@
-import type { Tone } from '../lib/tone';
+import type { LessonKind } from '../lib/forms/schemas';
 
-export type PricePoint = { description?: string; price: string };
+export type PricePoint = { price: string; description: string };
+
+type PricingAction =
+  | { type: 'signup'; kind: LessonKind; label: string }
+  | { type: 'link'; href: string; label: string };
 
 export type PricingCard = {
   title: string;
-  tone: Tone;
+  featured?: boolean;
   pricePoints: PricePoint[];
   features: string[];
-  wide?: boolean;
+  action: PricingAction;
+  detailsHref: string;
 };
 
 export const pricingCards: PricingCard[] = [
   {
-    title: 'Zajęcia indywidualne',
-    tone: 'mint',
-    pricePoints: [
-      { description: 'Jedna osoba / lekcja (60 min)', price: '120 zł' },
-      {
-        description: 'Dwie lub trzy osoby / lekcja (60 min)',
-        price: '100 zł / os'
-      }
-    ],
-    features: [
-      'Spersonalizowana nauka',
-      'Pełna uwaga instruktora',
-      'Elastyczne terminy',
-      'Dostosowany program'
-    ]
-  },
-  {
     title: 'Zajęcia grupowe',
-    tone: 'yellow',
+    featured: true,
     pricePoints: [
-      { description: 'Grupa powyżej 3 osób', price: '300 zł / msc' }
+      { price: '300 zł', description: 'miesięcznie, grupa powyżej 3 osób' }
     ],
     features: [
       'Nauka w grupie rówieśników',
-      'Rozwój umiejętności społecznych',
       'Regularne terminy',
-      'Podział na grupy wiekowe'
-    ]
+      'Grupy dopasowane do poziomu',
+      'Rozwój umiejętności społecznych'
+    ],
+    action: {
+      type: 'signup',
+      kind: 'group',
+      label: 'Zapisz na zajęcia grupowe'
+    },
+    detailsHref: '/oferta/grupowe'
   },
   {
-    title: 'Warsztaty w Twoim mieście',
-    tone: 'lilac',
-    pricePoints: [{ price: 'Wycena indywidualna' }],
+    title: 'Zajęcia indywidualne',
+    pricePoints: [
+      { price: '120 zł', description: 'jedna osoba, lekcja 60 min' },
+      {
+        price: '100 zł',
+        description: 'od osoby przy 2-3 osobach, lekcja 60 min'
+      }
+    ],
+    features: [
+      'Pełna uwaga instruktora',
+      'Program dopasowany do umiejętności',
+      'Elastyczne terminy'
+    ],
+    action: {
+      type: 'signup',
+      kind: 'individual',
+      label: 'Zapisz na zajęcia indywidualne'
+    },
+    detailsHref: '/oferta/indywidualne'
+  },
+  {
+    title: 'Warsztaty',
+    pricePoints: [
+      { price: 'Wycena', description: 'indywidualna, dla grup 10-15 osób' }
+    ],
     features: [
       'Kompletny sprzęt',
-      'Profesjonalna opieka',
-      'Dostosowany program',
+      'Opieka instruktorów',
+      'Program dopasowany do grupy',
       'Przeszkody i rampy',
       'Pokazy'
     ],
-    wide: true
+    action: {
+      type: 'link',
+      href: '/oferta/warsztaty#kontakt',
+      label: 'Zapytaj o warsztaty'
+    },
+    detailsHref: '/oferta/warsztaty'
   }
 ];
 
-export type PricingNote = { title: string; tone: Tone; text: string };
+export type PricingNote = { title: string; text: string };
 
 export const pricingNotes: PricingNote[] = [
   {
-    title: 'Wyjazdy',
-    tone: 'yellow',
-    text: 'Ceny wyjazdów zależą od docelowego miejsca. Skontaktuj się z nami, aby uzyskać szczegółowe informacje o konkretnym wyjeździe.'
-  },
-  {
     title: 'Sprzęt',
-    tone: 'mint',
-    text: 'Wszystkie zajęcia obejmują wypożyczenie deskorolki oraz sprzętu ochronnego (kask, ochraniacze). Jeśli posiadasz własny sprzęt, zachęcamy do jego używania.'
+    text: 'Brakującą deskorolkę, kask albo ochraniacze wypożyczysz u nas, jeśli dasz znać co najmniej dzień przed zajęciami. Własny sprzęt też można zabrać.'
   },
   {
     title: 'Płatność',
-    tone: 'lilac',
-    text: 'Opłata za zajęcia pobierana jest przed rozpoczęciem lekcji. Przyjmujemy płatności gotówką lub przelewem. Numer konta znajdziesz w regulaminie.'
+    text: 'Opłata do 10. dnia miesiąca z góry: gotówką na zajęciach, BLIK-iem albo przelewem. Numer konta i dane do BLIK-a znajdziesz w regulaminie.'
   },
   {
-    title: 'Odwołania',
-    tone: 'blue',
-    text: 'W przypadku odwołania zajęć z powodu złych warunków pogodowych, zajęcia zostają przełożone na inny termin bez dodatkowych kosztów.'
+    title: 'Zła pogoda',
+    text: 'Gdy odwołujemy zajęcia z powodu złej pogody, przekładamy je na inny termin bez dodatkowych kosztów.'
+  },
+  {
+    title: 'Wyjazdy',
+    text: 'Cena wyjazdu zależy od miejsca. Napisz, który wyjazd Cię interesuje, a podamy szczegóły.'
   }
 ];

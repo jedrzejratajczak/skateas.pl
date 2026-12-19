@@ -1,42 +1,54 @@
+import { JsonLd } from '@/components/layout/structured-data';
 import { ContactSection } from '@/components/sections/contact-section';
-import { NextSectionLink } from '@/components/ui/next-section-link';
-import { PhoneReveal } from '@/components/ui/phone-reveal';
-import { Section } from '@/components/ui/section';
-import { Title } from '@/components/ui/title';
-import { anchors } from '@/content/anchors';
+import { ItemCards } from '@/components/sections/lesson-sections';
+import { OfferHero } from '@/components/sections/offer-hero';
+import { Button } from '@/components/ui/button';
+import { WhatsAppButton } from '@/components/ui/contact-actions';
+import { TrafficConeDoodle } from '@/components/ui/icons';
+import { cooperationPage as page } from '@/content/events';
+import { cooperationPhoto } from '@/content/images';
 import { pageMetadata } from '@/lib/metadata';
+import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/wspolpraca',
-  title:
-    'Współpraca - warsztaty i eventy skateboardowe | Akademia Skateboardingu',
+  title: 'Warsztaty i eventy skateboardowe dla organizacji',
   description:
-    'Warsztaty, zajęcia i eventy skateboardowe dla miast, fundacji, stowarzyszeń i organizacji. Porozmawiajmy o współpracy przy aktywnościach dla dzieci i młodzieży.'
+    'Warsztaty, zajęcia i eventy skateboardowe dla miast, fundacji, stowarzyszeń i organizacji. Porozmawiajmy o współpracy przy aktywnościach dla dzieci i młodzieży.',
+  image: 'wspolpraca'
 });
 
 export default function CooperationPage() {
   return (
     <>
-      <Section className="flex flex-col gap-10 text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
-        <Title
-          level="h1"
-          title="Współpraca"
-          titleClassName="text-brand-yellow"
-        />
-        <p>
-          Jestem otwarty na stałą współpracę w okresie wakacyjnym z miastami,
-          fundacjami, stowarzyszeniami i innymi organizacjami. Wspólnie możemy
-          zorganizować warsztaty, zajęcia oraz eventy skateboardowe, które będą
-          doskonałą okazją do promowania aktywności fizycznej i rozwijania pasji
-          wśród dzieci i młodzieży. Jeśli szukasz partnera do realizacji
-          kreatywnych projektów i inicjatyw sportowych, zapraszam do współpracy!
-        </p>
-        <p>Skontaktuj się ze mną przez WhatsApp:</p>
-        <PhoneReveal />
-        <p>lub przez formularz kontaktowy</p>
-        <NextSectionLink target={anchors.contact} />
-      </Section>
-      <ContactSection />
+      <JsonLd data={breadcrumbs('/oferta/wspolpraca', 'Współpraca')} />
+      <OfferHero
+        title={page.title}
+        subtitle={page.subtitle}
+        lead={page.lead}
+        image={cooperationPhoto}
+        actions={
+          <>
+            <Button href="#kontakt" size="lg" arrow>
+              Porozmawiajmy
+            </Button>
+            <WhatsAppButton size="lg" />
+          </>
+        }
+      />
+      <ItemCards
+        gadget={
+          <TrafficConeDoodle className="hidden w-16 shrink-0 text-fg/80 sm:block lg:w-20" />
+        }
+        title="Co możemy"
+        subtitle="zrobić razem"
+        items={page.formats}
+      />
+      <ContactSection
+        title="Porozmawiajmy"
+        subtitle="o współpracy"
+        placeholder="Organizacja, termin i rodzaj wydarzenia"
+      />
     </>
   );
 }

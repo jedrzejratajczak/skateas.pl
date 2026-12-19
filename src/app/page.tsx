@@ -1,23 +1,27 @@
-import { AboutSchoolSection } from '@/components/home/about-school-section';
-import { AboutTeacherSection } from '@/components/home/about-teacher-section';
-import { CommentsSection } from '@/components/home/comments-section';
 import { FaqSection } from '@/components/home/faq-section';
-import { GalleryTeaser } from '@/components/home/gallery-teaser';
+import { GalleryStrip } from '@/components/home/gallery-strip';
+import { Hero } from '@/components/home/hero';
+import { InstructorSection } from '@/components/home/instructor-section';
 import { OffersSection } from '@/components/home/offers-section';
-import { WelcomeSection } from '@/components/home/welcome-section';
-import { ContactSection } from '@/components/sections/contact-section';
+import { ReviewsSection } from '@/components/home/reviews-section';
+import { StepsSection } from '@/components/home/steps-section';
+import { JsonLd } from '@/components/layout/structured-data';
+import { FinalCta } from '@/components/sections/final-cta';
+import { questions } from '@/content/faq';
+import { faqPage } from '@/lib/structured-data';
 
 export default function HomePage() {
   return (
     <>
-      <WelcomeSection />
-      <AboutSchoolSection />
+      <JsonLd data={faqPage(questions)} />
+      <Hero />
       <OffersSection />
-      <AboutTeacherSection />
-      <CommentsSection />
+      <InstructorSection />
+      <GalleryStrip />
+      <ReviewsSection />
+      <StepsSection />
       <FaqSection />
-      <ContactSection />
-      <GalleryTeaser />
+      <FinalCta />
     </>
   );
 }

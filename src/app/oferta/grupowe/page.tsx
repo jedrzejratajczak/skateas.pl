@@ -1,97 +1,92 @@
-import { ContactSection } from '@/components/sections/contact-section';
+import { SignupButton } from '@/components/forms/signup';
+import { JsonLd } from '@/components/layout/structured-data';
 import {
-  LessonLocations,
-  LessonTerms,
-  WhyLessons
+  BenefitList,
+  ItemCards,
+  LocationsSection,
+  TermsSection
 } from '@/components/sections/lesson-sections';
 import { OfferHero } from '@/components/sections/offer-hero';
+import { WhatsAppButton } from '@/components/ui/contact-actions';
+import { ProgressionStepsDoodle } from '@/components/ui/icons';
+import { groupLessons as page } from '@/content/lessons';
+import { offerByKey } from '@/content/offers';
 import { pageMetadata } from '@/lib/metadata';
+import { breadcrumbs, service } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/grupowe',
-  title:
-    'Zajęcia grupowe z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
+  title: 'Zajęcia grupowe z deskorolki dla dzieci: Wrocław i Rawicz',
   description:
-    'Grupowe zajęcia z deskorolki dla dzieci we Wrocławiu: grupy podstawowe, średnio zaawansowane i zaawansowane. Nauka w gronie rówieśników pod okiem instruktora.',
-  keywords:
-    'zajęcia grupowe deskorolka, grupa deskorolkowa dla dzieci Wrocław, nauka jazdy na deskorolce w grupie'
+    'Grupowe zajęcia z deskorolki dla dzieci we Wrocławiu i w Rawiczu na trzech poziomach. 300 zł miesięcznie, deskorolka, kask i ochraniacze w cenie.',
+  image: 'grupowe'
 });
+
+const offer = offerByKey('group');
 
 export default function GroupLessonsPage() {
   return (
     <>
-      <OfferHero
-        title="Zajęcia"
-        subtitle="grupowe"
-        titleClassName="text-brand-yellow"
-        image={{
-          src: '/home/offers/offer2.webp',
-          alt: 'Dzieci podczas grupowych zajęć z deskorolki'
-        }}
-      >
-        Zajęcia grupowe w&nbsp;naszej Akademii Skateboardingu to&nbsp;doskonała
-        okazja, by&nbsp;uczyć się&nbsp;i&nbsp;rozwijać w&nbsp;gronie
-        rówieśników. Pod&nbsp;okiem doświadczonego instruktora, uczniowie
-        nie&nbsp;tylko doskonalą swoje umiejętności na&nbsp;deskorolce,
-        ale&nbsp;także uczą się&nbsp;współpracy i&nbsp;nawiązują trwałe
-        przyjaźnie. Nasze zajęcia są&nbsp;pełne energii i&nbsp;radości,
-        co&nbsp;sprawia, że&nbsp;nauka staje się&nbsp;prawdziwą przyjemnością.
-      </OfferHero>
-      <WhyLessons
-        titleClassName="text-brand-blue"
-        signupTone="blue"
-        pricingTone="yellow"
-      >
-        <p>
-          Zajęcia grupowe w&nbsp;naszej Akademii skateboardingu
-          są&nbsp;dostosowane do&nbsp;różnych poziomów zaawansowania,
-          aby&nbsp;każdy uczestnik mógł czerpać maksymalne korzyści
-          z&nbsp;nauki.
-        </p>
-        <p>
-          <span className="block font-bold">Grupy podstawowe:</span>
-          Dla tych, którzy dopiero zaczynają swoją przygodę z deskorolką, tu
-          uczymy się jazdy od początku: od stania na desce po płynne
-          przemieszczanie się do przodu.
-        </p>
-        <p>
-          <span className="block font-bold">Grupy średnio zaawansowane:</span>
-          Tych, którzy potrafią już&nbsp;stanąć na&nbsp;deskorolce, odpychać
-          się, skręcać i&nbsp;czują się&nbsp;pewnie w&nbsp;jeździe, a&nbsp;może
-          nawet znają kilka trików, zapraszamy do&nbsp;grupy średnio
-          zaawansowanej.
-        </p>
-        <p>
-          <span className="block font-bold">Grupy zaawansowane:</span>
-          Jeśli masz już&nbsp;opanowane podstawy, pewnie poruszasz
-          się&nbsp;na&nbsp;deskorolce i&nbsp;znasz kilka trików,
-          to&nbsp;zapraszamy do&nbsp;grupy zaawansowanej. W&nbsp;tej&nbsp;grupie
-          skupimy się&nbsp;na&nbsp;doskonaleniu techniki, nauce bardziej
-          skomplikowanych trików oraz podnoszeniu umiejętności na wyższym
-          poziomie. To&nbsp;idealna opcja dla&nbsp;tych, którzy chcą rozwijać
-          swoją pasję i&nbsp;osiągać coraz lepsze wyniki na&nbsp;deskorolce.
-        </p>
-      </WhyLessons>
-      <LessonLocations
-        subtitle="zajęć grupowych"
-        titleClassName="text-brand-mint -left-4"
+      <JsonLd data={breadcrumbs('/oferta/grupowe', 'Zajęcia grupowe')} />
+      <JsonLd
+        data={service({
+          name: 'Zajęcia grupowe z deskorolki dla dzieci',
+          description:
+            'Regularne zajęcia z jazdy na deskorolce w grupach dopasowanych do poziomu.',
+          path: '/oferta/grupowe',
+          prices: [{ price: '300', unitText: 'miesięcznie' }]
+        })}
       />
-      <LessonTerms
-        kind="group"
-        subtitle="zajęć grupowych"
-        titleClassName="text-brand-yellow -left-10 md:-left-16"
-        signupTone="yellow"
-        signupLabel="Zapisz na zajęcia grupowe"
-        intro={
+      <OfferHero
+        title={page.title}
+        subtitle={page.subtitle}
+        lead={page.lead}
+        price={offer.price}
+        image={{
+          src: offer.image,
+          alt: offer.imageAlt,
+          focus: offer.imageFocus
+        }}
+        actions={
           <>
-            Terminy zajęć grupowych są&nbsp;ustalane na&nbsp;bieżąco,
-            aby&nbsp;dopasować się&nbsp;do&nbsp;potrzeb uczestników.
-            Aby&nbsp;zapisać dziecko, skontaktuj się&nbsp;z&nbsp;nami przez
-            WhatsApp:
+            <SignupButton kind="group" size="lg" arrow>
+              {page.signupLabel}
+            </SignupButton>
+            <WhatsAppButton size="lg" />
           </>
         }
       />
-      <ContactSection />
+      <ItemCards
+        gadget={
+          <ProgressionStepsDoodle className="hidden w-24 shrink-0 text-fg/80 sm:block lg:w-28" />
+        }
+        title={page.audienceTitle}
+        subtitle={page.audienceSubtitle}
+        items={page.audience}
+      >
+        Dzieci uczą się w grupach dopasowanych do umiejętności, więc każde
+        zaczyna od swojego poziomu.
+      </ItemCards>
+      <BenefitList
+        title="Co zyskuje"
+        subtitle="Twoje dziecko"
+        items={page.benefits}
+      />
+      <LocationsSection />
+      <TermsSection
+        title={page.termsTitle}
+        text={page.terms}
+        kind="group"
+        signupLabel={page.signupLabel}
+        related={[
+          {
+            href: '/oferta/indywidualne',
+            label: 'Wolisz lekcje indywidualne?'
+          },
+          { href: '/oferta/cennik', label: 'Zobacz cennik' },
+          { href: '/kontakt', label: 'Masz pytanie? Napisz' }
+        ]}
+      />
     </>
   );
 }

@@ -90,6 +90,10 @@ export function useFormSubmission(
     onExpire: () => setToken(''),
     onSubmit,
     onChange,
-    dismiss: () => setStatus('idle')
+    dismiss: () => setStatus('idle'),
+    reset: () => {
+      setErrors({});
+      setValidated(false);
+    }
   };
 }

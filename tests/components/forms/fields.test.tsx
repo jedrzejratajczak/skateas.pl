@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
-  ConsentField,
+  PrivacyNotice,
   RadioGroupField,
   TextField
 } from '@/components/forms/fields';
@@ -20,7 +20,8 @@ describe('TextField', () => {
     assert.equal(attribute(html, 'label', 'for'), id);
     assert.equal(attribute(html, 'input', 'type'), 'email');
     assert.equal(attribute(html, 'input', 'name'), 'email');
-    assert.match(html, /E-mail \*/);
+    assert.match(html, /E-mail<span aria-hidden="true"[^>]*> \*<\/span>/);
+    assert.equal(attribute(html, 'input', 'aria-required'), 'true');
   });
 
   it('describes an error and marks the input invalid', () => {
@@ -44,7 +45,7 @@ describe('TextField', () => {
 });
 
 describe('RadioGroupField', () => {
-  it('groups the options under one accessible label', () => {
+  it('groups the options in a fieldset named by its legend', () => {
     const html = render(
       <RadioGroupField
         name="month"
@@ -52,10 +53,7 @@ describe('RadioGroupField', () => {
         options={['Lipiec', 'Sierpień']}
       />
     );
-    const group = tagWith(html, 'div', 'role="radiogroup"') ?? '';
-    const labelledBy = group.match(/aria-labelledby="([^"]+)"/)?.[1];
-    assert.ok(labelledBy);
-    assert.match(html, new RegExp(`<p id="${labelledBy}"[^>]*>Miesiąc`));
+    assert.match(html, /^<fieldset[^>]*><legend[^>]*>Miesiąc/);
     assert.equal(
       [...html.matchAll(/<input type="radio"[^>]*name="month"/g)].length,
       2
@@ -71,27 +69,42 @@ describe('RadioGroupField', () => {
         error="Wybierz miesiąc"
       />
     );
-    const group = tagWith(html, 'div', 'role="radiogroup"') ?? '';
+    const group = tagWith(html, 'fieldset', 'aria-describedby') ?? '';
     const describedBy = group.match(/aria-describedby="([^"]+)"/)?.[1];
     assert.ok(describedBy);
     assert.match(html, new RegExp(`id="${describedBy}"[^>]*>Wybierz miesiąc`));
   });
 });
 
-describe('ConsentField', () => {
-  it('submits as "consent" and links the privacy policy in a new tab', () => {
-    const html = render(<ConsentField />);
-    assert.equal(attribute(html, 'input', 'name'), 'consent');
-    assert.equal(attribute(html, 'a', 'href'), site.documents.privacyPolicy);
-    assert.equal(attribute(html, 'a', 'target'), '_blank');
-    assert.equal(attribute(html, 'a', 'rel'), 'noreferrer noopener');
+describe('RadioGroupField with labelled options', () => {
+  it('submits the value and shows the label', () => {
+    const html = render(
+      <RadioGroupField
+        name="kind"
+        label="Rodzaj zajęć"
+        options={[{ value: 'group', label: 'Zajęcia grupowe' }]}
+        value="group"
+        onChange={() => undefined}
+      />
+    );
+    assert.equal(attribute(html, 'input', 'value'), 'group');
+    assert.match(tagWith(html, 'input', 'value="group"') ?? '', /checked=""/);
+    assert.match(html, /Zajęcia grupowe/);
+  });
+});
+
+describe('PrivacyNotice', () => {
+  it('names the controller and links the privacy policy', () => {
+    const html = render(<PrivacyNotice kind="contact" />);
+    assert.match(html, /Akademia Skateboardingu Adam Szulc/);
+    assert.equal(attribute(html, 'a', 'href'), site.privacyPolicy);
+    assert.equal(attribute(html, 'a', 'target'), undefined);
   });
 
-  it('describes an error and marks the checkbox invalid', () => {
-    const html = render(<ConsentField error="Zgoda jest wymagana" />);
-    const id = attribute(html, 'input', 'id');
-    assert.equal(attribute(html, 'input', 'aria-invalid'), 'true');
-    assert.equal(attribute(html, 'input', 'aria-describedby'), `${id}-error`);
-    assert.match(html, new RegExp(`id="${id}-error"[^>]*>Zgoda jest wymagana`));
+  it('opens the policy in a new tab from the signup dialog', () => {
+    const html = render(<PrivacyNotice kind="lesson" openInNewTab />);
+    assert.match(html, /Dane Twoje i dziecka/);
+    assert.equal(attribute(html, 'a', 'target'), '_blank');
+    assert.equal(attribute(html, 'a', 'rel'), 'noreferrer noopener');
   });
 });

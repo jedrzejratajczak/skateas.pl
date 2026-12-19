@@ -10,8 +10,8 @@ export const site = {
     facebook: 'https://www.facebook.com/SkateAcademy.Wro',
     instagram: 'https://www.instagram.com/akademiaskateboardingu/profilecard/'
   },
+  privacyPolicy: '/polityka-prywatnosci',
   documents: {
-    privacyPolicy: '/home/docs/polityka-prywatnosci.pdf',
     rules: '/home/docs/regulamin.pdf',
     participationConsent: '/home/docs/zgoda-na-udzial-w-zajeciach.pdf',
     tripConsent: '/home/docs/zgoda-na-wycieczke.pdf',
