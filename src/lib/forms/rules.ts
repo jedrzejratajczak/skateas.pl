@@ -3,7 +3,9 @@ export type Rule = (value: string) => string | undefined;
 export type Schema = Record<string, Rule[]>;
 export type FormErrors = Record<string, string>;
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PART = String.raw`[^\s\p{Cc}@<>()[\]\\,;:"]+`;
+const EMAIL = new RegExp(`^${EMAIL_PART}@${EMAIL_PART}\\.${EMAIL_PART}$`, 'u');
+const MAX_EMAIL_LENGTH = 254;
 const PHONE = /^[0-9]{9}$/;
 const AGE = /^\d{1,2}(\s*(lat|lata|rok))?$/i;
 export const MAX_LENGTH = 5000;
@@ -33,7 +35,12 @@ export const maxLength =
   value =>
     value.length <= limit ? undefined : message;
 
-export const email = (message: string) => matches(EMAIL, message);
+export const email =
+  (message: string): Rule =>
+  value =>
+    value === '' || (value.length <= MAX_EMAIL_LENGTH && EMAIL.test(value))
+      ? undefined
+      : message;
 export const normalizePhone = (value: string) =>
   value.replace(/[\s-]/g, '').replace(/^(\+48|0048)/, '');
 
@@ -66,7 +73,7 @@ export function readValues(data: unknown, fields: string[]): FormValues {
   const values: FormValues = {};
   for (const field of fields) {
     const value = (source as Record<string, unknown>)[field];
-    values[field] = typeof value === 'string' ? value : '';
+    values[field] = typeof value === 'string' ? value.trim() : '';
   }
   return values;
 }

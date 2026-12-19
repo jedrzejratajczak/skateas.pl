@@ -16,8 +16,8 @@ type ActionProps = CommonProps & {
   href?: never;
   type?: 'button' | 'submit';
   onClick?: () => void;
-  disabled?: boolean;
   inactive?: boolean;
+  busy?: boolean;
 };
 
 const isPage = (href: string) => href.startsWith('/') && !href.endsWith('.pdf');
@@ -36,8 +36,8 @@ export function Button(props: LinkProps | ActionProps) {
     ? {
         type: props.type ?? 'button',
         onClick: props.onClick,
-        disabled: props.disabled,
-        'aria-disabled': props.inactive || undefined
+        'aria-disabled': props.inactive || props.busy || undefined,
+        'aria-busy': props.busy || undefined
       }
     : isExternal(props.href)
       ? { href: props.href, target: '_blank', rel: 'noreferrer noopener' }
@@ -56,8 +56,7 @@ export function Button(props: LinkProps | ActionProps) {
           'border-brand-mint-strong bg-brand-mint hover:border-brand-mint-deep hover:bg-brand-mint-strong',
         tone === 'lilac' &&
           'border-brand-lilac-strong bg-brand-lilac hover:border-brand-lilac-deep hover:bg-brand-lilac-strong',
-        isAction &&
-          'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+        isAction && 'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
         className
       )}
     >

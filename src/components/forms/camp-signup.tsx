@@ -11,7 +11,6 @@ import { campSkillLevels } from '@/lib/forms/schemas';
 import {
   ConsentField,
   FieldGroup,
-  HoneypotField,
   RadioGroupField,
   RequiredNote,
   TextAreaField,
@@ -149,7 +148,6 @@ export function CampSignupProvider({ children }: { children: ReactNode }) {
               />
             </FieldGroup>
             <ConsentField error={errors.consent} />
-            <HoneypotField />
             <RequiredNote />
             <HCaptcha
               key={captchaKey}
@@ -161,7 +159,7 @@ export function CampSignupProvider({ children }: { children: ReactNode }) {
               tone="yellow"
               type="submit"
               inactive={!hasToken}
-              disabled={sending}
+              busy={sending}
               className="mt-4"
             >
               Zapisz na Skate Trip Camp

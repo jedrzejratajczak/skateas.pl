@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { dirname, join, resolve as resolvePath } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -18,10 +18,23 @@ const COMPILER_OPTIONS = {
   isolatedModules: true
 };
 
+const PROJECT_URL = `${pathToFileURL(ROOT).href}/`;
+
+const isFile = path => statSync(path, { throwIfNoEntry: false })?.isFile();
+
 const locate = base =>
-  CANDIDATES.map(suffix => `${base}${suffix}`).find(
-    candidate => !candidate.endsWith('/') && existsSync(candidate)
-  );
+  CANDIDATES.map(suffix => `${base}${suffix}`).find(isFile);
+
+const resolveNext = (specifier, context, nextResolve) => {
+  try {
+    return nextResolve(`${specifier}.js`, context);
+  } catch (error) {
+    if (error?.code !== 'ERR_MODULE_NOT_FOUND') {
+      throw error;
+    }
+    return nextResolve(`${specifier}/index.js`, context);
+  }
+};
 
 const fileUrl = path => ({ url: pathToFileURL(path).href, shortCircuit: true });
 
@@ -30,14 +43,14 @@ const FACADE = '?esm-facade';
 registerHooks({
   resolve(specifier, context, nextResolve) {
     const fromProject =
-      context.parentURL?.startsWith(pathToFileURL(ROOT).href) &&
+      context.parentURL?.startsWith(PROJECT_URL) &&
       !context.parentURL.includes('/node_modules/');
     if (
       fromProject &&
       specifier.startsWith('next/') &&
       !specifier.endsWith('.js')
     ) {
-      const { url } = nextResolve(`${specifier}.js`, context);
+      const { url } = resolveNext(specifier, context, nextResolve);
       return { url: `${url}${FACADE}`, shortCircuit: true };
     }
     if (specifier.startsWith('@/')) {
@@ -77,7 +90,7 @@ registerHooks({
       const target = url.slice(0, -FACADE.length);
       return {
         format: 'module',
-        source: `import cjs from '${target}';\nexport * from '${target}';\nexport default cjs?.default ?? cjs;\n`,
+        source: `import cjs from ${JSON.stringify(target)};\nexport * from ${JSON.stringify(target)};\nexport default cjs?.default ?? cjs;\n`,
         shortCircuit: true
       };
     }

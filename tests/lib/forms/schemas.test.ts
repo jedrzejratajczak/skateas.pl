@@ -36,6 +36,30 @@ describe('form schemas', () => {
     ]);
   });
 
+  it('report every missing required field of the signup forms', () => {
+    assert.deepEqual(Object.keys(validate(forms.lesson, {})).sort(), [
+      'age',
+      'childName',
+      'consent',
+      'email',
+      'kind',
+      'name',
+      'phone',
+      'skills'
+    ]);
+    assert.deepEqual(Object.keys(validate(forms.camp, {})).sort(), [
+      'age',
+      'childName',
+      'consent',
+      'email',
+      'month',
+      'name',
+      'phone',
+      'skills',
+      'week'
+    ]);
+  });
+
   it('leave the extra message optional for signups', () => {
     assert.equal(
       validate(forms.lesson, { ...lessonValues, message: '' }).message,

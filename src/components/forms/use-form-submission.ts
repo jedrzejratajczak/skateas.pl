@@ -2,7 +2,6 @@
 
 import { type FormEvent, useRef, useState } from 'react';
 
-import { HONEYPOT_FIELD } from '@/lib/captcha';
 import { submitForm } from '@/lib/email/submit';
 import { type FormErrors, readValues, validate } from '@/lib/forms/rules';
 import { type FormName, forms } from '@/lib/forms/schemas';
@@ -50,14 +49,10 @@ export function useFormSubmission(
       focusFirstInvalid(form);
       return;
     }
-    const honeypot = new FormData(form).get(HONEYPOT_FIELD);
     sending.current = true;
     setStatus('sending');
     try {
-      await submitForm(name, token, {
-        ...values,
-        [HONEYPOT_FIELD]: typeof honeypot === 'string' ? honeypot : ''
-      });
+      await submitForm(name, token, values);
       form.reset();
       setErrors({});
       setValidated(false);
@@ -73,9 +68,11 @@ export function useFormSubmission(
   };
 
   const onChange = (event: FormEvent<HTMLFormElement>) => {
-    if (validated) {
-      setErrors(validate(schema, read(event.currentTarget)));
+    if (!validated) {
+      return;
     }
+    const found = validate(schema, read(event.currentTarget));
+    setErrors(token ? found : { ...found, [CAPTCHA_ERROR]: CAPTCHA_MESSAGE });
   };
 
   const onVerify = (value: string) => {

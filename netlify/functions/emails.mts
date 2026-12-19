@@ -1,9 +1,5 @@
 import { site } from '../../src/content/site';
-import {
-  HCAPTCHA_SITE_KEY,
-  HONEYPOT_FIELD,
-  isAllowedCaptchaHost
-} from '../../src/lib/captcha';
+import { HCAPTCHA_SITE_KEY, isAllowedCaptchaHost } from '../../src/lib/captcha';
 import { renderEmail, subjectFor } from '../../src/lib/email/template';
 import { readValues, validate } from '../../src/lib/forms/rules';
 import { forms, isFormName } from '../../src/lib/forms/schemas';
@@ -14,7 +10,11 @@ const UPSTREAM_TIMEOUT_MS = 8000;
 
 type Environment = { HCAPTCHA_SECRET?: string; RESEND_API_KEY?: string };
 
-const status = (code: number) => new Response(null, { status: code });
+const status = (code: number) =>
+  new Response(null, {
+    status: code,
+    headers: { 'cache-control': 'no-store' }
+  });
 
 async function readJson(request: Request) {
   const declared = Number(request.headers.get('content-length') ?? 0);
@@ -32,7 +32,18 @@ async function readJson(request: Request) {
   }
 }
 
-async function verifyCaptcha(secret: string, token: string) {
+const isJson = (request: Request) =>
+  request.headers
+    .get('content-type')
+    ?.split(';', 1)[0]
+    ?.trim()
+    .toLowerCase() === 'application/json';
+
+async function verifyCaptcha(
+  secret: string,
+  token: string,
+  signal: AbortSignal
+) {
   const response = await fetch('https://api.hcaptcha.com/siteverify', {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
@@ -41,10 +52,10 @@ async function verifyCaptcha(secret: string, token: string) {
       response: token,
       sitekey: HCAPTCHA_SITE_KEY
     }),
-    signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)
+    signal
   });
   if (!response.ok) {
-    return false;
+    throw new Error(`hCaptcha answered ${response.status}`);
   }
   const result = (await response.json()) as {
     success?: unknown;
@@ -65,7 +76,7 @@ export async function handleEmail(request: Request, env: Environment) {
   if (request.method !== 'POST') {
     return status(405);
   }
-  if (!request.headers.get('content-type')?.startsWith('application/json')) {
+  if (!isJson(request)) {
     return status(415);
   }
   if (!(env.HCAPTCHA_SECRET && env.RESEND_API_KEY)) {
@@ -87,12 +98,10 @@ export async function handleEmail(request: Request, env: Environment) {
   if (Object.keys(validate(schema, values)).length > 0) {
     return status(422);
   }
-  if (readValues(body, [HONEYPOT_FIELD])[HONEYPOT_FIELD] !== '') {
-    return status(204);
-  }
 
+  const signal = AbortSignal.timeout(UPSTREAM_TIMEOUT_MS);
   try {
-    if (!(await verifyCaptcha(env.HCAPTCHA_SECRET, token))) {
+    if (!(await verifyCaptcha(env.HCAPTCHA_SECRET, token, signal))) {
       return status(403);
     }
     const response = await fetch('https://api.resend.com/emails', {
@@ -109,14 +118,14 @@ export async function handleEmail(request: Request, env: Environment) {
         subject: subjectFor(form, values),
         html: renderEmail(form, values)
       }),
-      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS)
+      signal
     });
     if (!response.ok) {
       console.error('Resend rejected the email', response.status);
       return status(502);
     }
   } catch (failure) {
-    console.error('Email delivery failed', (failure as Error).name);
+    console.error('Email delivery failed', (failure as Error).message);
     return status(502);
   }
   return status(204);

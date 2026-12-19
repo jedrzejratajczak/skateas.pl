@@ -25,11 +25,6 @@ describe('ContactForm', () => {
     assert.ok(!button.includes(' disabled=""'));
   });
 
-  it('hides a trap field from people but not from bots', () => {
-    assert.ok(html.includes('name="website"'));
-    assert.ok(html.includes('tabindex="-1"') || html.includes('tabIndex="-1"'));
-  });
-
   it('helps browsers autofill contact details', () => {
     assert.match(html, /autocomplete="email"/i);
     assert.equal(attribute(html, 'form', 'aria-label'), 'Formularz kontaktowy');

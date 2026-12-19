@@ -47,6 +47,11 @@ export function Dialog({
         event.preventDefault();
         onClose();
       }}
+      onClose={() => {
+        if (open) {
+          onClose();
+        }
+      }}
       onMouseDown={event => {
         if (closeOnBackdrop && event.target === ref.current) {
           onClose();

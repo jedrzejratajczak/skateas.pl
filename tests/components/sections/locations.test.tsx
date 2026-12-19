@@ -11,9 +11,11 @@ describe('Locations', () => {
     const html = render(<Locations />);
     assert.equal([...html.matchAll(/<li /g)].length, locations.length);
     for (const location of locations) {
-      assert.match(
-        html,
-        new RegExp(`href="${location.mapUrl}" target="_blank"`)
+      assert.ok(
+        html.includes(
+          `href="${location.mapUrl.replaceAll('&', '&amp;')}" target="_blank"`
+        ),
+        location.mapUrl
       );
     }
   });

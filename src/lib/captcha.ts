@@ -9,5 +9,3 @@ export function isAllowedCaptchaHost(hostname: unknown) {
     (PRODUCTION_HOSTS.includes(hostname) || PREVIEW_HOST.test(hostname))
   );
 }
-
-export const HONEYPOT_FIELD = 'website';

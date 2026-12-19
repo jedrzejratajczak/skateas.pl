@@ -5,7 +5,8 @@ import { useEffect, useRef, useState } from 'react';
 import { site } from '@/content/site';
 import { HCAPTCHA_SITE_KEY } from '@/lib/captcha';
 
-const SCRIPT_URL = 'https://js.hcaptcha.com/1/api.js?render=explicit&hl=pl';
+const READY_CALLBACK = 'onHCaptchaReady';
+const SCRIPT_URL = `https://js.hcaptcha.com/1/api.js?render=explicit&hl=pl&onload=${READY_CALLBACK}`;
 const PRELOAD_MARGIN = '300px';
 
 type HCaptchaApi = {
@@ -25,25 +26,24 @@ type HCaptchaApi = {
 declare global {
   interface Window {
     hcaptcha?: HCaptchaApi;
+    [READY_CALLBACK]?: () => void;
   }
 }
 
 let loading: Promise<HCaptchaApi> | null = null;
 
 function loadHCaptcha() {
-  if (window.hcaptcha) {
-    return Promise.resolve(window.hcaptcha);
-  }
   loading ??= new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = SCRIPT_URL;
     script.async = true;
     const fail = (message: string) => {
       loading = null;
+      delete window[READY_CALLBACK];
       script.remove();
       reject(new Error(message));
     };
-    script.onload = () =>
+    window[READY_CALLBACK] = () =>
       window.hcaptcha
         ? resolve(window.hcaptcha)
         : fail('hCaptcha did not initialise');

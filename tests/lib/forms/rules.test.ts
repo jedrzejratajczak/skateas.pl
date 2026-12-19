@@ -52,9 +52,15 @@ describe('email', () => {
     'jan@',
     '@example.com',
     'jan@example',
-    'a b@c.pl'
+    'a b@c.pl',
+    'a<b@c.pl',
+    'a,b@c.pl',
+    '"a"@c.pl',
+    'a\u0001b@c.pl',
+    `${'a'.repeat(250)}@c.pl`
   ]) {
-    it(`rejects ${invalid}`, () => assert.equal(rule(invalid), 'bad email'));
+    it(`rejects ${JSON.stringify(invalid).slice(0, 40)}`, () =>
+      assert.equal(rule(invalid), 'bad email'));
   }
 });
 
@@ -168,6 +174,12 @@ describe('readValues', () => {
       readValues({ name: 'Jan', age: 9, extra: 'x' }, ['name', 'age', 'email']),
       { name: 'Jan', age: '', email: '' }
     );
+  });
+
+  it('trims surrounding whitespace', () => {
+    assert.deepEqual(readValues({ email: '  jan@example.com\n' }, ['email']), {
+      email: 'jan@example.com'
+    });
   });
 
   it('handles non-object input', () => {

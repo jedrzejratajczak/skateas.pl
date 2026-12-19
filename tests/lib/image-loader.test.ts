@@ -8,7 +8,11 @@ const originalEnv = env.NODE_ENV;
 
 describe('netlifyImageLoader', () => {
   afterEach(() => {
-    env.NODE_ENV = originalEnv;
+    if (originalEnv === undefined) {
+      delete env.NODE_ENV;
+    } else {
+      env.NODE_ENV = originalEnv;
+    }
   });
 
   it('routes images through the Netlify Image CDN in production', () => {
@@ -30,6 +34,14 @@ describe('netlifyImageLoader', () => {
       'https://skateas.pl'
     );
     assert.equal(url.searchParams.get('q'), '75');
+  });
+
+  it('serves vector images as they are', () => {
+    env.NODE_ENV = 'production';
+    assert.equal(
+      netlifyImageLoader({ src: '/icons/logo.svg', width: 100 }),
+      '/icons/logo.svg'
+    );
   });
 
   it('serves the original file during development', () => {

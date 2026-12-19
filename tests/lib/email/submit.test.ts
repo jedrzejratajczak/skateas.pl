@@ -20,6 +20,11 @@ describe('submitForm', () => {
     const [call] = mock.calls;
     assert.equal(call?.url, EMAIL_ENDPOINT);
     assert.equal(call?.init?.method, 'POST');
+    assert.equal(
+      new Headers(call?.init?.headers).get('content-type'),
+      'application/json'
+    );
+    assert.ok(call?.init?.signal);
     assert.deepEqual(JSON.parse(String(call?.init?.body)), {
       ...contactValues,
       form: 'contact',

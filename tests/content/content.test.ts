@@ -14,6 +14,7 @@ import { locations } from '@/content/locations';
 import { isGroup, navigation } from '@/content/navigation';
 import { routes } from '@/content/routes';
 import { site } from '@/content/site';
+import { baseOpenGraph } from '@/lib/metadata';
 
 import { imageSize } from '../support/image-size';
 
@@ -74,7 +75,8 @@ describe('images', () => {
     ...reviewPairs.flat(),
     ...galleryPhotos,
     camp.poster,
-    camp.schedule
+    camp.schedule,
+    ...baseOpenGraph.images.map(image => ({ ...image, src: image.url }))
   ];
 
   it('declare the real dimensions of every file', () => {

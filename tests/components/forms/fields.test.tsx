@@ -8,7 +8,7 @@ import {
 } from '@/components/forms/fields';
 import { site } from '@/content/site';
 
-import { attribute, render } from '../../support/render';
+import { attribute, render, tagWith } from '../../support/render';
 
 describe('TextField', () => {
   it('labels the input it renders', () => {
@@ -52,13 +52,29 @@ describe('RadioGroupField', () => {
         options={['Lipiec', 'Sierpień']}
       />
     );
-    assert.match(html, /role="radiogroup"/);
-    const labelledBy = attribute(html, 'div', 'aria-labelledby');
+    const group = tagWith(html, 'div', 'role="radiogroup"') ?? '';
+    const labelledBy = group.match(/aria-labelledby="([^"]+)"/)?.[1];
+    assert.ok(labelledBy);
     assert.match(html, new RegExp(`<p id="${labelledBy}"[^>]*>Miesiąc`));
     assert.equal(
       [...html.matchAll(/<input type="radio"[^>]*name="month"/g)].length,
       2
     );
+  });
+
+  it('describes an error on the whole group', () => {
+    const html = render(
+      <RadioGroupField
+        name="month"
+        label="Miesiąc"
+        options={['Lipiec']}
+        error="Wybierz miesiąc"
+      />
+    );
+    const group = tagWith(html, 'div', 'role="radiogroup"') ?? '';
+    const describedBy = group.match(/aria-describedby="([^"]+)"/)?.[1];
+    assert.ok(describedBy);
+    assert.match(html, new RegExp(`id="${describedBy}"[^>]*>Wybierz miesiąc`));
   });
 });
 
@@ -68,5 +84,14 @@ describe('ConsentField', () => {
     assert.equal(attribute(html, 'input', 'name'), 'consent');
     assert.equal(attribute(html, 'a', 'href'), site.documents.privacyPolicy);
     assert.equal(attribute(html, 'a', 'target'), '_blank');
+    assert.equal(attribute(html, 'a', 'rel'), 'noreferrer noopener');
+  });
+
+  it('describes an error and marks the checkbox invalid', () => {
+    const html = render(<ConsentField error="Zgoda jest wymagana" />);
+    const id = attribute(html, 'input', 'id');
+    assert.equal(attribute(html, 'input', 'aria-invalid'), 'true');
+    assert.equal(attribute(html, 'input', 'aria-describedby'), `${id}-error`);
+    assert.match(html, new RegExp(`id="${id}-error"[^>]*>Zgoda jest wymagana`));
   });
 });

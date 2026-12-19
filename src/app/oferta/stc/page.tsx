@@ -12,17 +12,16 @@ import {
   campLearningOutcomes,
   campReasons,
   campSafety,
-  campStops
+  campStops,
+  campYear
 } from '@/content/camp';
 import { camp } from '@/content/images';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
   path: '/oferta/stc',
-  title:
-    'Skate Trip Camp 2026 - półkolonie na deskorolce | Akademia Skateboardingu',
-  description:
-    'Skate Trip Camp 2026: aktywne półkolonie na deskorolce dla dzieci i młodzieży 8–16 lat. 5 dni, 5 skateparków, lipiec i sierpień 2026. Zapisz dziecko!',
+  title: `Skate Trip Camp ${campYear} - półkolonie na deskorolce | Akademia Skateboardingu`,
+  description: `Skate Trip Camp ${campYear}: aktywne półkolonie na deskorolce dla dzieci i młodzieży 8–16 lat. 5 dni, 5 skateparków, lipiec i sierpień ${campYear}. Zapisz dziecko!`,
   keywords:
     'półkolonie deskorolka, Skate Trip Camp, obóz skateboardowy dla dzieci, wakacje na deskorolce Wrocław'
 });
@@ -35,7 +34,7 @@ export default function CampPage() {
           <Title
             level="h1"
             title="Skate Trip Camp"
-            subtitle="2026"
+            subtitle={String(campYear)}
             titleClassName="text-brand-yellow -left-4 md:-left-8"
             subtitleClassName="left-6 md:left-10"
           />
@@ -43,7 +42,7 @@ export default function CampPage() {
             Aktywne półkolonie na deskorolce 🚐🛹
           </p>
           <p className="font-roboto text-base font-bold text-brand-yellow xl:text-xl">
-            Lipiec i sierpień 2026 | dzieci i młodzież 8–16 lat
+            Lipiec i sierpień {campYear} | dzieci i młodzież 8–16 lat
           </p>
           <div className="flex flex-col gap-4 font-roboto text-sm text-white sm:text-base xl:text-lg">
             <p>
@@ -65,7 +64,7 @@ export default function CampPage() {
         <div className="relative flex justify-center">
           <ZoomableImage
             picture={camp.poster}
-            alt="Skate Trip Camp 2026 Plakat"
+            alt={`Skate Trip Camp ${campYear} Plakat`}
             preload
             sizes="(min-width: 1024px) 500px, 100vw"
             className="h-[300px] w-full max-w-[500px] sm:h-[400px] lg:h-[550px]"
@@ -135,7 +134,7 @@ export default function CampPage() {
         </div>
         <ZoomableImage
           picture={camp.schedule}
-          alt="Skate Trip Camp 2026 Harmonogram"
+          alt={`Skate Trip Camp ${campYear} Harmonogram`}
           sizes="(min-width: 1024px) 450px, 100vw"
           className="h-[400px] w-full"
         />
@@ -221,7 +220,7 @@ export default function CampPage() {
               </div>
               <div>
                 <dt className="inline font-bold">Termin:</dt>{' '}
-                <dd className="inline">lipiec & sierpień 2026</dd>
+                <dd className="inline">lipiec & sierpień {campYear}</dd>
               </div>
               <div className="mt-4 font-poetsen-one text-2xl font-bold text-brand-yellow">
                 <dt className="inline">Koszt:</dt>{' '}

@@ -11,7 +11,6 @@ import type { Tone } from '@/lib/tone';
 import {
   ConsentField,
   FieldGroup,
-  HoneypotField,
   RadioGroupField,
   RequiredNote,
   TextAreaField,
@@ -140,7 +139,6 @@ export function LessonSignup({
               />
             </FieldGroup>
             <ConsentField error={errors.consent} />
-            <HoneypotField />
             <RequiredNote />
             <HCaptcha
               key={captchaKey}
@@ -152,7 +150,7 @@ export function LessonSignup({
               tone="yellow"
               type="submit"
               inactive={!hasToken}
-              disabled={sending}
+              busy={sending}
             >
               Zapisz
             </Button>

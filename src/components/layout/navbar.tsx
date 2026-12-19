@@ -7,11 +7,15 @@ import { CloseIcon, MenuIcon } from '@/components/ui/icons';
 import { Brand } from './brand';
 import { DesktopMenu } from './desktop-menu';
 import { MobileMenu } from './mobile-menu';
+import { useCurrentPath } from './use-current-path';
 
 const DESKTOP_QUERY = '(min-width: 48rem)';
 
 export function Navbar() {
-  const [open, setOpen] = useState(false);
+  const pathname = useCurrentPath();
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null);
   const toggle = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const Icon = open ? CloseIcon : MenuIcon;
@@ -23,13 +27,13 @@ export function Navbar() {
     const desktop = window.matchMedia(DESKTOP_QUERY);
     const closeOnDesktop = () => {
       if (desktop.matches) {
-        setOpen(false);
+        setOpenOn(null);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         toggle.current?.focus();
-        setOpen(false);
+        setOpenOn(null);
       }
     };
     desktop.addEventListener('change', closeOnDesktop);
@@ -55,7 +59,7 @@ export function Navbar() {
             aria-label={open ? 'Zamknij menu' : 'Otwórz menu'}
             aria-expanded={open}
             aria-controls={menuId}
-            onClick={() => setOpen(current => !current)}
+            onClick={() => setOpen(!open)}
           >
             <Icon
               size={32}

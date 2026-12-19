@@ -24,11 +24,11 @@ describe('Navbar', () => {
   });
 
   it('keeps the closed offer dropdown out of the tab order', () => {
-    assert.match(
-      html,
-      /aria-expanded="false"[^>]*aria-controls="[^"]+"[^>]*>Oferta/
-    );
-    assert.match(html, /<ul id="[^"]+" inert=""/);
+    const controls = html.match(
+      /aria-expanded="false"[^>]*aria-controls="([^"]+)"[^>]*>Oferta/
+    )?.[1];
+    assert.ok(controls);
+    assert.match(html, new RegExp(`<ul id="${controls}" inert=""`));
   });
 
   it('links every offer page in both menus', () => {

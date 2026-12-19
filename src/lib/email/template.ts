@@ -1,3 +1,4 @@
+import { campYear } from '../../content/camp';
 import type { FormValues } from '../forms/rules';
 import type { FormName } from '../forms/schemas';
 
@@ -26,7 +27,7 @@ export function escapeHtml(value: string) {
 
 export function describeLessons(form: FormName, values: FormValues) {
   if (form === 'camp') {
-    return `Skate Trip Camp 2026 (${values.month} - ${values.week})`;
+    return `Skate Trip Camp ${campYear} (${values.month} - ${values.week})`;
   }
   return values.kind === 'individual'
     ? 'Zajęcia indywidualne'

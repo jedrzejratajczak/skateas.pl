@@ -26,7 +26,13 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
       return;
     }
     const close = () => setOpen(false);
-    const onPointerDown = (event: MouseEvent) => {
+    const desktop = window.matchMedia('(min-width: 48rem)');
+    const closeOffDesktop = () => {
+      if (!desktop.matches) {
+        close();
+      }
+    };
+    const onPointerDown = (event: PointerEvent) => {
       if (!ref.current?.contains(event.target as Node)) {
         close();
       }
@@ -37,12 +43,12 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
         close();
       }
     };
-    window.addEventListener('resize', close);
-    window.addEventListener('mousedown', onPointerDown);
+    desktop.addEventListener('change', closeOffDesktop);
+    window.addEventListener('pointerdown', onPointerDown);
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      window.removeEventListener('resize', close);
-      window.removeEventListener('mousedown', onPointerDown);
+      desktop.removeEventListener('change', closeOffDesktop);
+      window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [open]);
@@ -76,7 +82,7 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
         inert={!open}
         className={cn(
           'absolute top-[55px] left-0 flex w-max flex-col gap-3 overflow-hidden border-line bg-surface transition-all',
-          open ? 'max-h-[220px] border p-2' : 'max-h-0 border-0 p-0'
+          open ? 'max-h-[500px] border p-2' : 'max-h-0 border-0 p-0'
         )}
       >
         {group.links.map(({ href, name }) => (

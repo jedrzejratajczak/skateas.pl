@@ -57,11 +57,6 @@
     border-color: var(--color-gray-200, currentcolor);
   }
 
-  input::placeholder,
-  textarea::placeholder {
-    color: var(--color-gray-400);
-  }
-
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -71,8 +66,7 @@
   input:where([type="text"]),
   input:where([type="email"]),
   input:where([type="tel"]),
-  textarea,
-  select {
+  textarea {
     appearance: none;
     background-color: #fff;
     border-color: #6b7280;
@@ -88,8 +82,7 @@
   input:where([type="text"]):focus,
   input:where([type="email"]):focus,
   input:where([type="tel"]):focus,
-  textarea:focus,
-  select:focus {
+  textarea:focus {
     outline: 2px solid transparent;
     outline-offset: 2px;
     --tw-ring-offset-width: 0px;
@@ -108,15 +101,6 @@
   textarea::placeholder {
     color: #6b7280;
     opacity: 1;
-  }
-
-  select {
-    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-    background-position: right 0.5rem center;
-    background-repeat: no-repeat;
-    background-size: 1.5em 1.5em;
-    padding-right: 2.5rem;
-    print-color-adjust: exact;
   }
 
   input:where([type="checkbox"]),

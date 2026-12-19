@@ -12,6 +12,12 @@ const skip = existsSync(OUT) ? false : 'run pnpm build first';
 const htmlFor = (path: string) =>
   readFileSync(join(OUT, path === '/' ? 'index.html' : `${path}.html`), 'utf8');
 
+const canonicalFor = (path: string) =>
+  new URL(path, site.url).href.replace(/\/$/, '');
+
+const phoneDigits = site.phone.href.replace(/\D/g, '').slice(-9);
+const phonePattern = new RegExp(phoneDigits.split('').join('[\\s.-]?'));
+
 const meta = (html: string, property: string) =>
   html.match(new RegExp(`<meta property="${property}" content="([^"]*)"`))?.[1];
 
@@ -31,21 +37,25 @@ describe('built pages', { skip }, () => {
       it('declares its own canonical address', () => {
         assert.ok(
           html.includes(
-            `<link rel="canonical" href="${new URL(route.path, site.url).href.replace(/\/$/, '')}"/>`
+            `<link rel="canonical" href="${canonicalFor(route.path)}"/>`
           )
         );
       });
 
       it('keeps the full social preview', () => {
-        assert.ok(meta(html, 'og:image'));
+        assert.ok(meta(html, 'og:image')?.startsWith(site.url));
         assert.equal(meta(html, 'og:site_name'), site.name);
         assert.equal(meta(html, 'og:locale'), 'pl_PL');
+        assert.equal(meta(html, 'og:type'), 'website');
+        assert.equal(meta(html, 'og:url'), canonicalFor(route.path));
         assert.ok(meta(html, 'og:title'));
+        assert.ok(meta(html, 'og:description'));
       });
 
       it('does not expose the phone number before it is revealed', () => {
         assert.ok(!html.includes(site.phone.href));
-        assert.ok(!html.includes(site.phone.href.replace('tel:', '')));
+        assert.ok(!html.includes(site.phone.label));
+        assert.doesNotMatch(html, phonePattern);
       });
 
       it('loads no third-party script up front', () => {
@@ -59,6 +69,7 @@ describe('built pages', { skip }, () => {
     const titles = routes.map(
       route => htmlFor(route.path).match(/<title>([^<]*)<\/title>/)?.[1]
     );
+    assert.ok(titles.every(Boolean));
     assert.equal(new Set(titles).size, routes.length);
   });
 

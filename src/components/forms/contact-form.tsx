@@ -2,13 +2,7 @@
 
 import { Button } from '@/components/ui/button';
 
-import {
-  ConsentField,
-  HoneypotField,
-  RequiredNote,
-  TextAreaField,
-  TextField
-} from './fields';
+import { ConsentField, RequiredNote, TextAreaField, TextField } from './fields';
 import { HCaptcha } from './h-captcha';
 import { MESSAGE_SENT, StatusDialogs } from './status-dialogs';
 import { useFormSubmission } from './use-form-submission';
@@ -66,7 +60,6 @@ export function ContactForm() {
         error={errors.message}
       />
       <ConsentField error={errors.consent} />
-      <HoneypotField />
       <RequiredNote />
       <HCaptcha
         key={captchaKey}
@@ -74,12 +67,7 @@ export function ContactForm() {
         onExpire={onExpire}
         error={errors.captcha}
       />
-      <Button
-        tone="lilac"
-        type="submit"
-        inactive={!hasToken}
-        disabled={sending}
-      >
+      <Button tone="lilac" type="submit" inactive={!hasToken} busy={sending}>
         Wyślij wiadomość
       </Button>
     </form>

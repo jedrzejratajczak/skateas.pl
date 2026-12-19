@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
+import { campYear } from '@/content/camp';
 import {
   describeLessons,
   escapeHtml,
@@ -38,7 +39,7 @@ describe('describeLessons', () => {
   it('combines the camp month and week', () => {
     assert.equal(
       describeLessons('camp', campValues),
-      'Skate Trip Camp 2026 (Lipiec - 06-10.07)'
+      `Skate Trip Camp ${campYear} (Lipiec - 06-10.07)`
     );
   });
 });
@@ -50,17 +51,38 @@ describe('subjectFor', () => {
       'Formularz skateas.pl: Wiadomość ze strony (Jan Kowalski)'
     );
     assert.equal(
+      subjectFor('lesson', lessonValues),
+      'Formularz skateas.pl: Zapis na zajęcia (Anna Nowak)'
+    );
+    assert.equal(
       subjectFor('camp', campValues),
       'Formularz skateas.pl: Zapis na Skate Trip Camp (Anna Nowak)'
     );
   });
 
+  it('leaves out an empty sender name', () => {
+    assert.equal(
+      subjectFor('contact', { ...contactValues, name: ' ' }),
+      'Formularz skateas.pl: Wiadomość ze strony'
+    );
+  });
+
+  it('shortens a very long sender name', () => {
+    const subject = subjectFor('contact', {
+      ...contactValues,
+      name: 'x'.repeat(200)
+    });
+    assert.ok(subject.includes(`(${'x'.repeat(80)})`));
+    assert.ok(!subject.includes('x'.repeat(81)));
+  });
+
   it('strips line breaks from the sender name', () => {
-    assert.ok(
-      !subjectFor('contact', {
+    assert.equal(
+      subjectFor('contact', {
         ...contactValues,
         name: 'Jan\r\nBcc: x@y.pl'
-      }).includes('\n')
+      }),
+      'Formularz skateas.pl: Wiadomość ze strony (Jan Bcc: x@y.pl)'
     );
   });
 });
@@ -89,11 +111,28 @@ describe('renderEmail', () => {
   });
 
   it('keeps line breaks of a multiline message', () => {
-    const html = renderEmail('contact', {
-      ...contactValues,
-      message: 'Pierwsza linia\nDruga linia'
+    for (const lineBreak of ['\n', '\r\n']) {
+      const html = renderEmail('contact', {
+        ...contactValues,
+        message: `Pierwsza linia${lineBreak}Druga linia`
+      });
+      assert.ok(html.includes('Pierwsza linia<br>Druga linia'));
+    }
+  });
+
+  it('renders a lesson signup with its kind', () => {
+    const html = renderEmail('lesson', lessonValues);
+    assert.match(html, /<p>Wybrane zajęcia: Zajęcia grupowe<\/p>/);
+    assert.match(html, /<p>Dziecko: Ola Nowak<\/p>/);
+  });
+
+  it('escapes the camp month and week', () => {
+    const html = renderEmail('camp', {
+      ...campValues,
+      month: '<b>Lipiec</b>',
+      week: '<i>1</i>'
     });
-    assert.ok(html.includes('Pierwsza linia<br>Druga linia'));
+    assert.doesNotMatch(html, /<b>|<i>/);
   });
 
   it('neutralises HTML injected through form fields', () => {

@@ -63,6 +63,7 @@ export function Carousel({ label, slideLabel, slides }: CarouselProps) {
     }
     const distance = x - swipeStart.current;
     swipeStart.current = null;
+    setStopped(true);
     if (Math.abs(distance) >= SWIPE_PX) {
       goTo(current + (distance < 0 ? 1 : -1));
     }
@@ -83,9 +84,6 @@ export function Carousel({ label, slideLabel, slides }: CarouselProps) {
           swipeStart.current = event.clientX;
         }}
         onPointerUp={event => finishSwipe(event.clientX)}
-        onPointerLeave={() => {
-          swipeStart.current = null;
-        }}
         onPointerCancel={() => {
           swipeStart.current = null;
         }}
@@ -96,13 +94,12 @@ export function Carousel({ label, slideLabel, slides }: CarouselProps) {
               key={position < count ? slide.key : `${slide.key}-clone`}
               aria-hidden={position >= count}
               aria-roledescription="slajd"
-              className="w-full shrink-0 grow-0 backface-hidden transform-3d min-[464px]:w-1/2 lg:w-1/3"
-              style={{
-                transform: `translateX(-${index * 100}%)`,
-                transition: animate
-                  ? `transform ${SLIDE_MS}ms ease-in-out`
-                  : 'none'
-              }}
+              className={cn(
+                'w-full shrink-0 grow-0 backface-hidden transform-3d min-[464px]:w-1/2 lg:w-1/3',
+                animate &&
+                  'transition-transform duration-400 ease-in-out motion-reduce:transition-none'
+              )}
+              style={{ transform: `translateX(-${index * 100}%)` }}
             >
               {slide.content}
             </li>
@@ -118,7 +115,7 @@ export function Carousel({ label, slideLabel, slides }: CarouselProps) {
               aria-current={current === position}
               onClick={() => goTo(position)}
               className={cn(
-                'relative mr-1.5 inline-block size-3.5 cursor-pointer rounded-full border-2 border-white p-0 transition-[background] duration-500 after:absolute after:-inset-[7px] after:content-[""]',
+                'relative mr-1.5 inline-block size-3.5 cursor-pointer rounded-full border-2 border-white p-0 transition-[background] duration-500 after:absolute after:-inset-x-[3px] after:-inset-y-[7px] after:content-[""]',
                 current === position && 'bg-white'
               )}
             />

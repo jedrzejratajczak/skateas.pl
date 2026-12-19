@@ -1,3 +1,5 @@
+export const campYear = 2026;
+
 export const campStops = [
   { city: 'Brzeg', description: 'kryty i otwarty skatepark' },
   { city: 'Leszno', description: 'skateplaza' },

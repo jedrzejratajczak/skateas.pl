@@ -36,7 +36,7 @@ describe('Button as an action', () => {
     assert.ok(!html.includes('bg-brand-yellow'));
   });
 
-  it('stays focusable when inactive and blocks clicks only while busy', () => {
+  it('stays focusable when inactive or busy', () => {
     const inactive = render(
       <Button tone="lilac" inactive>
         Ok
@@ -44,18 +44,16 @@ describe('Button as an action', () => {
     );
     assert.equal(attribute(inactive, 'button', 'aria-disabled'), 'true');
     assert.equal(attribute(inactive, 'button', 'disabled'), undefined);
-    assert.equal(
-      attribute(
-        render(
-          <Button tone="lilac" disabled>
-            Ok
-          </Button>
-        ),
-        'button',
-        'disabled'
-      ),
-      ''
+    assert.equal(attribute(inactive, 'button', 'aria-busy'), undefined);
+
+    const busy = render(
+      <Button tone="lilac" busy>
+        Ok
+      </Button>
     );
+    assert.equal(attribute(busy, 'button', 'aria-disabled'), 'true');
+    assert.equal(attribute(busy, 'button', 'aria-busy'), 'true');
+    assert.equal(attribute(busy, 'button', 'disabled'), undefined);
   });
 
   it('hides the decorative arrow from screen readers', () => {

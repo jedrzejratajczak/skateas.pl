@@ -38,7 +38,3 @@
   [headers.values]
     Cache-Control = "public, max-age=604800"
 
-[[headers]]
-  for = "/api/*"
-  [headers.values]
-    Cache-Control = "no-store"

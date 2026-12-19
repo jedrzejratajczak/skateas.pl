@@ -53,7 +53,7 @@ export function ZoomableImage({
         label={alt}
         className="cursor-zoom-out bg-black/95 p-4 backdrop-blur-md open:flex open:items-center open:justify-center"
       >
-        <div className="relative h-full w-full max-w-6xl">
+        <div className="pointer-events-none relative h-full w-full max-w-6xl">
           {open && (
             <Image
               src={picture.src}
@@ -67,7 +67,7 @@ export function ZoomableImage({
             type="button"
             aria-label="Zamknij powiększenie"
             onClick={() => setOpen(false)}
-            className="absolute top-4 right-4 rounded-full bg-white/20 p-2 text-white transition-colors hover:bg-white/40"
+            className="pointer-events-auto absolute top-4 right-4 rounded-full bg-white/20 p-2 text-white transition-colors hover:bg-white/40"
           >
             <svg
               aria-hidden="true"

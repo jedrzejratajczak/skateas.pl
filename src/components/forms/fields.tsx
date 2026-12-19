@@ -1,7 +1,6 @@
 import { type ReactNode, useId } from 'react';
 
 import { site } from '@/content/site';
-import { HONEYPOT_FIELD } from '@/lib/captcha';
 import { cn } from '@/lib/cn';
 
 type FieldProps = {
@@ -70,8 +69,8 @@ export function TextField({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
-          'rounded-full border border-white bg-transparent px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-transparent focus:ring-2 focus:ring-amber-300 lg:text-base',
-          error && 'border-0 ring-2 ring-red-500'
+          'rounded-full bg-transparent px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-transparent focus:ring-2 focus:ring-amber-300 lg:text-base',
+          error ? 'border-0 ring-2 ring-red-500' : 'border border-white'
         )}
       />
       <FieldError id={`${id}-error`} error={error} />
@@ -100,8 +99,8 @@ export function TextAreaField({
         aria-invalid={Boolean(error)}
         aria-describedby={error ? `${id}-error` : undefined}
         className={cn(
-          'rounded-2xl border border-white bg-transparent px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-transparent focus:ring-2 focus:ring-amber-300 lg:text-base',
-          error && 'border-0 ring-2 ring-red-500'
+          'rounded-2xl bg-transparent px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-transparent focus:ring-2 focus:ring-amber-300 lg:text-base',
+          error ? 'border-0 ring-2 ring-red-500' : 'border border-white'
         )}
       />
       <FieldError id={`${id}-error`} error={error} />
@@ -158,8 +157,10 @@ export function ConsentField({ error }: { error?: string }) {
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
           className={cn(
-            'rounded-[5px] border border-purple-400 bg-white text-purple-400 ring-offset-transparent! checked:bg-purple-400 checked:ring-0 hover:border-purple-500 hover:checked:bg-purple-500 focus:ring-1 focus:ring-amber-300',
-            error && 'border-transparent ring-2 ring-red-400'
+            'rounded-[5px] border bg-white text-purple-400 ring-offset-transparent! checked:bg-purple-400 checked:ring-0 hover:checked:bg-purple-500 focus:ring-1 focus:ring-amber-300',
+            error
+              ? 'border-transparent ring-2 ring-red-400'
+              : 'border-purple-400 hover:border-purple-500'
           )}
         />
         <label htmlFor={id}>
@@ -218,24 +219,5 @@ export function RequiredNote() {
     <p className="self-start font-roboto text-xs text-white lg:text-sm">
       * pola obowiązkowe
     </p>
-  );
-}
-
-export function HoneypotField() {
-  return (
-    <div
-      aria-hidden="true"
-      className="absolute -left-[9999px] h-px w-px overflow-hidden"
-    >
-      <label>
-        Strona internetowa
-        <input
-          type="text"
-          name={HONEYPOT_FIELD}
-          tabIndex={-1}
-          autoComplete="off"
-        />
-      </label>
-    </div>
   );
 }
