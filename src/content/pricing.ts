@@ -1,5 +1,4 @@
 import type { LessonKind } from '../lib/forms/schemas';
-import type { Tone } from '../lib/tone';
 
 export type PricePoint = { price: string; description: string };
 
@@ -9,7 +8,7 @@ type PricingAction =
 
 export type PricingCard = {
   title: string;
-  tone: Tone;
+  featured?: boolean;
   pricePoints: PricePoint[];
   features: string[];
   action: PricingAction;
@@ -19,7 +18,7 @@ export type PricingCard = {
 export const pricingCards: PricingCard[] = [
   {
     title: 'Zajęcia grupowe',
-    tone: 'yellow',
+    featured: true,
     pricePoints: [
       { price: '300 zł', description: 'miesięcznie, grupa powyżej 3 osób' }
     ],
@@ -38,7 +37,6 @@ export const pricingCards: PricingCard[] = [
   },
   {
     title: 'Zajęcia indywidualne',
-    tone: 'mint',
     pricePoints: [
       { price: '120 zł', description: 'jedna osoba, lekcja 60 min' },
       {
@@ -60,7 +58,6 @@ export const pricingCards: PricingCard[] = [
   },
   {
     title: 'Warsztaty',
-    tone: 'lilac',
     pricePoints: [
       { price: 'Wycena', description: 'indywidualna, dla grup 10-15 osób' }
     ],
@@ -85,11 +82,11 @@ export type PricingNote = { title: string; text: string };
 export const pricingNotes: PricingNote[] = [
   {
     title: 'Sprzęt',
-    text: 'Każde zajęcia obejmują wypożyczenie deskorolki, kasku i ochraniaczy. Własny sprzęt też można zabrać.'
+    text: 'Brakującą deskorolkę, kask albo ochraniacze wypożyczysz u nas, jeśli dasz znać co najmniej dzień przed zajęciami. Własny sprzęt też można zabrać.'
   },
   {
     title: 'Płatność',
-    text: 'Opłatę pobieramy przed rozpoczęciem zajęć, gotówką albo przelewem. Numer konta znajdziesz w regulaminie.'
+    text: 'Opłata do 10. dnia miesiąca z góry: gotówką na zajęciach, BLIK-iem albo przelewem. Numer konta i dane do BLIK-a znajdziesz w regulaminie.'
   },
   {
     title: 'Zła pogoda',

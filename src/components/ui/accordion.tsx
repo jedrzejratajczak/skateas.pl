@@ -3,44 +3,27 @@
 import { useId, useState } from 'react';
 
 import { cn } from '@/lib/cn';
-import type { Tone } from '@/lib/tone';
 
 import { PlusIcon } from './icons';
 
-type AccordionItemProps = { title: string; tone?: Tone; children: string };
+type AccordionItemProps = { title: string; children: string };
 
-export function AccordionItem({
-  title,
-  tone = 'yellow',
-  children
-}: AccordionItemProps) {
+export function AccordionItem({ title, children }: AccordionItemProps) {
   const [open, setOpen] = useState(false);
   const panelId = useId();
 
   return (
-    <div className="border-b border-line">
+    <div className="border-b-2 border-line">
       <h3>
         <button
           type="button"
           aria-expanded={open}
           aria-controls={panelId}
           onClick={() => setOpen(current => !current)}
-          className="group/accordion flex min-h-14 w-full items-center justify-between gap-4 py-4 text-start text-body font-medium text-fg lg:text-body-lg"
+          className="group/accordion flex min-h-14 w-full items-center justify-between gap-4 py-4 text-start text-body font-medium text-fg transition-colors duration-[120ms] lg:text-body-lg pointer-fine:hover:bg-surface-soft/50"
         >
           {title}
-          <span
-            className={cn(
-              'grid size-9 shrink-0 place-items-center rounded-full border border-line transition-colors duration-[120ms]',
-              tone === 'yellow' &&
-                'text-brand-yellow group-hover/accordion:border-brand-yellow',
-              tone === 'mint' &&
-                'text-brand-mint group-hover/accordion:border-brand-mint',
-              tone === 'blue' &&
-                'text-brand-blue group-hover/accordion:border-brand-blue',
-              tone === 'lilac' &&
-                'text-brand-lilac group-hover/accordion:border-brand-lilac'
-            )}
-          >
+          <span className="grid size-9 shrink-0 place-items-center rounded-full border border-line text-brand-yellow transition-colors duration-[120ms] group-hover/accordion:border-brand-yellow">
             <PlusIcon
               className={cn(
                 'size-5 transition-transform duration-[220ms] ease-standard motion-reduce:transition-none',

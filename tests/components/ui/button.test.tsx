@@ -24,15 +24,9 @@ describe('Button as an action', () => {
     assert.ok(html.includes('m-auto'));
   });
 
-  it('draws the secondary and tone variants without the primary fill', () => {
+  it('draws the secondary variant without the primary fill', () => {
     const secondary = render(<Button variant="secondary">Ok</Button>);
     assert.ok(!secondary.includes('bg-brand-yellow'));
-    const mint = render(
-      <Button variant="tone" tone="mint">
-        Ok
-      </Button>
-    );
-    assert.ok(mint.includes('bg-brand-mint'));
   });
 
   it('meets the 44px touch target in every size', () => {

@@ -31,7 +31,6 @@ describe('ItemCards', () => {
     const html = render(
       <ItemCards
         title="Grupa"
-        tone="yellow"
         items={[
           { title: 'Podstawowa', text: 'a' },
           { title: 'Zaawansowana', text: 'b' }

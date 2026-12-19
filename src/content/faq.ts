@@ -4,7 +4,7 @@ export const questions: Question[] = [
   {
     title: 'Czy jazda na deskorolce jest bezpieczna?',
     answer:
-      'Tak. Każdy uczestnik jeździ w kasku i ochraniaczach na kolana i łokcie, a instruktor pilnuje, żeby wszystko działo się w kontrolowanych warunkach. Od pierwszych zajęć uczymy też bezpiecznego upadania.'
+      'Tak. Na zajęciach obowiązuje kask, a ochraniacze na kolana i łokcie zdecydowanie zalecamy. Instruktor pilnuje, żeby wszystko działo się w kontrolowanych warunkach, a od pierwszych zajęć uczymy też bezpiecznego upadania.'
   },
   {
     title: 'Moje dziecko nigdy nie jeździło. Czy da radę?',
@@ -19,7 +19,7 @@ export const questions: Question[] = [
   {
     title: 'Czy trzeba mieć własną deskorolkę i sprzęt?',
     answer:
-      'Nie. Na zajęciach są deskorolki, kaski i ochraniacze. Jeśli dziecko ma własną deskę, może ją zabrać.'
+      'Nie. Brakującą deskorolkę, kask albo ochraniacze wypożyczymy na zajęcia, wystarczy dać znać co najmniej dzień wcześniej. Jeśli dziecko ma własną deskę, może ją zabrać.'
   },
   {
     title: 'Co, jeśli pogoda będzie zła?',
@@ -29,6 +29,6 @@ export const questions: Question[] = [
   {
     title: 'Jak i kiedy się płaci?',
     answer:
-      'Opłatę pobieramy przed rozpoczęciem zajęć, gotówką albo przelewem. Numer konta znajdziesz w regulaminie.'
+      'Zajęcia grupowe opłaca się karnetem miesięcznym do 10. dnia miesiąca z góry: gotówką na zajęciach, BLIK-iem albo przelewem. Opłata jest za miejsce w grupie, a za jedną nieobecność można odliczyć równowartość zajęć od karnetu na kolejny miesiąc. Numer konta znajdziesz w regulaminie.'
   }
 ];

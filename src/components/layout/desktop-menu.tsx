@@ -14,6 +14,10 @@ import { cn } from '@/lib/cn';
 import { useCurrentPath } from './use-current-path';
 
 const DESKTOP_QUERY = '(min-width: 64rem)';
+const FINE_HOVER_QUERY = '(hover: hover) and (pointer: fine)';
+const OPEN_DELAY_MS = 90;
+const CLOSE_DELAY_MS = 240;
+const CLICK_GUARD_MS = 400;
 
 function MenuGroup({ group }: { group: NavigationGroup }) {
   const ref = useRef<HTMLLIElement>(null);
@@ -22,12 +26,58 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
   const listId = useId();
   const pathname = useCurrentPath();
   const active = group.links.some(link => link.href === pathname);
+  const timer = useRef(0);
+  const openedByHoverAt = useRef(0);
+
+  const clearTimer = () => {
+    window.clearTimeout(timer.current);
+    timer.current = 0;
+  };
+
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) {
+      return;
+    }
+    const fineHover = window.matchMedia(FINE_HOVER_QUERY);
+    const onEnter = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || !fineHover.matches) {
+        return;
+      }
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => {
+        openedByHoverAt.current = Date.now();
+        setOpen(true);
+      }, OPEN_DELAY_MS);
+    };
+    const onLeave = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || !fineHover.matches) {
+        return;
+      }
+      window.clearTimeout(timer.current);
+      if (element.querySelector('ul')?.contains(document.activeElement)) {
+        return;
+      }
+      timer.current = window.setTimeout(() => setOpen(false), CLOSE_DELAY_MS);
+    };
+    element.addEventListener('pointerenter', onEnter);
+    element.addEventListener('pointerleave', onLeave);
+    return () => {
+      window.clearTimeout(timer.current);
+      element.removeEventListener('pointerenter', onEnter);
+      element.removeEventListener('pointerleave', onLeave);
+    };
+  }, []);
 
   useEffect(() => {
     if (!open) {
       return;
     }
-    const close = () => setOpen(false);
+    const close = () => {
+      window.clearTimeout(timer.current);
+      timer.current = 0;
+      setOpen(false);
+    };
     const desktop = window.matchMedia(DESKTOP_QUERY);
     const closeOffDesktop = () => {
       if (!desktop.matches) {
@@ -60,6 +110,7 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
       ref={ref}
       onBlur={event => {
         if (!ref.current?.contains(event.relatedTarget)) {
+          clearTimer();
           setOpen(false);
         }
       }}
@@ -71,10 +122,18 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
         aria-expanded={open}
         aria-controls={listId}
         className={cn(
-          'relative inline-flex min-h-11 items-center gap-1.5 px-4 text-small font-medium transition-colors duration-[120ms] after:absolute after:inset-x-4 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-yellow after:transition-transform after:duration-[220ms] after:ease-standard hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
+          'relative inline-flex min-h-11 items-center gap-1.5 px-3.5 font-condensed text-[1.125rem] leading-none font-bold tracking-[0.05em] uppercase transition-colors duration-[120ms] after:absolute after:inset-x-3.5 after:bottom-2 after:h-[3px] after:origin-left after:scale-x-0 after:-rotate-1 after:bg-brand-yellow after:transition-transform after:duration-[220ms] after:ease-standard hover:text-brand-yellow hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
           active ? 'text-brand-yellow after:scale-x-100' : 'text-fg'
         )}
-        onClick={() => setOpen(current => !current)}
+        onClick={() => {
+          clearTimer();
+          if (open && Date.now() - openedByHoverAt.current < CLICK_GUARD_MS) {
+            openedByHoverAt.current = 0;
+            return;
+          }
+          openedByHoverAt.current = 0;
+          setOpen(current => !current);
+        }}
       >
         {group.name}
         <ChevronDownIcon
@@ -88,7 +147,7 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
         id={listId}
         inert={!open}
         className={cn(
-          'absolute top-full left-0 mt-2 flex w-64 flex-col rounded-panel border border-line bg-surface-soft p-2 shadow-[0_12px_24px_-8px_rgb(0_0_0/0.6)] transition-[opacity,translate] duration-[220ms] ease-standard motion-reduce:transition-none',
+          'absolute top-full left-0 z-20 mt-2 flex w-64 flex-col rounded-panel border-2 border-t-4 border-line-strong border-t-brand-yellow bg-surface-soft p-2 shadow-hard-lg transition-[opacity,translate] duration-[220ms] ease-standard before:absolute before:inset-x-0 before:-top-3 before:h-3 motion-reduce:transition-none',
           open ? 'opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'
         )}
       >
@@ -98,10 +157,13 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
               href={href}
               aria-current={pathname === href ? 'page' : undefined}
               className={cn(
-                'flex min-h-11 items-center rounded-input px-3 text-small font-medium transition-colors duration-[120ms] hover:bg-fg/10',
+                'flex min-h-11 items-center rounded-input px-3 text-body font-medium transition-colors duration-[120ms] hover:bg-fg/10 hover:text-brand-yellow',
                 pathname === href ? 'text-brand-yellow' : 'text-fg'
               )}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                clearTimer();
+                setOpen(false);
+              }}
             >
               {name}
             </Link>
@@ -116,7 +178,7 @@ export function DesktopMenu() {
   const pathname = useCurrentPath();
 
   return (
-    <ul className="hidden items-center gap-1 lg:flex">
+    <ul className="hidden items-center gap-1.5 lg:flex">
       {navigation.map(item =>
         isGroup(item) ? (
           <MenuGroup key={item.name} group={item} />
@@ -126,7 +188,7 @@ export function DesktopMenu() {
               href={item.href}
               aria-current={pathname === item.href ? 'page' : undefined}
               className={cn(
-                'relative inline-flex min-h-11 items-center gap-1.5 px-4 text-small font-medium transition-colors duration-[120ms] after:absolute after:inset-x-4 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-yellow after:transition-transform after:duration-[220ms] after:ease-standard hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
+                'relative inline-flex min-h-11 items-center gap-1.5 px-3.5 font-condensed text-[1.125rem] leading-none font-bold tracking-[0.05em] uppercase transition-colors duration-[120ms] after:absolute after:inset-x-3.5 after:bottom-2 after:h-[3px] after:origin-left after:scale-x-0 after:-rotate-1 after:bg-brand-yellow after:transition-transform after:duration-[220ms] after:ease-standard hover:text-brand-yellow hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
                 pathname === item.href ? 'text-brand-yellow' : 'text-fg'
               )}
             >

@@ -8,6 +8,7 @@ import {
 } from '@/components/sections/lesson-sections';
 import { OfferHero } from '@/components/sections/offer-hero';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
+import { ProgressionStepsDoodle } from '@/components/ui/icons';
 import { individualLessons as page } from '@/content/lessons';
 import { offerByKey } from '@/content/offers';
 import { pageMetadata } from '@/lib/metadata';
@@ -33,7 +34,7 @@ export default function IndividualLessonsPage() {
         data={service({
           name: 'Lekcje indywidualne jazdy na deskorolce',
           description:
-            'Lekcje jeden na jeden albo w 2-3 osoby z programem dopasowanym do umiejętności.',
+            'Lekcje jeden na jeden albo w 2-3 osoby dla dzieci i dorosłych, z programem dopasowanym do umiejętności.',
           path: '/oferta/indywidualne',
           prices: [
             { price: '120', unitText: 'za lekcję 60 minut' },
@@ -47,11 +48,14 @@ export default function IndividualLessonsPage() {
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}
-        tone={offer.tone}
         lead={page.lead}
         price={offer.price}
         priceNote={offer.priceNote}
-        image={{ src: offer.image, alt: offer.imageAlt }}
+        image={{
+          src: offer.image,
+          alt: offer.imageAlt,
+          focus: offer.imageFocus
+        }}
         actions={
           <>
             <SignupButton kind="individual" size="lg" arrow>
@@ -62,9 +66,11 @@ export default function IndividualLessonsPage() {
         }
       />
       <ItemCards
+        gadget={
+          <ProgressionStepsDoodle className="hidden w-24 shrink-0 text-fg/80 sm:block lg:w-28" />
+        }
         title={page.audienceTitle}
         subtitle={page.audienceSubtitle}
-        tone={offer.tone}
         items={page.audience}
       />
       <BenefitList
@@ -77,7 +83,6 @@ export default function IndividualLessonsPage() {
         title={page.termsTitle}
         text={page.terms}
         kind="individual"
-        tone={offer.tone}
         signupLabel={page.signupLabel}
         related={[
           { href: '/oferta/grupowe', label: 'Wolisz zajęcia w grupie?' },

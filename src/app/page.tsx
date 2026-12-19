@@ -16,11 +16,11 @@ export default function HomePage() {
       <JsonLd data={faqPage(questions)} />
       <Hero />
       <OffersSection />
-      <StepsSection />
       <InstructorSection />
-      <ReviewsSection />
-      <FaqSection />
       <GalleryStrip />
+      <ReviewsSection />
+      <StepsSection />
+      <FaqSection />
       <FinalCta />
     </>
   );

@@ -1,13 +1,15 @@
 import '@/styles/globals.css';
 
 import type { Metadata, Viewport } from 'next';
-import { Poetsen_One, Roboto } from 'next/font/google';
+import { Barlow_Condensed, Caveat, Roboto } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { PdfViewerProvider } from '@/components/documents/pdf-viewer';
 import { SignupProvider } from '@/components/forms/signup';
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
 import { PageTransition } from '@/components/layout/page-transition';
+import { SmoothWheel } from '@/components/layout/smooth-wheel';
 import { StickyCta } from '@/components/layout/sticky-cta';
 import { StructuredData } from '@/components/layout/structured-data';
 import { site } from '@/content/site';
@@ -20,18 +22,25 @@ const roboto = Roboto({
   variable: '--font-roboto-face'
 });
 
-const poetsenOne = Poetsen_One({
-  weight: '400',
+const barlowCondensed = Barlow_Condensed({
+  weight: ['700', '800'],
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  variable: '--font-poetsen-one-face'
+  variable: '--font-barlow-condensed-face'
+});
+
+const caveat = Caveat({
+  weight: '700',
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-caveat-face'
 });
 
 const description =
   'Zajęcia z deskorolki dla dzieci we Wrocławiu i w Rawiczu z certyfikowanym instruktorem. Grupy 300 zł miesięcznie, lekcje 120 zł. Sprzęt w cenie.';
 
 export const viewport: Viewport = {
-  themeColor: '#171717'
+  themeColor: '#111214'
 };
 
 export const metadata: Metadata = {
@@ -132,7 +141,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="pl"
       data-scroll-behavior="smooth"
       className={cn(
-        poetsenOne.variable,
+        barlowCondensed.variable,
+        caveat.variable,
         roboto.variable,
         'scroll-pt-20 has-[[data-menu-open]]:overflow-hidden has-[dialog[open]]:overflow-hidden motion-safe:scroll-smooth'
       )}
@@ -145,14 +155,17 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         >
           Przejdź do treści
         </a>
-        <SignupProvider>
-          <Navbar />
-          <main id="tresc" className="overflow-x-clip">
-            <PageTransition>{children}</PageTransition>
-          </main>
-          <Footer />
-          <StickyCta />
-        </SignupProvider>
+        <PdfViewerProvider>
+          <SignupProvider>
+            <Navbar />
+            <main id="tresc" className="overflow-x-clip">
+              <PageTransition>{children}</PageTransition>
+            </main>
+            <Footer />
+            <StickyCta />
+            <SmoothWheel />
+          </SignupProvider>
+        </PdfViewerProvider>
       </body>
     </html>
   );

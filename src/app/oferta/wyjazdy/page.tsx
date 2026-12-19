@@ -4,7 +4,12 @@ import { ItemCards } from '@/components/sections/lesson-sections';
 import { OfferHero } from '@/components/sections/offer-hero';
 import { Button } from '@/components/ui/button';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
-import { FacebookIcon, FileIcon, InstagramIcon } from '@/components/ui/icons';
+import {
+  FacebookIcon,
+  FileIcon,
+  InstagramIcon,
+  SkateSignDoodle
+} from '@/components/ui/icons';
 import { trips as page } from '@/content/events';
 import { offerByKey } from '@/content/offers';
 import { site } from '@/content/site';
@@ -28,9 +33,12 @@ export default function TripsPage() {
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}
-        tone={offer.tone}
         lead={page.lead}
-        image={{ src: offer.image, alt: offer.imageAlt }}
+        image={{
+          src: offer.image,
+          alt: offer.imageAlt,
+          focus: offer.imageFocus
+        }}
         actions={
           <>
             <WhatsAppButton
@@ -45,9 +53,11 @@ export default function TripsPage() {
         }
       />
       <ItemCards
+        gadget={
+          <SkateSignDoodle className="hidden w-16 shrink-0 rotate-3 text-fg/80 sm:block lg:w-20" />
+        }
         title="Jak to"
         subtitle="działa"
-        tone={offer.tone}
         items={page.details}
         footer={
           <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -80,7 +90,6 @@ export default function TripsPage() {
       <ContactSection
         title="Zapytaj"
         subtitle="o wyjazd"
-        tone="blue"
         placeholder="Który wyjazd Cię interesuje?"
       />
     </>

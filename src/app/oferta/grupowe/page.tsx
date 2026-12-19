@@ -8,6 +8,7 @@ import {
 } from '@/components/sections/lesson-sections';
 import { OfferHero } from '@/components/sections/offer-hero';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
+import { ProgressionStepsDoodle } from '@/components/ui/icons';
 import { groupLessons as page } from '@/content/lessons';
 import { offerByKey } from '@/content/offers';
 import { pageMetadata } from '@/lib/metadata';
@@ -39,10 +40,13 @@ export default function GroupLessonsPage() {
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}
-        tone={offer.tone}
         lead={page.lead}
         price={offer.price}
-        image={{ src: offer.image, alt: offer.imageAlt }}
+        image={{
+          src: offer.image,
+          alt: offer.imageAlt,
+          focus: offer.imageFocus
+        }}
         actions={
           <>
             <SignupButton kind="group" size="lg" arrow>
@@ -53,9 +57,11 @@ export default function GroupLessonsPage() {
         }
       />
       <ItemCards
+        gadget={
+          <ProgressionStepsDoodle className="hidden w-24 shrink-0 text-fg/80 sm:block lg:w-28" />
+        }
         title={page.audienceTitle}
         subtitle={page.audienceSubtitle}
-        tone={offer.tone}
         items={page.audience}
       >
         Dzieci uczą się w grupach dopasowanych do umiejętności, więc każde
@@ -71,7 +77,6 @@ export default function GroupLessonsPage() {
         title={page.termsTitle}
         text={page.terms}
         kind="group"
-        tone={offer.tone}
         signupLabel={page.signupLabel}
         related={[
           {

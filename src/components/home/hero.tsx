@@ -1,42 +1,56 @@
 import Image from 'next/image';
 
 import { SignupButton } from '@/components/forms/signup';
+import { CircleSticker } from '@/components/ui/circle-sticker';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { CheckIcon, UnderlineScribble } from '@/components/ui/icons';
 import { Section } from '@/components/ui/section';
-import { Tilt } from '@/components/ui/tilt';
 import { heroLead, trustItems } from '@/content/home';
-import { heroAction, heroPhoto } from '@/content/images';
+import { heroPhoto, heroSidePhoto } from '@/content/images';
+import { site } from '@/content/site';
 
 export function Hero() {
   return (
-    <Section className="grid items-center gap-12 pt-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-14 lg:pt-14">
+    <Section className="grid items-center gap-12 pt-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 lg:pt-14">
       <div className="flex flex-col gap-6 lg:gap-8">
         <h1 className="font-display text-balance">
-          <span className="block text-hero text-brand-yellow lg:text-hero-lg">
+          <span
+            data-fx="rise"
+            className="block text-hero text-fg lg:text-hero-lg"
+          >
             Zajęcia z deskorolki
           </span>
-          <span className="block ps-6 text-hero-sub text-fg lg:ps-12 lg:text-hero-sub-lg">
+          <span
+            data-fx="rise"
+            className="block ps-6 text-hero text-brand-yellow [--rise-delay:80ms] lg:ps-12 lg:text-hero-lg"
+          >
             dla{' '}
             <span className="relative inline-block">
               dzieci
-              <UnderlineScribble className="absolute inset-x-0 -bottom-2 h-3 w-full text-brand-yellow lg:-bottom-3 lg:h-4" />
+              <UnderlineScribble className="absolute inset-x-0 -bottom-2 h-3 w-full text-fg/85 lg:-bottom-3 lg:h-4" />
             </span>
           </span>
         </h1>
-        <p className="max-w-prose text-lead text-fg-muted lg:text-lead-lg">
+        <p
+          data-fx="rise-sm"
+          className="max-w-prose text-lead text-fg-muted lg:text-lead-lg"
+        >
           {heroLead}
         </p>
-        <div data-sticky-anchor className="flex flex-col gap-3 sm:flex-row">
-          <SignupButton size="lg" arrow>
+        <div
+          data-sticky-anchor
+          data-fx="rise-sm"
+          className="flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+        >
+          <SignupButton size="lg" arrow className="sm:whitespace-nowrap">
             Zapisz dziecko na zajęcia
           </SignupButton>
-          <WhatsAppButton size="lg" />
+          <WhatsAppButton size="lg" className="sm:whitespace-nowrap" />
         </div>
-        <ul className="grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        <ul data-fx="rise-sm" className="flex flex-col gap-3">
           {trustItems.map(item => (
             <li key={item} className="flex items-start gap-3 text-body text-fg">
-              <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand-mint/15 text-brand-mint">
+              <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-brand-yellow/15 text-brand-yellow">
                 <CheckIcon className="size-4" />
               </span>
               {item}
@@ -44,47 +58,64 @@ export function Hero() {
           ))}
         </ul>
       </div>
-      <Tilt className="relative isolate mx-auto w-full max-w-md pb-8 sm:pb-10 lg:max-w-none">
+      <div className="relative mx-auto w-full max-w-md pt-4 pb-8 sm:mb-12 sm:pb-10 lg:mb-0 lg:max-w-none">
         <div
-          aria-hidden="true"
-          className="absolute inset-6 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(251_210_77/0.14),transparent)]"
-        />
-        <figure
           data-fx="hero-main"
-          className="-rotate-2 rounded-control bg-fg p-2 pb-5 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] sm:ms-8"
+          className="group/main relative z-10 sm:ms-8 pointer-fine:hover:z-20"
         >
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[0.25rem] bg-surface-raised lg:aspect-[4/5]">
-            <Image
-              src={heroPhoto.src}
-              alt={heroPhoto.alt}
-              fill
-              preload
-              sizes="(min-width: 1024px) 460px, (min-width: 640px) 420px, 100vw"
-              className="object-cover object-[50%_30%]"
-            />
+          <div data-fx="idle-a">
+            <figure
+              data-fx="toss"
+              className="relative -rotate-2 bg-paper-card p-2 pb-6 shadow-hard-lg transition-[translate,rotate,scale,box-shadow] duration-[300ms] ease-[cubic-bezier(0.22,1.28,0.36,1)] before:absolute before:-top-3 before:left-1/2 before:z-10 before:h-5 before:w-20 before:-translate-x-1/2 before:-rotate-3 before:bg-fg/35 motion-reduce:transition-none motion-safe:pointer-fine:group-hover/main:-translate-y-2 motion-safe:pointer-fine:group-hover/main:scale-[1.015] motion-safe:pointer-fine:group-hover/main:rotate-0 motion-safe:pointer-fine:group-hover/main:shadow-[10px_12px_0_#000]"
+            >
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface-raised lg:aspect-[5/4]">
+                <Image
+                  src={heroPhoto.src}
+                  alt={heroPhoto.alt}
+                  fill
+                  preload
+                  sizes="(min-width: 1024px) 460px, (min-width: 640px) 420px, 100vw"
+                  className="object-cover object-[25%_50%]"
+                />
+              </div>
+            </figure>
           </div>
-        </figure>
-        <figure
+        </div>
+        <div
           data-fx="hero-side"
-          className="absolute -bottom-2 -left-2 hidden w-44 rotate-[4deg] rounded-control bg-fg p-1.5 pb-4 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] sm:block lg:-left-6 lg:w-52"
+          className="group/side absolute -bottom-8 -left-4 z-10 hidden w-36 sm:block lg:-left-10 lg:w-42 pointer-fine:hover:z-20"
         >
-          <div className="relative aspect-[3/2] overflow-hidden rounded-[0.25rem] bg-surface-raised">
-            <Image
-              src={heroAction.src}
-              alt={heroAction.alt}
-              fill
-              sizes="208px"
-              className="object-cover"
-            />
+          <div data-fx="idle-b">
+            <figure
+              data-fx="toss-side"
+              className="relative rotate-[4deg] bg-paper-card p-1.5 pb-5 shadow-hard transition-[translate,rotate,scale,box-shadow] duration-[300ms] ease-[cubic-bezier(0.22,1.28,0.36,1)] before:absolute before:-top-2.5 before:left-1/2 before:z-10 before:h-4 before:w-14 before:-translate-x-1/2 before:rotate-2 before:bg-fg/35 motion-reduce:transition-none motion-safe:pointer-fine:group-hover/side:-translate-y-2 motion-safe:pointer-fine:group-hover/side:scale-[1.03] motion-safe:pointer-fine:group-hover/side:rotate-0 motion-safe:pointer-fine:group-hover/side:shadow-[8px_10px_0_#000]"
+            >
+              <div className="relative aspect-[4/5] overflow-hidden bg-surface-raised">
+                <Image
+                  src={heroSidePhoto.src}
+                  alt={heroSidePhoto.alt}
+                  fill
+                  sizes="176px"
+                  className="object-cover object-[50%_30%]"
+                />
+              </div>
+            </figure>
           </div>
-        </figure>
-        <p
+        </div>
+        <div
           data-fx="hero-badge"
-          className="absolute -top-5 right-0 grid size-24 rotate-6 place-items-center rounded-full border-2 border-dashed border-brand-yellow-ink/40 bg-brand-yellow p-2 text-center font-display text-body leading-tight text-ink shadow-lg lg:-right-3 lg:size-28 lg:text-body-lg"
+          className="absolute -top-6 right-0 z-30 lg:-right-4"
         >
-          Licencja PSF
-        </p>
-      </Tilt>
+          <CircleSticker
+            ring="Akademia Skateboardingu • Wrocław • Rawicz • "
+            href={site.documents.certificate}
+            hint=": zobacz certyfikat instruktora (PDF)"
+            className="rotate-6"
+          >
+            Certyfikat PSF
+          </CircleSticker>
+        </div>
+      </div>
     </Section>
   );
 }

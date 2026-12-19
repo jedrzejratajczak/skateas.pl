@@ -2,9 +2,7 @@
 
 import { type ReactNode, useEffect, useRef } from 'react';
 
-const MAX_TILT_DEG = 4;
-
-export function Tilt({
+export function ArchParallax({
   className,
   children
 }: {
@@ -26,7 +24,8 @@ export function Tilt({
     const apply = (x: number, y: number) => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        element.style.transform = `perspective(900px) rotateX(${(-y * MAX_TILT_DEG).toFixed(2)}deg) rotateY(${(x * MAX_TILT_DEG).toFixed(2)}deg)`;
+        element.style.setProperty('--px', x.toFixed(3));
+        element.style.setProperty('--py', y.toFixed(3));
       });
     };
     const onMove = (event: PointerEvent) => {
@@ -47,11 +46,7 @@ export function Tilt({
   }, []);
 
   return (
-    <div
-      ref={ref}
-      className={className}
-      style={{ transition: 'transform 300ms cubic-bezier(0, 0, 0.2, 1)' }}
-    >
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

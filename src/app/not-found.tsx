@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 
 import { Button } from '@/components/ui/button';
+import { KickflipBoardDoodle } from '@/components/ui/icons';
 import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
 
@@ -13,6 +14,11 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <Section className="flex min-h-[60vh] flex-col justify-center gap-8">
+      <div data-fx="idle-gadget" className="w-28 lg:w-36">
+        <div className="rotate-0 transition-[rotate] duration-[650ms] ease-[cubic-bezier(0.22,1.28,0.36,1)] motion-reduce:transition-none motion-safe:pointer-fine:hover:rotate-[360deg]">
+          <KickflipBoardDoodle className="w-full text-fg" />
+        </div>
+      </div>
       <SectionHeading
         level="h1"
         size="hero"

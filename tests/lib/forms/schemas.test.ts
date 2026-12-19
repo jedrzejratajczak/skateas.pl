@@ -12,18 +12,8 @@ describe('form schemas', () => {
     assert.deepEqual(validate(forms.lesson, lessonValues), {});
   });
 
-  it('require consent on every form', () => {
-    for (const [schema, values] of [
-      [forms.contact, contactValues],
-      [forms.lesson, lessonValues]
-    ] as const) {
-      assert.ok(validate(schema, { ...values, consent: '' }).consent);
-    }
-  });
-
   it('report every missing required field of the contact form', () => {
     assert.deepEqual(Object.keys(validate(forms.contact, {})).sort(), [
-      'consent',
       'email',
       'message',
       'name'
@@ -34,7 +24,6 @@ describe('form schemas', () => {
     assert.deepEqual(Object.keys(validate(forms.lesson, {})).sort(), [
       'age',
       'childName',
-      'consent',
       'email',
       'kind',
       'name',

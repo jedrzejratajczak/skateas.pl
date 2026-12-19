@@ -14,5 +14,6 @@ export const routes: Route[] = [
   { path: '/oferta/wspolpraca', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/kontakt', changeFrequency: 'monthly', priority: 0.7 },
   { path: '/galeria', changeFrequency: 'monthly', priority: 0.6 },
-  { path: '/dokumenty', changeFrequency: 'yearly', priority: 0.5 }
+  { path: '/dokumenty', changeFrequency: 'yearly', priority: 0.5 },
+  { path: '/polityka-prywatnosci', changeFrequency: 'yearly', priority: 0.3 }
 ];

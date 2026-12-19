@@ -1,5 +1,4 @@
 import type { LessonKind } from '../lib/forms/schemas';
-import type { Tone } from '../lib/tone';
 
 export type OfferKey = 'group' | 'individual' | 'trips' | 'workshops';
 
@@ -7,9 +6,9 @@ export type Offer = {
   key: OfferKey;
   title: string;
   href: string;
-  tone: Tone;
   image: string;
   imageAlt: string;
+  imageFocus: string;
   price: string;
   priceNote?: string;
   summary: string;
@@ -21,9 +20,9 @@ export const offers: Offer[] = [
     key: 'group',
     title: 'Zajęcia grupowe',
     href: '/oferta/grupowe',
-    tone: 'yellow',
     image: '/home/offers/offer2.webp',
     imageAlt: 'Uczestnicy zajęć grupowych z deskorolkami',
+    imageFocus: '50% 40%',
     price: '300 zł / miesiąc',
     summary:
       'Regularna nauka w grupie rówieśników, od pierwszych kroków na desce po triki.',
@@ -33,22 +32,22 @@ export const offers: Offer[] = [
     key: 'individual',
     title: 'Zajęcia indywidualne',
     href: '/oferta/indywidualne',
-    tone: 'mint',
-    image: '/home/offers/offer1.webp',
-    imageAlt: 'Instruktor uczy jazdy na deskorolce na rampie',
+    image: '/home/gallery/gallery10.webp',
+    imageAlt: 'Młodzież z deskorolkami podczas warsztatów w plenerze',
+    imageFocus: '75% 25%',
     price: '120 zł / 60 min',
     priceNote: '100 zł od osoby przy 2-3 osobach',
     summary:
-      'Lekcje jeden na jeden albo w 2-3 osoby, w terminie dopasowanym do Was.',
+      'Lekcje jeden na jeden albo w 2-3 osoby, dla dzieci i dorosłych, w terminie dopasowanym do Was.',
     lessonKind: 'individual'
   },
   {
     key: 'trips',
     title: 'Wyjazdy',
     href: '/oferta/wyjazdy',
-    tone: 'blue',
     image: '/home/offers/offer3.webp',
     imageAlt: 'Grupa dzieci z deskorolkami i instruktor na rampie skateparku',
+    imageFocus: '50% 30%',
     price: 'Cena zależy od miejsca',
     summary:
       'Jednodniowe wypady na skateparki w innych miastach, np. do Rawicza, Leszna i Opola.'
@@ -57,9 +56,9 @@ export const offers: Offer[] = [
     key: 'workshops',
     title: 'Warsztaty',
     href: '/oferta/warsztaty',
-    tone: 'lilac',
-    image: '/home/offers/offer4.webp',
-    imageAlt: 'Uczestnicy warsztatów z deskorolkami na rampie w plenerze',
+    image: '/home/gallery/gallery2.webp',
+    imageAlt: 'Warsztaty w sali: dzieci w kaskach ćwiczą na deskorolkach',
+    imageFocus: '50% 55%',
     price: 'Wycena indywidualna',
     summary:
       'Warsztaty dla grup 10-15 osób: szkoły, kolonie, eventy i urodziny, ze sprzętem i przeszkodami.'

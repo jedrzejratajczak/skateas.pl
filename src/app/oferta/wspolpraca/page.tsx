@@ -4,6 +4,7 @@ import { ItemCards } from '@/components/sections/lesson-sections';
 import { OfferHero } from '@/components/sections/offer-hero';
 import { Button } from '@/components/ui/button';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
+import { TrafficConeDoodle } from '@/components/ui/icons';
 import { cooperationPage as page } from '@/content/events';
 import { cooperationPhoto } from '@/content/images';
 import { pageMetadata } from '@/lib/metadata';
@@ -24,7 +25,6 @@ export default function CooperationPage() {
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}
-        tone="lilac"
         lead={page.lead}
         image={cooperationPhoto}
         actions={
@@ -37,9 +37,11 @@ export default function CooperationPage() {
         }
       />
       <ItemCards
+        gadget={
+          <TrafficConeDoodle className="hidden w-16 shrink-0 text-fg/80 sm:block lg:w-20" />
+        }
         title="Co możemy"
         subtitle="zrobić razem"
-        tone="lilac"
         items={page.formats}
       />
       <ContactSection

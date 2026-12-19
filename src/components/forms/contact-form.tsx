@@ -2,7 +2,12 @@
 
 import { Button } from '@/components/ui/button';
 
-import { ConsentField, RequiredNote, TextAreaField, TextField } from './fields';
+import {
+  PrivacyNotice,
+  RequiredNote,
+  TextAreaField,
+  TextField
+} from './fields';
 import { HCaptcha } from './h-captcha';
 import { MESSAGE_SENT, StatusDialogs } from './status-dialogs';
 import { useFormSubmission } from './use-form-submission';
@@ -56,7 +61,6 @@ export function ContactForm({ placeholder }: { placeholder?: string }) {
         required
         error={errors.message}
       />
-      <ConsentField error={errors.consent} />
       <RequiredNote />
       <HCaptcha
         key={captchaKey}
@@ -72,6 +76,7 @@ export function ContactForm({ placeholder }: { placeholder?: string }) {
       >
         Wyślij wiadomość
       </Button>
+      <PrivacyNotice kind="contact" />
     </form>
   );
 }

@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
-  accepted,
   age,
   email,
   MAX_LENGTH,
@@ -117,15 +116,6 @@ describe('oneOf', () => {
 
   it('rejects values outside the list', () => {
     assert.equal(rule('c'), 'unknown');
-  });
-});
-
-describe('accepted', () => {
-  it('accepts only a checked checkbox value', () => {
-    const rule = accepted('consent');
-    assert.equal(rule('on'), undefined);
-    assert.equal(rule(''), 'consent');
-    assert.equal(rule('true'), 'consent');
   });
 });
 

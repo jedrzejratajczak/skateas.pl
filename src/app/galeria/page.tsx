@@ -19,19 +19,20 @@ export default function GalleryPage() {
   return (
     <>
       <JsonLd data={breadcrumbs('/galeria', 'Galeria')} />
-      <Section className="flex flex-col gap-8 pt-8 lg:gap-12 lg:pt-14">
-        <SectionHeading
-          level="h1"
-          size="hero"
-          title="Galeria"
-          subtitle="zdjęć"
-          tone="mint"
-        >
-          Zajęcia, warsztaty, wyjazdy i zawody. Zobacz, jak nasi uczniowie uczą
-          się nowych trików i świetnie się przy tym bawią.
-        </SectionHeading>
-        <Gallery photos={galleryPhotos} />
-      </Section>
+      <div className="sr-only motion-reduce:not-sr-only">
+        <Section className="flex flex-col gap-8 pt-8 pb-8 lg:pt-14">
+          <SectionHeading
+            level="h1"
+            size="hero"
+            title="Galeria"
+            subtitle="zdjęć"
+          >
+            Zajęcia, warsztaty, wyjazdy i zawody. Zobacz, jak nasi uczniowie
+            uczą się nowych trików i świetnie się przy tym bawią.
+          </SectionHeading>
+        </Section>
+      </div>
+      <Gallery photos={galleryPhotos} />
       <FinalCta />
     </>
   );

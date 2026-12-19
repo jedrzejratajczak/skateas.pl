@@ -4,6 +4,7 @@ import { ItemCards } from '@/components/sections/lesson-sections';
 import { OfferHero } from '@/components/sections/offer-hero';
 import { Button } from '@/components/ui/button';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
+import { TrafficConeDoodle } from '@/components/ui/icons';
 import { workshops as page } from '@/content/events';
 import { offerByKey } from '@/content/offers';
 import { pageMetadata } from '@/lib/metadata';
@@ -34,10 +35,13 @@ export default function WorkshopsPage() {
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}
-        tone={offer.tone}
         lead={page.lead}
         price={offer.price}
-        image={{ src: offer.image, alt: offer.imageAlt }}
+        image={{
+          src: offer.image,
+          alt: offer.imageAlt,
+          focus: offer.imageFocus
+        }}
         actions={
           <>
             <Button href="#kontakt" size="lg" arrow>
@@ -47,7 +51,13 @@ export default function WorkshopsPage() {
           </>
         }
       />
-      <ItemCards title="Zapewniamy" tone={offer.tone} items={page.provisions}>
+      <ItemCards
+        title="Zapewniamy"
+        items={page.provisions}
+        gadget={
+          <TrafficConeDoodle className="hidden w-16 shrink-0 text-fg/80 sm:block lg:w-20" />
+        }
+      >
         {page.birthday}
       </ItemCards>
       <ContactSection

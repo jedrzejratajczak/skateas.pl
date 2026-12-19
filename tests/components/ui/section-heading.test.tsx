@@ -24,9 +24,9 @@ describe('SectionHeading', () => {
     );
   });
 
-  it('colours the first line with the tone', () => {
-    const html = render(<SectionHeading title="Wyjazdy" tone="blue" />);
-    assert.ok(html.includes('text-brand-blue'));
+  it('uses ink on light surfaces', () => {
+    const html = render(<SectionHeading title="Wyjazdy" onLight />);
+    assert.ok(html.includes('text-ink'));
     assert.ok(!html.includes('text-brand-yellow'));
   });
 

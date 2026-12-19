@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { type ReactNode, useId } from 'react';
 
 import { site } from '@/content/site';
@@ -187,42 +188,43 @@ export function RadioGroupField({
   );
 }
 
-export function ConsentField({ error }: { error?: string }) {
-  const id = useId();
+export function PrivacyNotice({
+  kind,
+  openInNewTab = false
+}: {
+  kind: 'contact' | 'lesson';
+  openInNewTab?: boolean;
+}) {
   return (
-    <div className="flex w-full flex-col gap-1.5">
-      <div className="flex items-start gap-3">
-        <input
-          id={id}
-          name="consent"
-          type="checkbox"
-          aria-required="true"
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-brand-yellow"
-        />
-        <label htmlFor={id} className="cursor-pointer text-small text-fg-muted">
-          Wyrażam zgodę na przetwarzanie moich danych osobowych zgodnie z{' '}
-          <a
-            href={site.documents.privacyPolicy}
-            className="font-medium text-brand-yellow underline underline-offset-4"
-            rel="noreferrer noopener"
-            target="_blank"
-          >
-            polityką prywatności
-          </a>{' '}
-          w celu odpowiedzi na moje zgłoszenie.
-          <span aria-hidden="true" className="text-brand-yellow">
-            {' '}
-            *
-          </span>
-        </label>
-      </div>
-      <FieldError id={`${id}-error`} error={error} />
-    </div>
+    <p className="text-small text-fg-subtle">
+      Administratorem{' '}
+      {kind === 'lesson' ? 'danych osobowych' : 'Twoich danych osobowych'} jest
+      Akademia Skateboardingu Adam Szulc.{' '}
+      {kind === 'lesson'
+        ? 'Dane Twoje i dziecka z formularza przetwarzamy po to, aby skontaktować się w sprawie zapisu i dopasować zajęcia.'
+        : 'Dane z formularza przetwarzamy po to, aby odpowiedzieć na Twoją wiadomość lub przygotować ofertę.'}{' '}
+      Szczegóły, w tym informacje o Twoich prawach, znajdziesz w{' '}
+      {openInNewTab ? (
+        <a
+          href={site.privacyPolicy}
+          target="_blank"
+          rel="noreferrer noopener"
+          className="font-medium text-brand-yellow underline underline-offset-4"
+        >
+          polityce prywatności
+        </a>
+      ) : (
+        <Link
+          href={site.privacyPolicy}
+          className="font-medium text-brand-yellow underline underline-offset-4"
+        >
+          polityce prywatności
+        </Link>
+      )}
+      .
+    </p>
   );
 }
-
 export function FieldGroup({
   title,
   children

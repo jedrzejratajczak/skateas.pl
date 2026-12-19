@@ -155,7 +155,7 @@ export function ExclamationMarks({ className }: IconProps) {
       viewBox="0 0 64 56"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -193,7 +193,7 @@ export function QuestionMarks({ className }: IconProps) {
       viewBox="0 0 72 56"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.5"
+      strokeWidth="3"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
@@ -239,6 +239,599 @@ export function UnderlineScribble({ className }: IconProps) {
     >
       <path pathLength="1" d="M3 10c40-6 88-8 132-6 22 1 42 3 62 6" />
       <path pathLength="1" d="M22 14c38-4 82-5 124-3" />
+    </svg>
+  );
+}
+
+export function SkateboardIcon({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 48 18"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <path
+        d="M2 6c1.5 3 3.5 4 7 4h30c3.5 0 5.5-1 7-4"
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeLinecap="round"
+      />
+      <path
+        d="M14 10.5v1.5M34 10.5v1.5"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+      <circle
+        cx="14"
+        cy="14.5"
+        r="2.75"
+        fill="var(--color-brand-yellow)"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+      <circle
+        cx="34"
+        cy="14.5"
+        r="2.75"
+        fill="var(--color-brand-yellow)"
+        stroke="currentColor"
+        strokeWidth="1.5"
+      />
+    </svg>
+  );
+}
+
+const doodleProps = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2.8,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round'
+} as const;
+
+export function SkateboardDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="draw"
+      viewBox="0 0 144 58"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <g>
+        <path
+          pathLength="1"
+          d="M38 20h78c8 0 14-3.5 18-8.5 2.5-2 5.5 0 4 3-4.5 7-12 11.5-22 11.5H38c-10 0-17.5-4.5-22-11.5-1.5-3 1.5-5 4-3 4 5 10 8.5 18 8.5Z"
+        />
+        <path
+          pathLength="1"
+          d="M42 23h70"
+          strokeWidth="1.8"
+          strokeOpacity="0.45"
+        />
+      </g>
+      <g strokeWidth="2.4">
+        <path pathLength="1" d="M39 26h14l-3 5h-8Z" />
+        <path pathLength="1" d="M44 31v3.5M48 31l-2 3.5" />
+        <path pathLength="1" d="M101 26h14l-3 5h-8Z" />
+        <path pathLength="1" d="M110 31v3.5M106 31l2 3.5" />
+      </g>
+      <g>
+        <circle
+          pathLength="1"
+          cx="46"
+          cy="43"
+          r="8.5"
+          stroke="var(--color-brand-yellow)"
+        />
+        <circle pathLength="1" cx="46" cy="43" r="3" strokeWidth="2.2" />
+        <circle
+          pathLength="1"
+          cx="108"
+          cy="43"
+          r="8.5"
+          stroke="var(--color-brand-yellow)"
+        />
+        <circle pathLength="1" cx="108" cy="43" r="3" strokeWidth="2.2" />
+        <path
+          pathLength="1"
+          d="M4 27h10"
+          strokeWidth="2.2"
+          strokeOpacity="0.6"
+        />
+        <path
+          pathLength="1"
+          d="M7 35h12"
+          strokeWidth="2.2"
+          strokeOpacity="0.45"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function HelmetDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="draw"
+      viewBox="0 0 68 60"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <g>
+        <path
+          pathLength="1"
+          d="M10 38C7 22 16 8 35 8c17 0 25 11 25 23-7 0-16 0-23 2-6 2-8 7-15 8-6 1-11-1-12-3Z"
+        />
+        <path
+          pathLength="1"
+          d="M18 19c6-6 15-7 25-6"
+          stroke="var(--color-brand-yellow)"
+        />
+      </g>
+      <g strokeWidth="2.4">
+        <circle pathLength="1" cx="25" cy="24" r="2.3" />
+        <circle pathLength="1" cx="46" cy="22" r="2.3" />
+      </g>
+      <g strokeWidth="2.4">
+        <path pathLength="1" d="M45 32 37 46 26 40" />
+        <path pathLength="1" d="m37 46 4.5 6.5" />
+        <circle
+          pathLength="1"
+          cx="42.5"
+          cy="53.5"
+          r="2"
+          stroke="var(--color-brand-yellow)"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function QuarterPipeDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="draw"
+      viewBox="0 0 116 56"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <g>
+        <path pathLength="1" d="M6 48h104" />
+        <path pathLength="1" d="M14 48c32 0 56-12 60-34" />
+        <path pathLength="1" d="M77 14h27v34" />
+      </g>
+      <g>
+        <path
+          pathLength="1"
+          d="M74 18v30"
+          strokeWidth="2"
+          strokeOpacity="0.45"
+        />
+        <path
+          pathLength="1"
+          d="M74 47 103 18"
+          strokeWidth="1.8"
+          strokeOpacity="0.35"
+        />
+        <circle
+          pathLength="1"
+          cx="74"
+          cy="14"
+          r="3.2"
+          stroke="var(--color-brand-yellow)"
+        />
+      </g>
+      <g strokeWidth="2.2">
+        <path pathLength="1" d="m65 9-3-4" />
+        <path pathLength="1" d="m74 7 1-3.5" />
+      </g>
+    </svg>
+  );
+}
+
+export function SkateWheelDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="wheel-roll"
+      viewBox="0 0 64 64"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <circle cx="32" cy="32" r="27" />
+      <path
+        d="M37.4 11.7A21 21 0 0 1 52.3 26.6"
+        strokeWidth="2.4"
+        strokeOpacity="0.7"
+      />
+      <path
+        d="M26.6 52.3A21 21 0 0 1 11.7 37.4"
+        strokeWidth="2.4"
+        strokeOpacity="0.7"
+      />
+      <circle
+        cx="32"
+        cy="32"
+        r="11"
+        stroke="var(--color-brand-yellow)"
+        strokeWidth="2.6"
+      />
+      <circle cx="32" cy="32" r="4.5" strokeWidth="2.4" />
+      <g fill="var(--color-brand-yellow)" stroke="none">
+        <circle cx="39.75" cy="32" r="1.2" />
+        <circle cx="32" cy="39.75" r="1.2" />
+        <circle cx="24.25" cy="32" r="1.2" />
+        <circle cx="32" cy="24.25" r="1.2" />
+      </g>
+    </svg>
+  );
+}
+
+export function ChalkArrowDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="draw"
+      viewBox="0 0 96 44"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <g>
+        <path pathLength="1" d="M6 12c20 18 50 20 80 8" />
+        <path pathLength="1" d="m75 13 13 7-11 10" />
+      </g>
+    </svg>
+  );
+}
+
+export function ReviewBubbleDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="draw"
+      viewBox="0 0 56 50"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <g>
+        <path
+          pathLength="1"
+          d="M19 36 9 44l3-11c-4-4-5-14 0-21 6-6 27-6 34 0 5 5 5 15 0 21-6 4-19 4-27 3Z"
+        />
+      </g>
+      <g stroke="var(--color-brand-yellow)" strokeWidth="2.6">
+        <path
+          pathLength="1"
+          d="M29 29.5c-5-4-8.5-6.5-8.5-10 0-3 2.5-5 5-5 1.8 0 2.9 1.1 3.5 2.5.6-1.4 1.7-2.5 3.5-2.5 2.5 0 5 2 5 5 0 3.5-3.5 6-8.5 10Z"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function OllieSparksDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="scribble"
+      viewBox="0 0 56 48"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <path pathLength="1" d="M10 38c0-12 3-23 9-32" />
+      <path
+        pathLength="1"
+        d="M19 40c7-12 15-21 27-29"
+        stroke="var(--color-brand-yellow)"
+        strokeWidth="3"
+      />
+      <path pathLength="1" d="M25 43c9-5 18-8 27-9" />
+    </svg>
+  );
+}
+
+export function ProgressionStepsDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="draw"
+      viewBox="0 0 112 68"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <g>
+        <path pathLength="1" d="M8 60h96" />
+        <path pathLength="1" d="M18 60V49h26V38h26V27h26v33" />
+        <path
+          pathLength="1"
+          d="M44 49v11"
+          strokeWidth="1.8"
+          strokeOpacity="0.35"
+        />
+        <path
+          pathLength="1"
+          d="M70 38v22"
+          strokeWidth="1.8"
+          strokeOpacity="0.35"
+        />
+      </g>
+      <g stroke="var(--color-brand-yellow)">
+        <path pathLength="1" d="M22 36c18-12 40-20 66-24" />
+        <path pathLength="1" d="m79 7 11 5-8 8" />
+      </g>
+      <g strokeWidth="2.2" strokeOpacity="0.75">
+        <path pathLength="1" d="m96 9 5-3" />
+        <path pathLength="1" d="M98 16h6" />
+      </g>
+    </svg>
+  );
+}
+
+export function TrafficConeDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="draw"
+      viewBox="0 0 68 74"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <g>
+        <path
+          pathLength="1"
+          d="M10 66h48c2 0 3-2 1-4l-5-4H14l-5 4c-2 2-1 4 1 4Z"
+        />
+        <path pathLength="1" d="M18 58 30 18c.5-2 7.5-2 8 0l12 40" />
+      </g>
+      <g stroke="var(--color-brand-yellow)" strokeWidth="2.6">
+        <path pathLength="1" d="M26.4 30q7.6 2.5 15.2 0" />
+        <path pathLength="1" d="M24.3 37q9.7 2.5 19.4 0" />
+        <path pathLength="1" d="M21.9 45q12.1 2.5 24.2 0" />
+        <path pathLength="1" d="M20.1 51q13.9 2.5 27.8 0" />
+      </g>
+      <g strokeWidth="2.2" strokeOpacity="0.75">
+        <path pathLength="1" d="M16 14q18-12 36-2" />
+        <path pathLength="1" d="m47 8 6 4-5 4" />
+      </g>
+    </svg>
+  );
+}
+
+export function SkateSignDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="draw"
+      viewBox="0 0 72 82"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <g>
+        <path
+          pathLength="1"
+          d="M33 9q3-3 6 0l22 22q3 3 0 6L39 59q-3 3-6 0L11 37q-3-3 0-6Z"
+        />
+        <path pathLength="1" d="M36 62v14" strokeWidth="2.6" />
+        <path pathLength="1" d="M26 76h20" strokeWidth="2.6" />
+      </g>
+      <g stroke="var(--color-brand-yellow)" strokeWidth="2.2">
+        <path
+          pathLength="1"
+          d="M34 15q2-2 4 0l17 17q2 2 0 4L38 53q-2 2-4 0L17 36q-2-2 0-4Z"
+        />
+      </g>
+      <g transform="rotate(-12 36 34)">
+        <path
+          pathLength="1"
+          d="M21 31c1.5 2.5 3 3 5.5 3h19c2.5 0 4-.5 5.5-3"
+          strokeWidth="2.6"
+        />
+        <circle
+          pathLength="1"
+          cx="28"
+          cy="38"
+          r="2.2"
+          stroke="var(--color-brand-yellow)"
+          strokeWidth="2.2"
+        />
+        <circle
+          pathLength="1"
+          cx="44"
+          cy="38"
+          r="2.2"
+          stroke="var(--color-brand-yellow)"
+          strokeWidth="2.2"
+        />
+      </g>
+    </svg>
+  );
+}
+
+export function SkateToolDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="scribble"
+      viewBox="0 0 76 76"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <path pathLength="1" d="M16 16h44v8H42v30h-8V24H16Z" />
+      <path pathLength="1" d="M8 14a2 2 0 0 1 2-2h6v16h-6a2 2 0 0 1-2-2Z" />
+      <path pathLength="1" d="M60 14h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6Z" />
+      <path pathLength="1" d="M30 54h16v11a2 2 0 0 1-2 2H32a2 2 0 0 1-2-2Z" />
+      <path
+        pathLength="1"
+        d="M12 12v16"
+        stroke="var(--color-brand-yellow)"
+        strokeWidth="2.4"
+      />
+      <path
+        pathLength="1"
+        d="M64 14v12"
+        stroke="var(--color-brand-yellow)"
+        strokeWidth="2.4"
+      />
+      <path
+        pathLength="1"
+        d="M30 60h16"
+        stroke="var(--color-brand-yellow)"
+        strokeWidth="2.4"
+      />
+      <path pathLength="1" d="M36 20h4M38 18v4" strokeWidth="2" />
+    </svg>
+  );
+}
+
+export function KickflipBoardDoodle({ className }: IconProps) {
+  return (
+    <svg
+      data-fx="scribble"
+      viewBox="0 0 120 74"
+      className={className}
+      {...doodleProps}
+      aria-hidden="true"
+    >
+      <g transform="rotate(-10 60 38)">
+        <path
+          pathLength="1"
+          d="M16 44c4-7 9-9 17-9h54c8 0 13 2 17 9"
+          strokeWidth="3"
+        />
+        <path
+          pathLength="1"
+          d="M38 35v-6M33 29h10M82 35v-6M77 29h10"
+          strokeWidth="2.4"
+        />
+        <path
+          pathLength="1"
+          d="M38 21.3a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4"
+          stroke="var(--color-brand-yellow)"
+          strokeWidth="2.6"
+        />
+        <path
+          pathLength="1"
+          d="M82 21.3a4.2 4.2 0 1 1 0 8.4 4.2 4.2 0 0 1 0-8.4"
+          stroke="var(--color-brand-yellow)"
+          strokeWidth="2.6"
+        />
+      </g>
+      <path
+        pathLength="1"
+        d="M45 14c7-9 23-9 30-1"
+        stroke="var(--color-brand-yellow)"
+        strokeWidth="2.4"
+      />
+      <path
+        pathLength="1"
+        d="m70 13 6 1-1-6"
+        stroke="var(--color-brand-yellow)"
+        strokeWidth="2.4"
+      />
+      <path
+        pathLength="1"
+        d="M75 56c-7 9-23 9-30 1"
+        strokeWidth="2.4"
+        strokeOpacity="0.8"
+      />
+      <path
+        pathLength="1"
+        d="m50 57-6-1 1 6"
+        strokeWidth="2.4"
+        strokeOpacity="0.8"
+      />
+    </svg>
+  );
+}
+
+export function HeaderBoard({ className }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 64 26"
+      fill="none"
+      aria-hidden="true"
+      className={className}
+    >
+      <g data-fx="progress-sparks">
+        <path
+          d="m3 16 6-1.5M5 20.5h6.5M2 23.5l5.5-1"
+          stroke="#111214"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
+        <path
+          d="m3 16 6-1.5M5 20.5h6.5M2 23.5l5.5-1"
+          stroke="var(--color-brand-yellow)"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+      </g>
+      <path
+        d="M19.5 14.5h5l-1.2 4h-2.6ZM43.5 14.5h5l-1.2 4h-2.6Z"
+        fill="#c7c3b8"
+        stroke="#111214"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+        paintOrder="stroke"
+      />
+      <g data-fx="progress-wheel">
+        <circle
+          cx="22"
+          cy="20.5"
+          r="3.2"
+          fill="var(--color-brand-yellow)"
+          stroke="#111214"
+          strokeWidth="2.2"
+          paintOrder="stroke"
+        />
+        <circle cx="22" cy="18.6" r="0.85" fill="#111214" />
+        <circle
+          cx="22"
+          cy="20.5"
+          r="0.95"
+          fill="#f7f4ec"
+          stroke="#111214"
+          strokeWidth="0.7"
+        />
+      </g>
+      <g data-fx="progress-wheel">
+        <circle
+          cx="46"
+          cy="20.5"
+          r="3.2"
+          fill="var(--color-brand-yellow)"
+          stroke="#111214"
+          strokeWidth="2.2"
+          paintOrder="stroke"
+        />
+        <circle cx="46" cy="18.6" r="0.85" fill="#111214" />
+        <circle
+          cx="46"
+          cy="20.5"
+          r="0.95"
+          fill="#f7f4ec"
+          stroke="#111214"
+          strokeWidth="0.7"
+        />
+      </g>
+      <path
+        d="M20 10h28c2.6 0 4.6-1.4 6.2-3.4a2.2 2.2 0 0 1 3.2 3c-2.2 2.8-5.4 5-9.4 5H20c-4 0-7.2-2.2-9.4-5a2.2 2.2 0 0 1 3.2-3C15.4 8.6 17.4 10 20 10Z"
+        fill="#f7f4ec"
+        stroke="#111214"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+        paintOrder="stroke"
+      />
+      <path
+        d="M25 12.2h18"
+        stroke="var(--color-brand-yellow)"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }

@@ -23,11 +23,6 @@ export const documents: DocumentEntry[] = [
     href: site.documents.tripConsent
   },
   {
-    title: 'Polityka prywatności',
-    description: 'Jak przetwarzamy dane z formularzy.',
-    href: site.documents.privacyPolicy
-  },
-  {
     title: 'Certyfikat instruktora',
     description:
       'Certyfikat ukończenia kursu instruktora deskorolki Polish Skate Federation (2020).',

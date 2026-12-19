@@ -1,26 +1,24 @@
-import Image from 'next/image';
 import { type ReactNode, ViewTransition } from 'react';
-
+import { OllieSparksDoodle } from '@/components/ui/icons';
+import { PreviewImage } from '@/components/ui/preview-image';
 import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
-import type { Tone } from '@/lib/tone';
+import { OFFER_HERO_SIZES } from '@/lib/image-preview';
 import { photoTransitionName } from '@/lib/view-transition';
 
 type OfferHeroProps = {
   title: string;
   subtitle: string;
-  tone: Tone;
   lead: string;
   price?: string;
   priceNote?: string;
-  image: { src: string; alt: string };
+  image: { src: string; alt: string; focus?: string };
   actions: ReactNode;
 };
 
 export function OfferHero({
   title,
   subtitle,
-  tone,
   lead,
   price,
   priceNote,
@@ -35,7 +33,6 @@ export function OfferHero({
           size="hero"
           title={title}
           subtitle={subtitle}
-          tone={tone}
         />
         <p className="max-w-prose text-lead text-fg-muted lg:text-lead-lg">
           {lead}
@@ -50,31 +47,45 @@ export function OfferHero({
             )}
           </p>
         )}
-        <div data-sticky-anchor className="flex flex-col gap-3 sm:flex-row">
+        <div
+          data-sticky-anchor
+          className="flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+        >
           {actions}
         </div>
       </div>
-      <figure
-        data-fx="hero-main"
-        className="mx-auto w-full max-w-md -rotate-2 rounded-control bg-fg p-2 pb-5 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] lg:max-w-none"
-      >
-        <ViewTransition
-          name={photoTransitionName(image.src)}
-          share="morph"
-          default="none"
+      <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+        <div
+          data-fx="hero-badge"
+          className="pointer-events-none absolute -top-8 -right-4 z-20 w-12 sm:-top-9 sm:-right-6 sm:w-14"
         >
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[0.25rem] bg-surface-raised lg:aspect-square">
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              preload
-              sizes="(min-width: 1024px) 460px, (min-width: 640px) 440px, 100vw"
-              className="object-cover"
-            />
+          <div data-fx="idle-marks">
+            <OllieSparksDoodle className="w-full text-fg/85" />
           </div>
-        </ViewTransition>
-      </figure>
+        </div>
+        <div data-fx="hero-main" className="group/main">
+          <div data-fx="idle-a">
+            <figure
+              data-fx="toss"
+              className="relative -rotate-2 bg-paper-card p-2 pb-6 shadow-hard-lg transition-[translate,rotate,scale,box-shadow] duration-[300ms] ease-[cubic-bezier(0.22,1.28,0.36,1)] before:absolute before:-top-3 before:left-1/2 before:z-10 before:h-5 before:w-20 before:-translate-x-1/2 before:-rotate-3 before:bg-fg/35 motion-reduce:transition-none motion-safe:pointer-fine:group-hover/main:-translate-y-2 motion-safe:pointer-fine:group-hover/main:scale-[1.015] motion-safe:pointer-fine:group-hover/main:rotate-0 motion-safe:pointer-fine:group-hover/main:shadow-[10px_12px_0_#000]"
+            >
+              <ViewTransition
+                name={photoTransitionName(image.src)}
+                share="morph"
+                default="none"
+              >
+                <PreviewImage
+                  src={image.src}
+                  alt={image.alt}
+                  sizes={OFFER_HERO_SIZES}
+                  focus={image.focus}
+                  className="relative aspect-[4/3] overflow-hidden bg-surface-raised bg-cover bg-center bg-no-repeat lg:aspect-square"
+                />
+              </ViewTransition>
+            </figure>
+          </div>
+        </div>
+      </div>
     </Section>
   );
 }

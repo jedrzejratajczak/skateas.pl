@@ -1,14 +1,4 @@
-import {
-  accepted,
-  age,
-  email,
-  oneOf,
-  phone,
-  required,
-  type Schema
-} from './rules';
-
-const CONSENT = 'Wymagana jest zgoda na przetwarzanie danych osobowych';
+import { age, email, oneOf, phone, required, type Schema } from './rules';
 
 export const lessonSkillLevels = [
   'Nigdy nie jeździł/a na deskorolce. Chce nauczyć się jazdy od podstaw.',
@@ -35,7 +25,6 @@ const lesson = {
     age('Podaj wiek dziecka w latach, np. 9')
   ],
   message: [],
-  consent: [accepted(CONSENT)],
   skills: [
     required('Musisz wybrać opis umiejętności dziecka'),
     oneOf(lessonSkillLevels, 'Wybierz jedną z podanych odpowiedzi')
@@ -53,8 +42,7 @@ export const forms = {
       required('E-mail jest wymagany'),
       email('Podaj poprawny adres e-mail')
     ],
-    message: [required('Wiadomość jest wymagana')],
-    consent: [accepted(CONSENT)]
+    message: [required('Wiadomość jest wymagana')]
   },
   lesson
 } satisfies Record<string, Schema>;

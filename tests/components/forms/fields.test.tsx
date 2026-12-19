@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import {
-  ConsentField,
+  PrivacyNotice,
   RadioGroupField,
   TextField
 } from '@/components/forms/fields';
@@ -93,20 +93,18 @@ describe('RadioGroupField with labelled options', () => {
   });
 });
 
-describe('ConsentField', () => {
-  it('submits as "consent" and links the privacy policy in a new tab', () => {
-    const html = render(<ConsentField />);
-    assert.equal(attribute(html, 'input', 'name'), 'consent');
-    assert.equal(attribute(html, 'a', 'href'), site.documents.privacyPolicy);
-    assert.equal(attribute(html, 'a', 'target'), '_blank');
-    assert.equal(attribute(html, 'a', 'rel'), 'noreferrer noopener');
+describe('PrivacyNotice', () => {
+  it('names the controller and links the privacy policy', () => {
+    const html = render(<PrivacyNotice kind="contact" />);
+    assert.match(html, /Akademia Skateboardingu Adam Szulc/);
+    assert.equal(attribute(html, 'a', 'href'), site.privacyPolicy);
+    assert.equal(attribute(html, 'a', 'target'), undefined);
   });
 
-  it('describes an error and marks the checkbox invalid', () => {
-    const html = render(<ConsentField error="Zgoda jest wymagana" />);
-    const id = attribute(html, 'input', 'id');
-    assert.equal(attribute(html, 'input', 'aria-invalid'), 'true');
-    assert.equal(attribute(html, 'input', 'aria-describedby'), `${id}-error`);
-    assert.match(html, new RegExp(`id="${id}-error"[^>]*>Zgoda jest wymagana`));
+  it('opens the policy in a new tab from the signup dialog', () => {
+    const html = render(<PrivacyNotice kind="lesson" openInNewTab />);
+    assert.match(html, /Dane Twoje i dziecka/);
+    assert.equal(attribute(html, 'a', 'target'), '_blank');
+    assert.equal(attribute(html, 'a', 'rel'), 'noreferrer noopener');
   });
 });

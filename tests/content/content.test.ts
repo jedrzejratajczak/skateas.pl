@@ -106,8 +106,7 @@ describe('offers', () => {
     }
   });
 
-  it('give every offer its own colour and photo', () => {
-    assert.equal(new Set(offers.map(offer => offer.tone)).size, offers.length);
+  it('give every offer its own photo', () => {
     assert.equal(new Set(offers.map(offer => offer.image)).size, offers.length);
   });
 });

@@ -16,11 +16,10 @@ import {
   lessonKinds,
   lessonSkillLevels
 } from '@/lib/forms/schemas';
-import type { Tone } from '@/lib/tone';
 
 import {
-  ConsentField,
   FieldGroup,
+  PrivacyNotice,
   RadioGroupField,
   RequiredNote,
   TextAreaField,
@@ -54,7 +53,9 @@ export function SignupProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<LessonKind>('group');
   const openSignup = useCallback((next?: LessonKind) => {
-    setKind(next ?? 'group');
+    if (next) {
+      setKind(next);
+    }
     setOpen(true);
   }, []);
   const {
@@ -68,10 +69,16 @@ export function SignupProvider({ children }: { children: ReactNode }) {
     onChange,
     dismiss,
     reset
-  } = useFormSubmission('lesson', { onSent: () => setOpen(false) });
+  } = useFormSubmission('lesson', {
+    onSent: () => {
+      setOpen(false);
+      setKind('group');
+    }
+  });
   const close = () => {
     setOpen(false);
     reset();
+    onExpire();
   };
   const value = useMemo(() => ({ open, openSignup }), [open, openSignup]);
 
@@ -86,7 +93,7 @@ export function SignupProvider({ children }: { children: ReactNode }) {
               na zajęcia
             </span>
           </p>
-          <CloseButton onClick={close} className="-me-2 -mt-2" />
+          <CloseButton onClick={close} autoFocus className="-me-2 -mt-2" />
         </div>
         <form
           noValidate
@@ -168,7 +175,6 @@ export function SignupProvider({ children }: { children: ReactNode }) {
             />
           </FieldGroup>
           <div className="flex flex-col gap-4">
-            <ConsentField error={errors.consent} />
             <RequiredNote />
             {open && (
               <HCaptcha
@@ -186,6 +192,7 @@ export function SignupProvider({ children }: { children: ReactNode }) {
             >
               Wyślij zgłoszenie
             </Button>
+            <PrivacyNotice kind="lesson" openInNewTab />
           </div>
         </form>
       </Dialog>
@@ -202,15 +209,13 @@ export function SignupButton({
   kind,
   children,
   variant = 'primary',
-  tone,
   size = 'md',
   arrow = false,
   className
 }: {
   kind?: LessonKind;
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'tone' | 'ink';
-  tone?: Tone;
+  variant?: 'primary' | 'secondary' | 'ink';
   size?: 'sm' | 'md' | 'lg';
   arrow?: boolean;
   className?: string;
@@ -219,7 +224,6 @@ export function SignupButton({
   return (
     <Button
       variant={variant}
-      tone={tone}
       size={size}
       arrow={arrow}
       onClick={() => openSignup(kind)}

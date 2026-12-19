@@ -1,12 +1,10 @@
 import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
-import type { Tone } from '@/lib/tone';
 
 type SectionHeadingProps = {
   title: string;
   subtitle?: string;
-  tone?: Tone;
   level?: 'h1' | 'h2';
   size?: 'hero' | 'title';
   align?: 'start' | 'center';
@@ -19,7 +17,6 @@ type SectionHeadingProps = {
 export function SectionHeading({
   title,
   subtitle,
-  tone = 'yellow',
   level: Heading = 'h2',
   size = 'title',
   align = 'start',
@@ -44,14 +41,7 @@ export function SectionHeading({
             size === 'hero'
               ? 'text-hero lg:text-hero-lg'
               : 'text-title lg:text-title-lg',
-            !onLight && tone === 'yellow' && 'text-brand-yellow',
-            !onLight && tone === 'mint' && 'text-brand-mint',
-            !onLight && tone === 'blue' && 'text-brand-blue',
-            !onLight && tone === 'lilac' && 'text-brand-lilac',
-            onLight && tone === 'yellow' && 'text-brand-yellow-ink',
-            onLight && tone === 'mint' && 'text-brand-mint-ink',
-            onLight && tone === 'blue' && 'text-brand-blue-ink',
-            onLight && tone === 'lilac' && 'text-brand-lilac-ink'
+            onLight ? 'text-ink' : 'text-brand-yellow'
           )}
         >
           {title}

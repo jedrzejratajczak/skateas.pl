@@ -52,12 +52,23 @@ function FooterColumn({
 
 export function Footer() {
   return (
-    <footer className="border-t border-line bg-black">
+    <footer className="bg-footer">
       <div className="mx-auto grid w-full max-w-page grid-cols-2 gap-x-6 gap-y-10 px-5 py-12 sm:px-8 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:px-12">
         <div className="col-span-2 flex flex-col gap-4 lg:col-span-1">
-          <Link href="/" className="flex items-center gap-3 self-start">
-            <Image src="/home/logo.webp" alt="" width={36} height={36} />
-            <span className="font-display text-card text-fg">{site.name}</span>
+          <Link
+            href="/"
+            className="group/brand flex items-center gap-3 self-start"
+          >
+            <Image
+              src="/favicon/android-chrome-192x192.png"
+              alt=""
+              width={36}
+              height={36}
+              className="transition-transform duration-[300ms] ease-standard motion-reduce:transition-none pointer-fine:group-hover/brand:-rotate-12"
+            />
+            <span className="font-display text-card text-fg transition-colors duration-[120ms] group-hover/brand:text-brand-yellow">
+              {site.name}
+            </span>
           </Link>
           <p className="max-w-xs text-small text-fg-subtle">
             Szkoła deskorolki dla dzieci we Wrocławiu i w Rawiczu. Jeździj z
@@ -95,6 +106,9 @@ export function Footer() {
           <FooterLink href="/galeria">Galeria</FooterLink>
           <FooterLink href="/kontakt">Kontakt</FooterLink>
           <FooterLink href="/dokumenty">Dokumenty</FooterLink>
+          <FooterLink href={site.privacyPolicy}>
+            Polityka prywatności
+          </FooterLink>
         </FooterColumn>
         <FooterColumn title="Do pobrania" wide>
           {documents.map(document => (

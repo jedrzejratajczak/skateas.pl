@@ -4,12 +4,15 @@ import {
   PhoneReveal,
   WhatsAppButton
 } from '@/components/ui/contact-actions';
-import { FacebookIcon, InstagramIcon } from '@/components/ui/icons';
+import {
+  ChalkArrowDoodle,
+  FacebookIcon,
+  InstagramIcon
+} from '@/components/ui/icons';
 import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { anchors } from '@/content/anchors';
 import { site, socialLinks } from '@/content/site';
-import type { Tone } from '@/lib/tone';
 
 type ContactSectionProps = {
   level?: 'h1' | 'h2';
@@ -17,7 +20,6 @@ type ContactSectionProps = {
   subtitle?: string;
   intro?: string;
   placeholder?: string;
-  tone?: Tone;
 };
 
 export function ContactSection({
@@ -25,8 +27,7 @@ export function ContactSection({
   title = 'Napisz',
   subtitle = 'do nas',
   intro = 'Najszybciej odpowiadamy na WhatsApp. Możesz też zadzwonić, napisać maila albo wysłać wiadomość przez formularz.',
-  placeholder,
-  tone = 'lilac'
+  placeholder
 }: ContactSectionProps) {
   return (
     <Section
@@ -39,10 +40,10 @@ export function ContactSection({
           size={level === 'h1' ? 'hero' : 'title'}
           title={title}
           subtitle={subtitle}
-          tone={tone}
         >
           {intro}
         </SectionHeading>
+        <ChalkArrowDoodle className="-me-6 mt-2 hidden w-24 self-end text-fg/70 lg:block" />
         <div className="flex flex-col items-start gap-2">
           <WhatsAppButton size="lg" className="mb-2" />
           <PhoneReveal />
@@ -80,7 +81,7 @@ export function ContactSection({
           .
         </p>
       </div>
-      <div className="rounded-card border border-line bg-surface-soft p-6 sm:p-8">
+      <div className="rounded-card border-2 border-line bg-surface-soft p-6 shadow-hard sm:p-8">
         <ContactForm placeholder={placeholder} />
       </div>
     </Section>

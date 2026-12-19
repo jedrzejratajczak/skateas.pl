@@ -3,7 +3,7 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { SignupButton } from '@/components/forms/signup';
-import { CloseIcon, MenuIcon } from '@/components/ui/icons';
+import { CloseIcon, HeaderBoard, MenuIcon } from '@/components/ui/icons';
 
 import { Brand } from './brand';
 import { DesktopMenu } from './desktop-menu';
@@ -76,8 +76,23 @@ export function Navbar() {
         <div
           aria-hidden="true"
           data-fx="progress"
-          className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-brand-yellow"
+          className="absolute inset-x-0 bottom-0 h-[3px] origin-left scale-x-0 bg-brand-yellow"
         />
+        {!open && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 -bottom-[7px] overflow-x-clip pt-6 [--board-w:2.75rem] sm:[--board-w:3.5rem]"
+          >
+            <div data-fx="progress-board" className="w-full opacity-0">
+              <span
+                data-fx="progress-tricks"
+                className="block w-[var(--board-w)] origin-center"
+              >
+                <HeaderBoard className="block w-full drop-shadow-[0_2px_2px_rgb(0_0_0/0.45)]" />
+              </span>
+            </div>
+          </div>
+        )}
         <MobileMenu id={menuId} open={open} close={() => setOpen(false)} />
       </nav>
       <div className="h-16" />

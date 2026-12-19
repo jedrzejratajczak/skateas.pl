@@ -3,67 +3,73 @@ import type { ReactNode } from 'react';
 
 import { SignupButton } from '@/components/forms/signup';
 import { PhoneReveal, WhatsAppButton } from '@/components/ui/contact-actions';
-import { ArrowIcon, CheckIcon, MapPinIcon } from '@/components/ui/icons';
+import {
+  ArrowIcon,
+  CheckIcon,
+  MapPinIcon,
+  QuarterPipeDoodle,
+  SkateWheelDoodle
+} from '@/components/ui/icons';
 import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
+import { TornEdge } from '@/components/ui/torn-edge';
 import { anchors } from '@/content/anchors';
 import type { Item } from '@/content/lessons';
 import { locationsNote } from '@/content/lessons';
 import { locations } from '@/content/locations';
 import { cn } from '@/lib/cn';
 import type { LessonKind } from '@/lib/forms/schemas';
-import type { Tone } from '@/lib/tone';
 
 export function ItemCards({
   title,
   subtitle,
-  tone,
   items,
   children,
-  footer
+  footer,
+  gadget
 }: {
   title: string;
   subtitle?: string;
-  tone: Tone;
   items: Item[];
   children?: string;
   footer?: ReactNode;
+  gadget?: ReactNode;
 }) {
+  const heading = (
+    <SectionHeading title={title} subtitle={subtitle}>
+      {children}
+    </SectionHeading>
+  );
   return (
     <Section className="flex flex-col gap-8 lg:gap-10">
-      <SectionHeading title={title} subtitle={subtitle} tone={tone}>
-        {children}
-      </SectionHeading>
+      {gadget ? (
+        <div className="flex items-end justify-between gap-6">
+          {heading}
+          {gadget}
+        </div>
+      ) : (
+        heading
+      )}
       <ul
+        data-fx="settle"
         className={cn(
           'grid gap-4 lg:gap-6',
           items.length === 3 && 'md:grid-cols-3',
           items.length !== 3 && 'sm:grid-cols-2 xl:grid-cols-4'
         )}
       >
-        {items.map(item => (
-          <li
-            key={item.title}
-            className={cn(
-              'flex flex-col gap-2 rounded-card border border-t-4 border-line bg-surface-soft p-6',
-              tone === 'yellow' && 'border-t-brand-yellow',
-              tone === 'mint' && 'border-t-brand-mint',
-              tone === 'blue' && 'border-t-brand-blue',
-              tone === 'lilac' && 'border-t-brand-lilac'
-            )}
-          >
-            <h3
-              className={cn(
-                'font-display text-card',
-                tone === 'yellow' && 'text-brand-yellow',
-                tone === 'mint' && 'text-brand-mint',
-                tone === 'blue' && 'text-brand-blue',
-                tone === 'lilac' && 'text-brand-lilac'
-              )}
-            >
-              {item.title}
-            </h3>
-            <p className="text-body text-fg-muted">{item.text}</p>
+        {items.map((item, index) => (
+          <li key={item.title}>
+            <div className="flex h-full flex-col gap-2 rounded-card border-2 border-line bg-surface-soft p-6 shadow-hard transition-[border-color,translate] duration-[180ms] ease-standard pointer-fine:hover:-translate-y-0.5 pointer-fine:hover:border-brand-yellow/60">
+              <span
+                aria-hidden="true"
+                className="font-display text-label text-brand-yellow tabular-nums"
+              >
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3 className="font-display text-card text-fg">{item.title}</h3>
+              <p className="text-body text-fg-muted">{item.text}</p>
+            </div>
           </li>
         ))}
       </ul>
@@ -83,11 +89,14 @@ export function BenefitList({
 }) {
   return (
     <Section className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
-      <SectionHeading title={title} subtitle={subtitle} tone="mint" />
+      <div className="flex flex-col gap-6 lg:sticky lg:top-24 lg:self-start">
+        <SkateWheelDoodle className="w-14 text-fg/85 lg:w-16" />
+        <SectionHeading title={title} subtitle={subtitle} />
+      </div>
       <ul className="grid gap-6 sm:grid-cols-2">
         {items.map(item => (
           <li key={item.title} className="flex gap-4">
-            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-mint/15 text-brand-mint">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-yellow/15 text-brand-yellow">
               <CheckIcon className="size-5" />
             </span>
             <div className="flex flex-col gap-1">
@@ -104,9 +113,12 @@ export function BenefitList({
 export function LocationsSection() {
   return (
     <Section className="flex flex-col gap-8 lg:gap-10">
-      <SectionHeading title="Gdzie" subtitle="jeździmy" tone="blue">
-        {locationsNote}
-      </SectionHeading>
+      <div className="flex items-end justify-between gap-6">
+        <SectionHeading title="Gdzie" subtitle="jeździmy">
+          {locationsNote}
+        </SectionHeading>
+        <QuarterPipeDoodle className="hidden w-28 shrink-0 text-fg/80 sm:block lg:w-36" />
+      </div>
       <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
         {locations.map(location => (
           <li key={location.name}>
@@ -114,9 +126,9 @@ export function LocationsSection() {
               href={location.mapUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="group/location flex min-h-20 items-center gap-4 rounded-card border border-line bg-surface-soft p-5 transition-[border-color,scale] transition-colors duration-[120ms] hover:border-brand-blue motion-safe:active:scale-[0.985]"
+              className="group/location flex min-h-20 items-center gap-4 rounded-card border-2 border-line bg-surface-soft p-5 shadow-hard transition-[border-color,scale] duration-[120ms] hover:border-brand-yellow motion-safe:active:scale-[0.985]"
             >
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-blue/15 text-brand-blue">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-yellow/15 text-brand-yellow">
                 <MapPinIcon className="size-5 motion-safe:pointer-fine:group-hover/location:animate-[fx-hop_500ms_ease-out]" />
               </span>
               <span className="flex flex-col">
@@ -124,7 +136,7 @@ export function LocationsSection() {
                 <span className="text-small text-fg-subtle">
                   {location.area}
                 </span>
-                <span className="text-small text-brand-blue group-hover/location:underline">
+                <span className="text-small text-brand-yellow group-hover/location:underline">
                   Otwórz w Mapach Google
                 </span>
               </span>
@@ -140,14 +152,12 @@ export function TermsSection({
   title,
   text,
   kind,
-  tone,
   signupLabel,
   related
 }: {
   title: string;
   text: string;
   kind: LessonKind;
-  tone: Tone;
   signupLabel: string;
   related: { href: string; label: string }[];
 }) {
@@ -155,16 +165,27 @@ export function TermsSection({
     <div
       data-surface="light"
       data-sticky-hide=""
-      className={cn(
-        'text-ink',
-        tone === 'yellow' && 'bg-brand-yellow',
-        tone === 'mint' && 'bg-brand-mint',
-        tone === 'blue' && 'bg-brand-blue',
-        tone === 'lilac' && 'bg-brand-lilac'
-      )}
+      className="relative mt-6 bg-brand-yellow text-ink"
     >
-      <Section id={anchors.terms} className="flex flex-col gap-6">
-        <SectionHeading title={title} subtitle="i zapisy" tone={tone} onLight>
+      <TornEdge side="top" className="text-brand-yellow" />
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 bottom-2 overflow-clip"
+      >
+        <p
+          data-fx="marquee"
+          className="pointer-events-none absolute -bottom-4 left-0 flex w-max font-display text-[clamp(5rem,13vw,10rem)] leading-none whitespace-nowrap text-transparent select-none [-webkit-text-stroke:2px_rgb(92_59_0/0.1)]"
+        >
+          <span className="pe-[0.3em]">
+            JEŹDZIJ Z NAMI • JEŹDZIJ Z NAMI • JEŹDZIJ Z NAMI • JEŹDZIJ Z NAMI •
+          </span>
+          <span className="pe-[0.3em]">
+            JEŹDZIJ Z NAMI • JEŹDZIJ Z NAMI • JEŹDZIJ Z NAMI • JEŹDZIJ Z NAMI •
+          </span>
+        </p>
+      </div>
+      <Section id={anchors.terms} className="relative flex flex-col gap-6">
+        <SectionHeading title={title} subtitle="i zapisy" onLight>
           {text}
         </SectionHeading>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -188,6 +209,7 @@ export function TermsSection({
           ))}
         </ul>
       </Section>
+      <div className="h-2 bg-[conic-gradient(var(--color-ink)_90deg,transparent_90deg_180deg,var(--color-ink)_180deg_270deg,transparent_270deg)] bg-size-[16px_16px] opacity-25" />
     </div>
   );
 }

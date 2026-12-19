@@ -13,17 +13,17 @@ const picture = (
 ): Picture => ({ src, width, height, alt });
 
 export const heroPhoto = picture(
+  '/home/gallery/gallery6.webp',
+  2000,
+  1333,
+  'Instruktor asekuruje dziecko na rampie'
+);
+
+export const heroSidePhoto = picture(
   '/home/gallery/gallery13.webp',
   1532,
   2048,
   'Dzieci w kaskach i ochraniaczach z deskorolkami w parku'
-);
-
-export const heroAction = picture(
-  '/home/gallery/gallery3.webp',
-  1204,
-  806,
-  'Wysoki skok na deskorolce na tle lasu'
 );
 
 export const instructorPhoto = picture(
@@ -121,10 +121,20 @@ export const galleryPhotos: Picture[] = [
 ];
 
 export const cooperationPhoto = picture(
-  '/home/gallery/gallery11.webp',
+  '/home/gallery/gallery4.webp',
   2048,
-  1536,
-  'Dzieci oglądają pokaz jazdy na deskorolce'
+  957,
+  'Duża grupa uczestników z deskorolkami na skateparku'
 );
 
-export const galleryStrip = galleryPhotos.slice(0, 4);
+const STRIP = ['gallery12', 'gallery14', 'gallery1', 'gallery5'];
+
+export const galleryStrip = STRIP.map(name => {
+  const photo = galleryPhotos.find(
+    candidate => candidate.src === `/home/gallery/${name}.webp`
+  );
+  if (!photo) {
+    throw new Error(`Missing gallery photo ${name}`);
+  }
+  return photo;
+});

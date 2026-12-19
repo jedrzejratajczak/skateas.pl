@@ -34,7 +34,9 @@ function MenuLink({
         onClick={close}
         className={cn(
           'flex min-h-12 items-center rounded-input px-3 transition-colors duration-[120ms] hover:bg-fg/10',
-          nested ? 'text-body' : 'font-display text-card',
+          nested
+            ? 'text-body-lg font-medium'
+            : 'font-display text-card tracking-[0.02em]',
           current ? 'text-brand-yellow' : 'text-fg'
         )}
       >
@@ -58,10 +60,10 @@ export function MobileMenu({ id, open, close }: MobileMenuProps) {
         {navigation.map(item =>
           isGroup(item) ? (
             <li key={item.name}>
-              <p className="px-3 pt-2 pb-1 text-small font-medium text-fg-subtle">
+              <p className="px-3 pt-2 pb-1 font-condensed text-label font-bold tracking-[0.08em] text-fg-subtle uppercase">
                 {item.name}
               </p>
-              <ul className="flex flex-col">
+              <ul className="ms-3 flex flex-col border-l-2 border-line ps-2">
                 {item.links.map(link => (
                   <MenuLink key={link.href} {...link} close={close} nested />
                 ))}

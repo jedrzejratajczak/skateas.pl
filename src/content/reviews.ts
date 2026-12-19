@@ -9,16 +9,14 @@ export type Review = {
 
 export const reviewSources: Record<
   ReviewSource,
-  { name: string; linkLabel: string; href: string }
+  { name: string; href: string }
 > = {
   google: {
     name: 'Google',
-    linkLabel: 'Opinie w Google',
     href: 'https://www.google.com/maps?cid=12634719110848324633'
   },
   'e-korepetycje': {
     name: 'e-korepetycje.net',
-    linkLabel: 'Opinie na e-korepetycje.net',
     href: 'https://www.e-korepetycje.net/skateakademia/jazda-na-deskorolce'
   }
 };

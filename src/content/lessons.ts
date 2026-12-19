@@ -60,7 +60,7 @@ export const groupLessons: LessonPage = {
 export const individualLessons: LessonPage = {
   title: 'Zajęcia',
   subtitle: 'indywidualne',
-  lead: 'Lekcje jeden na jeden z pełną uwagą instruktora i programem dopasowanym do umiejętności. Dla początkujących i dla tych, którzy chcą szybciej szlifować technikę i triki.',
+  lead: 'Lekcje jeden na jeden z pełną uwagą instruktora i programem dopasowanym do umiejętności. Dla dzieci i dorosłych: początkujących i tych, którzy chcą szybciej szlifować technikę i triki.',
   audienceTitle: 'Dla kogo',
   audienceSubtitle: 'są lekcje',
   audience: [
@@ -73,18 +73,18 @@ export const individualLessons: LessonPage = {
       text: 'Praca nad konkretną techniką i wybranymi trikami.'
     },
     {
-      title: 'Rodzeństwo i znajomi',
+      title: 'W 2-3 osoby',
       text: 'Lekcja dla 2-3 osób kosztuje 100 zł od osoby.'
     }
   ],
   benefits: [
     {
       title: 'Szybsze postępy',
-      text: 'Instruktor skupia się tylko na Twoim dziecku i od razu poprawia błędy.'
+      text: 'Pełna uwaga instruktora przez całą lekcję, więc postępy przychodzą szybciej.'
     },
     {
       title: 'Program pod cel',
-      text: 'Plan lekcji dopasowany do poziomu i tego, czego dziecko chce się nauczyć.'
+      text: 'Plan lekcji dopasowany do poziomu i tego, czego uczestnik chce się nauczyć.'
     },
     {
       title: 'Elastyczne terminy',
