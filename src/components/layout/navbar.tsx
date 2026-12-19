@@ -93,8 +93,8 @@ export function Navbar() {
             </div>
           </div>
         )}
-        <MobileMenu id={menuId} open={open} close={() => setOpen(false)} />
       </nav>
+      <MobileMenu id={menuId} open={open} close={() => setOpen(false)} />
       <div className="h-16" />
     </header>
   );

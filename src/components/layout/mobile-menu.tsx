@@ -52,7 +52,7 @@ export function MobileMenu({ id, open, close }: MobileMenuProps) {
       id={id}
       inert={!open}
       className={cn(
-        'fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-surface transition-[opacity,translate] duration-[300ms] ease-enter motion-reduce:transition-none lg:hidden',
+        'fixed inset-x-0 top-16 z-40 flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain bg-surface transition-[opacity,translate] duration-[300ms] ease-enter motion-reduce:transition-none lg:hidden',
         open ? 'opacity-100' : 'pointer-events-none translate-x-4 opacity-0'
       )}
     >

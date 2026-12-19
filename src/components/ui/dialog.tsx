@@ -70,7 +70,7 @@ export function Dialog({
         }
       }}
       className={cn(
-        'fixed inset-0 m-0 size-full max-h-none max-w-none p-0 text-fg backdrop:bg-transparent',
+        'fixed inset-x-0 top-0 m-0 h-dvh max-h-none w-full max-w-none p-0 text-fg backdrop:bg-transparent',
         variant === 'fullscreen'
           ? 'bg-black/95'
           : 'bg-black/80 backdrop-blur-md',
