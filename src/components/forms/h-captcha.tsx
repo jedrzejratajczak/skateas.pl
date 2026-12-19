@@ -95,7 +95,7 @@ export function HCaptcha({ onVerify, onExpire }: HCaptchaProps) {
       },
       { rootMargin: PRELOAD_MARGIN }
     );
-    observer.observe(element);
+    observer.observe(element.closest('form') ?? element);
 
     return () => {
       active = false;
