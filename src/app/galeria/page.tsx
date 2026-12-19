@@ -40,7 +40,7 @@ const photos = [
 export default function Gallery() {
   return (
     <>
-      <SectionContainer className="m-auto flex max-w-[950px] flex-col text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
+      <SectionContainer className="m-auto flex max-w-[950px]! flex-col text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
         <Title title="Galeria" titleClassName="text-[#5EE9D3]" />
         <p className="mt-10">
           Zarzyj do naszej galerii zdjęć, aby zobaczyć niesamowite chwile z

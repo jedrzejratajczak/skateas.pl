@@ -1,5 +1,5 @@
 import { verify } from 'hcaptcha';
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 
 import { RESEND_API_KEY } from '@/environment';
 

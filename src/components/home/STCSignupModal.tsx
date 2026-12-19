@@ -5,7 +5,7 @@ import { yupResolver } from '@hookform/resolvers/yup';
 import axios from 'axios';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { SubmitHandler, useForm } from 'react-hook-form';
+import { type SubmitHandler, useForm } from 'react-hook-form';
 import * as Yup from 'yup';
 
 import { Button } from './Button';
@@ -267,7 +267,7 @@ export function STCSignupModal({ open, setOpen }: ModalProps) {
   if (!mounted || !open) return null;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/10 p-2 font-roboto backdrop-blur-sm sm:p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-white/10 p-2 font-roboto backdrop-blur-xs sm:p-4">
       <div
         ref={ref}
         className="relative flex max-h-[90vh] w-full max-w-[750px] flex-col items-center gap-6 overflow-y-auto rounded-[25px] bg-black p-6 shadow-2xl sm:p-10"
@@ -277,8 +277,8 @@ export function STCSignupModal({ open, setOpen }: ModalProps) {
           onClick={() => setOpen(false)}
           className="absolute right-4 top-4 h-8 w-8 rounded-full border-[2px] border-white transition-transform hover:scale-110"
         >
-          <div className="absolute left-1/2 top-1/2 h-5 w-[2px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded bg-white" />
-          <div className="absolute left-1/2 top-1/2 h-5 w-[2px] -translate-x-1/2 -translate-y-1/2 -rotate-45 rounded bg-white" />
+          <div className="absolute left-1/2 top-1/2 h-5 w-[2px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-sm bg-white" />
+          <div className="absolute left-1/2 top-1/2 h-5 w-[2px] -translate-x-1/2 -translate-y-1/2 -rotate-45 rounded-sm bg-white" />
         </button>
 
         <Title

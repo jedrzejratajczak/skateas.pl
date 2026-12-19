@@ -21,7 +21,7 @@ import {
 export default function Trips() {
   return (
     <>
-      <SectionContainer className="grid grid-cols-[2fr,1fr] items-center xl:min-h-[600px] xl:gap-10">
+      <SectionContainer className="grid grid-cols-[2fr_1fr] items-center xl:min-h-[600px] xl:gap-10">
         <div className="flex max-w-[180px] flex-col gap-6 py-3 pr-1 min-[375px]:max-w-none md:gap-12">
           <Title
             title="Wyjazdy"

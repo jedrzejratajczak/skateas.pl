@@ -23,6 +23,7 @@ export function Dropdown({
   return (
     <div className="relative mx-auto md:max-w-[70%] lg:max-w-[60%] xl:max-w-[50%] 2xl:max-w-[900px]">
       <button
+        type="button"
         onClick={toggle}
         className={`flex w-full items-center justify-between border px-5 py-1 font-poetsen-one transition-all duration-100 lg:h-20 ${border} ${bg} ${open ? '' : 'delay-150'} ${open ? 'rounded-t-[20px] lg:rounded-t-[32px]' : 'rounded-[20px] lg:rounded-[32px]'}`}
         style={{ color: primaryColor }}

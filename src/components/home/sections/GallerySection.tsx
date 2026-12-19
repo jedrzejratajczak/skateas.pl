@@ -18,7 +18,7 @@ export function GallerySection() {
           subtitle="galerię"
           subtitleClassName="left-8"
         />
-        <DoubleGreaterThanMark className="text-[54px] md:text-[72px]" />
+        <DoubleGreaterThanMark className="text-[54px] leading-4 sm:leading-6 md:text-[72px] xl:leading-7" />
       </Link>
       <div className="flex h-[240px] justify-between gap-5 overflow-hidden sm:h-[310px] md:h-[360px]">
         <GalleryPill src="/home/mini-gallery/gallery1.webp" />

@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "target": "ES2017",
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -11,28 +15,38 @@
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "jsx": "preserve",
+    "jsx": "react-jsx",
     "incremental": true,
-    "plugins": [{ "name": "next" }],
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "paths": {
       // Environment
-      "@/environment": ["./src/environment.ts"],
-      "@/tailwind": ["./src/tailwind.css"],
-
-      // Server
-      "@/server/*": ["./src/server/*"],
-      "@/controllers/*": ["./src/server/controllers/*"],
-      "@/middlewares/*": ["./src/server/middlewares/*"],
-      "@/models/*": ["./src/server/models/*"],
-      "@/services/*": ["./src/server/services/*"],
-
+      "@/environment": [
+        "./src/environment.ts"
+      ],
+      "@/tailwind": [
+        "./src/tailwind.css"
+      ],
       // Client
-      "@/admin": ["./src/components/admin/index"],
-      "@/home": ["./src/components/home/index"],
-      "@/shop": ["./src/components/shop/index"],
-      "@/components/home": ["./src/components/home/index"]
+      "@/home": [
+        "./src/components/home/index"
+      ],
+      "@/components/home": [
+        "./src/components/home/index"
+      ]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules"]
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    ".next/dev/types/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules"
+  ]
 }

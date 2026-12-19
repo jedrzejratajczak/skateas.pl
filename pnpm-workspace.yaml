@@ -1,0 +1,41 @@
+allowBuilds: {}
+dangerouslyAllowAllBuilds: false
+strictDepBuilds: true
+ignoreScripts: true
+enablePrePostScripts: false
+
+minimumReleaseAge: 10080
+minimumReleaseAgeStrict: true
+minimumReleaseAgeIgnoreMissingTime: false
+minimumReleaseAgeExclude:
+  - next@16.5.2
+  - "@next/env@16.5.2"
+  - "@next/swc-darwin-arm64@16.5.2"
+  - "@next/swc-darwin-x64@16.5.2"
+  - "@next/swc-linux-arm64-gnu@16.5.2"
+  - "@next/swc-linux-arm64-musl@16.5.2"
+  - "@next/swc-linux-x64-gnu@16.5.2"
+  - "@next/swc-linux-x64-musl@16.5.2"
+  - "@next/swc-win32-arm64-msvc@16.5.2"
+  - "@next/swc-win32-x64-msvc@16.5.2"
+
+trustPolicy: no-downgrade
+trustPolicyExclude: []
+trustLockfile: false
+blockExoticSubdeps: true
+
+engineStrict: true
+pmOnFail: error
+
+strictPeerDependencies: true
+autoInstallPeers: false
+
+savePrefix: ""
+verifyDepsBeforeRun: error
+verifyStoreIntegrity: true
+strictStorePkgContentCheck: true
+strictSsl: true
+registry: https://registry.npmjs.org/
+
+audit:
+  level: low

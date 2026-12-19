@@ -2,9 +2,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type { IconType } from 'react-icons';
 import { IoCaretDown } from 'react-icons/io5';
-
-import { Element } from './Navbar';
-import { Sublist } from './Navbar';
+import type { Element, Sublist } from './Navbar';
 
 type DropdownProps = {
   children: string;

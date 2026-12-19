@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { UseFormRegister } from 'react-hook-form';
+import type { UseFormRegister } from 'react-hook-form';
 
 type Option = {
   value: string;

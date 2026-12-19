@@ -75,7 +75,7 @@ export default function STCPage() {
 
   return (
     <>
-      <SectionContainer className="grid grid-cols-1 items-center gap-10 py-10 lg:grid-cols-[1fr,1fr] xl:min-h-[600px]">
+      <SectionContainer className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[1fr_1fr] xl:min-h-[600px]">
         <div className="flex flex-col gap-6">
           <Title
             title="Skate Trip Camp"
@@ -136,7 +136,7 @@ export default function STCPage() {
         </div>
       </SectionContainer>
 
-      <SectionContainer className="flex flex-col gap-10 bg-neutral-900/50 py-16">
+      <SectionContainer className="flex flex-col gap-10 bg-neutral-900/50">
         <div className="flex flex-col gap-8">
           <Title
             title="Jak wygląda tydzień"
@@ -179,7 +179,7 @@ export default function STCPage() {
       </SectionContainer>
 
       {/* Reorganized Section: Schedule next to Program */}
-      <SectionContainer className="grid grid-cols-1 items-start gap-12 py-16 lg:grid-cols-[1fr,450px]">
+      <SectionContainer className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1fr_450px]">
         <div className="flex flex-col gap-8">
           <Title
             title="Dzień"
@@ -237,7 +237,7 @@ export default function STCPage() {
       </SectionContainer>
 
       {/* Reorganized Section: Lessons next to Safety */}
-      <SectionContainer className="grid grid-cols-1 gap-12 bg-neutral-900/30 py-16 lg:grid-cols-2">
+      <SectionContainer className="grid grid-cols-1 gap-12 bg-neutral-900/30 lg:grid-cols-2">
         <div className="flex flex-col gap-8">
           <Title
             title="Czego nauczymy"
@@ -284,7 +284,7 @@ export default function STCPage() {
         </div>
       </SectionContainer>
 
-      <SectionContainer className="flex flex-col gap-12 py-16">
+      <SectionContainer className="flex flex-col gap-12">
         <div className="flex flex-col items-center gap-8 text-center">
           <Title
             title="Dlaczego warto wybrać"
@@ -312,7 +312,7 @@ export default function STCPage() {
       </SectionContainer>
 
       {/* Softened Section: Informacje organizacyjne */}
-      <SectionContainer className="flex flex-col gap-12 rounded-t-[50px] border-y border-[#FBD24D]/30 bg-[#1a1a1a] py-16 text-white">
+      <SectionContainer className="flex flex-col gap-12 rounded-t-[50px] border-y border-[#FBD24D]/30 bg-[#1a1a1a] text-white">
         <div className="grid grid-cols-1 items-center gap-10 px-4 lg:grid-cols-2 lg:px-0">
           <div className="flex flex-col gap-6">
             <Title
@@ -343,7 +343,7 @@ export default function STCPage() {
             </div>
           </div>
 
-          <div className="flex flex-col gap-8 rounded-3xl border border-[#FBD24D]/20 bg-[#FBD24D]/5 p-8 backdrop-blur-sm">
+          <div className="flex flex-col gap-8 rounded-3xl border border-[#FBD24D]/20 bg-[#FBD24D]/5 p-8 backdrop-blur-xs">
             <p className="text-center font-poetsen-one text-xl uppercase tracking-wider text-[#FBD24D]">
               Zapisz swoje dziecko już dziś!
             </p>

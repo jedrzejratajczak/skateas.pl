@@ -60,7 +60,7 @@ function RightSide() {
 
 export function WelcomeSection() {
   return (
-    <SectionContainer className="grid grid-cols-[2fr,1fr] items-center">
+    <SectionContainer className="grid grid-cols-[2fr_1fr] items-center">
       <LeftSide />
       <RightSide />
     </SectionContainer>

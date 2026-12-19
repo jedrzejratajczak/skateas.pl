@@ -1,4 +1,4 @@
-import '@/tailwind';
+import '../tailwind.css';
 
 import type { Metadata } from 'next';
 
