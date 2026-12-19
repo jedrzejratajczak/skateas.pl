@@ -4,24 +4,18 @@ import { describe, it } from 'node:test';
 import { validate } from '@/lib/forms/rules';
 import { forms, isFormName } from '@/lib/forms/schemas';
 
-import {
-  campValues,
-  contactValues,
-  lessonValues
-} from '../../support/fixtures';
+import { contactValues, lessonValues } from '../../support/fixtures';
 
 describe('form schemas', () => {
   it('accept complete submissions', () => {
     assert.deepEqual(validate(forms.contact, contactValues), {});
     assert.deepEqual(validate(forms.lesson, lessonValues), {});
-    assert.deepEqual(validate(forms.camp, campValues), {});
   });
 
   it('require consent on every form', () => {
     for (const [schema, values] of [
       [forms.contact, contactValues],
-      [forms.lesson, lessonValues],
-      [forms.camp, campValues]
+      [forms.lesson, lessonValues]
     ] as const) {
       assert.ok(validate(schema, { ...values, consent: '' }).consent);
     }
@@ -36,7 +30,7 @@ describe('form schemas', () => {
     ]);
   });
 
-  it('report every missing required field of the signup forms', () => {
+  it('report every missing required field of the signup form', () => {
     assert.deepEqual(Object.keys(validate(forms.lesson, {})).sort(), [
       'age',
       'childName',
@@ -46,17 +40,6 @@ describe('form schemas', () => {
       'name',
       'phone',
       'skills'
-    ]);
-    assert.deepEqual(Object.keys(validate(forms.camp, {})).sort(), [
-      'age',
-      'childName',
-      'consent',
-      'email',
-      'month',
-      'name',
-      'phone',
-      'skills',
-      'week'
     ]);
   });
 
@@ -72,7 +55,6 @@ describe('form schemas', () => {
       validate(forms.lesson, { ...lessonValues, skills: 'Mistrz świata' })
         .skills
     );
-    assert.ok(validate(forms.camp, { ...campValues, month: 'Grudzień' }).month);
     assert.ok(validate(forms.lesson, { ...lessonValues, kind: 'vip' }).kind);
   });
 
@@ -86,7 +68,8 @@ describe('form schemas', () => {
 describe('isFormName', () => {
   it('recognises only defined forms', () => {
     assert.equal(isFormName('contact'), true);
-    assert.equal(isFormName('camp'), true);
+    assert.equal(isFormName('lesson'), true);
+    assert.equal(isFormName('camp'), false);
     assert.equal(isFormName('toString'), false);
     assert.equal(isFormName('__proto__'), false);
     assert.equal(isFormName(undefined), false);

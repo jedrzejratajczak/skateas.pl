@@ -1,11 +1,5 @@
 export type Picture = { src: string; width: number; height: number };
 
-const picture = (src: string, width: number, height: number): Picture => ({
-  src,
-  width,
-  height
-});
-
 export type Review = Picture & { alt: string };
 
 const review = (
@@ -108,8 +102,3 @@ export const galleryPreview: string[] = [
   '/home/mini-gallery/gallery3.webp',
   '/home/mini-gallery/gallery4.webp'
 ];
-
-export const camp = {
-  poster: picture('/stc/stc_plakat.png', 1414, 2000),
-  schedule: picture('/stc/stc_harmonogram.png', 723, 1024)
-};

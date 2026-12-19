@@ -1,4 +1,4 @@
-import { campSkillLevels, lessonSkillLevels } from '@/lib/forms/schemas';
+import { lessonSkillLevels } from '@/lib/forms/schemas';
 
 export const contactValues = {
   name: 'Jan Kowalski',
@@ -17,17 +17,4 @@ export const lessonValues = {
   message: '',
   consent: 'on',
   kind: 'group'
-};
-
-export const campValues = {
-  name: 'Anna Nowak',
-  email: 'anna@example.com',
-  phone: '600700800',
-  childName: 'Ola Nowak',
-  age: '12',
-  skills: campSkillLevels[1],
-  month: 'Lipiec',
-  week: '06-10.07',
-  message: 'Alergia na orzechy',
-  consent: 'on'
 };

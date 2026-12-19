@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { campYear } from '@/content/camp';
 import {
   describeLessons,
   escapeHtml,
@@ -9,11 +8,7 @@ import {
   subjectFor
 } from '@/lib/email/template';
 
-import {
-  campValues,
-  contactValues,
-  lessonValues
-} from '../../support/fixtures';
+import { contactValues, lessonValues } from '../../support/fixtures';
 
 describe('escapeHtml', () => {
   it('escapes every HTML-significant character', () => {
@@ -26,20 +21,13 @@ describe('escapeHtml', () => {
 
 describe('describeLessons', () => {
   it('labels group lessons', () => {
-    assert.equal(describeLessons('lesson', lessonValues), 'Zajęcia grupowe');
+    assert.equal(describeLessons(lessonValues), 'Zajęcia grupowe');
   });
 
   it('labels individual lessons', () => {
     assert.equal(
-      describeLessons('lesson', { ...lessonValues, kind: 'individual' }),
+      describeLessons({ ...lessonValues, kind: 'individual' }),
       'Zajęcia indywidualne'
-    );
-  });
-
-  it('combines the camp month and week', () => {
-    assert.equal(
-      describeLessons('camp', campValues),
-      `Skate Trip Camp ${campYear} (Lipiec - 06-10.07)`
     );
   });
 });
@@ -53,10 +41,6 @@ describe('subjectFor', () => {
     assert.equal(
       subjectFor('lesson', lessonValues),
       'Formularz skateas.pl: Zapis na zajęcia (Anna Nowak)'
-    );
-    assert.equal(
-      subjectFor('camp', campValues),
-      'Formularz skateas.pl: Zapis na Skate Trip Camp (Anna Nowak)'
     );
   });
 
@@ -96,7 +80,7 @@ describe('renderEmail', () => {
   });
 
   it('renders every signup field in a fixed order', () => {
-    const html = renderEmail('camp', campValues);
+    const html = renderEmail('lesson', lessonValues);
     const labels = [...html.matchAll(/<p>([^:<]+):/g)].map(match => match[1]);
     assert.deepEqual(labels, [
       'Opiekun',
@@ -124,15 +108,6 @@ describe('renderEmail', () => {
     const html = renderEmail('lesson', lessonValues);
     assert.match(html, /<p>Wybrane zajęcia: Zajęcia grupowe<\/p>/);
     assert.match(html, /<p>Dziecko: Ola Nowak<\/p>/);
-  });
-
-  it('escapes the camp month and week', () => {
-    const html = renderEmail('camp', {
-      ...campValues,
-      month: '<b>Lipiec</b>',
-      week: '<i>1</i>'
-    });
-    assert.doesNotMatch(html, /<b>|<i>/);
   });
 
   it('neutralises HTML injected through form fields', () => {

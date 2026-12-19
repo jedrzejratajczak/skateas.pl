@@ -3,10 +3,10 @@
 @theme inline {
   --font-poetsen-one: var(--font-poetsen-one-face), sans-serif;
   --font-inter: var(--font-inter-face), sans-serif;
+  --font-roboto: var(--font-roboto-face), sans-serif;
 }
 
 @theme {
-  --font-roboto: "Roboto", sans-serif;
   --color-brand-yellow: #fbd24d;
   --color-brand-yellow-strong: #fabe24;
   --color-brand-yellow-deep: #f49d0b;

@@ -1,7 +1,7 @@
 import '@/styles/globals.css';
 
 import type { Metadata, Viewport } from 'next';
-import { Inter, Poetsen_One } from 'next/font/google';
+import { Inter, Poetsen_One, Roboto } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { Footer } from '@/components/layout/footer';
@@ -15,6 +15,12 @@ const inter = Inter({
   subsets: ['latin', 'latin-ext'],
   display: 'swap',
   variable: '--font-inter-face'
+});
+
+const roboto = Roboto({
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+  variable: '--font-roboto-face'
 });
 
 const poetsenOne = Poetsen_One({
@@ -138,6 +144,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={cn(
         inter.variable,
         poetsenOne.variable,
+        roboto.variable,
         'has-[dialog[open]]:overflow-hidden'
       )}
     >

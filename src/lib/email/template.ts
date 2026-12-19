@@ -1,11 +1,9 @@
-import { campYear } from '../../content/camp';
 import type { FormValues } from '../forms/rules';
 import type { FormName } from '../forms/schemas';
 
 const SUBJECTS: Record<FormName, string> = {
   contact: 'Wiadomość ze strony',
-  lesson: 'Zapis na zajęcia',
-  camp: 'Zapis na Skate Trip Camp'
+  lesson: 'Zapis na zajęcia'
 };
 
 export function subjectFor(form: FormName, values: FormValues) {
@@ -25,10 +23,7 @@ export function escapeHtml(value: string) {
     .replace(/'/g, '&#39;');
 }
 
-export function describeLessons(form: FormName, values: FormValues) {
-  if (form === 'camp') {
-    return `Skate Trip Camp ${campYear} (${values.month} - ${values.week})`;
-  }
+export function describeLessons(values: FormValues) {
   return values.kind === 'individual'
     ? 'Zajęcia indywidualne'
     : 'Zajęcia grupowe';
@@ -52,7 +47,7 @@ const rows = (
     ['Dziecko', values.childName],
     ['Wiek dziecka', values.age],
     ['Umiejętności dziecka', values.skills],
-    ['Wybrane zajęcia', describeLessons(form, values)],
+    ['Wybrane zajęcia', describeLessons(values)],
     ['Wiadomość dodatkowa', values.message]
   ];
 };

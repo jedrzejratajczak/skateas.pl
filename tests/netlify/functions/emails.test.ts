@@ -5,11 +5,7 @@ import { HCAPTCHA_SITE_KEY } from '@/lib/captcha';
 
 import { config, handleEmail } from '../../../netlify/functions/emails.mts';
 import { mockFetch } from '../../support/fetch';
-import {
-  campValues,
-  contactValues,
-  lessonValues
-} from '../../support/fixtures';
+import { contactValues, lessonValues } from '../../support/fixtures';
 
 const env = { HCAPTCHA_SECRET: 'captcha-secret', RESEND_API_KEY: 'resend-key' };
 
@@ -114,24 +110,28 @@ describe('email function', () => {
     );
   });
 
-  for (const [form, values, subject] of [
-    ['lesson', lessonValues, 'Zapis na zajęcia'],
-    ['camp', campValues, 'Zapis na Skate Trip Camp']
-  ] as const) {
-    it(`sends a ${form} signup`, async () => {
-      const response = await handleEmail(
-        request({ ...values, form, token: 't' }),
-        env
-      );
-      assert.equal(response.status, 204);
-      const email = emailSent();
-      assert.equal(
-        email.subject,
-        `Formularz skateas.pl: ${subject} (${values.name})`
-      );
-      assert.ok(email.html.includes(values.childName));
-    });
-  }
+  it('sends a lesson signup', async () => {
+    const response = await handleEmail(
+      request({ ...lessonValues, form: 'lesson', token: 't' }),
+      env
+    );
+    assert.equal(response.status, 204);
+    const email = emailSent();
+    assert.equal(
+      email.subject,
+      `Formularz skateas.pl: Zapis na zajęcia (${lessonValues.name})`
+    );
+    assert.ok(email.html.includes(lessonValues.childName));
+  });
+
+  it('refuses the removed camp signup', async () => {
+    const response = await handleEmail(
+      request({ ...lessonValues, form: 'camp', token: 't' }),
+      env
+    );
+    assert.equal(response.status, 400);
+    assert.equal(services.calls.length, 0);
+  });
 
   it('trims values before sending them', async () => {
     const response = await handleEmail(

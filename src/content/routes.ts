@@ -8,7 +8,6 @@ export const routes: Route[] = [
   { path: '/', changeFrequency: 'weekly', priority: 1 },
   { path: '/oferta/grupowe', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/oferta/indywidualne', changeFrequency: 'monthly', priority: 0.9 },
-  { path: '/oferta/stc', changeFrequency: 'monthly', priority: 0.9 },
   { path: '/oferta/cennik', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/oferta/wyjazdy', changeFrequency: 'monthly', priority: 0.8 },
   { path: '/oferta/warsztaty', changeFrequency: 'monthly', priority: 0.8 },

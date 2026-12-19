@@ -27,8 +27,8 @@ export default function TripsPage() {
         subtitle="jednodniowe"
         titleClassName="text-brand-blue"
         image={{
-          src: '/home/offers/offer1.webp',
-          alt: 'Młody skater na skateparku'
+          src: '/home/offers/offer3.webp',
+          alt: 'Grupa dzieci z deskorolkami i instruktor na rampie skateparku'
         }}
       >
         Co jakiś czas organizujemy tripy – jednodniowe wyjazdy na skateparki w

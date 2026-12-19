@@ -4,12 +4,7 @@ import { join, relative } from 'node:path';
 import { describe, it } from 'node:test';
 
 import { documents } from '@/content/documents';
-import {
-  camp,
-  galleryPhotos,
-  galleryPreview,
-  reviewPairs
-} from '@/content/images';
+import { galleryPhotos, galleryPreview, reviewPairs } from '@/content/images';
 import { locations } from '@/content/locations';
 import { isGroup, navigation } from '@/content/navigation';
 import { routes } from '@/content/routes';
@@ -74,8 +69,6 @@ describe('images', () => {
   const pictures = [
     ...reviewPairs.flat(),
     ...galleryPhotos,
-    camp.poster,
-    camp.schedule,
     ...baseOpenGraph.images.map(image => ({ ...image, src: image.url }))
   ];
 
