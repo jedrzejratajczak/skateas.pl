@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import type { IconType } from 'react-icons';
-import { IoCaretDown } from 'react-icons/io5';
+import type { IconType } from '../Icons';
+import { CaretDownIcon } from '../Icons';
 import type { Element, Sublist } from './Navbar';
 
 type DropdownProps = {
@@ -17,7 +17,7 @@ function Dropdown({ children, close, sublist }: DropdownProps) {
     <li className="font-roboto text-xs font-bold uppercase leading-5 tracking-widest text-white">
       <p className="flex w-full items-center gap-2 px-5 py-3 text-start uppercase">
         {children}
-        <IoCaretDown size={12} color="#FFFFFF" />
+        <CaretDownIcon size={12} color="#FFFFFF" />
       </p>
       <ul>
         {sublist.map(({ href, name }) => (

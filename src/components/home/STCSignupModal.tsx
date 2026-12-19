@@ -1,57 +1,47 @@
 'use client';
 
-import HCaptcha from '@hcaptcha/react-hcaptcha';
-import { yupResolver } from '@hookform/resolvers/yup';
-import axios from 'axios';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { type SubmitHandler, useForm } from 'react-hook-form';
-import * as Yup from 'yup';
 
 import { Button } from './Button';
 import Checkbox from './Checkbox';
+import { HCaptcha } from './HCaptcha';
 import Input from './Input';
 import { ErrorModal, SignupConfirmationModal } from './Modal';
 import RadioGroup from './Radio';
+import { sendEmail } from './sendEmail';
 import Textarea from './Textarea';
 import { Title } from './Title';
+import {
+  checked,
+  email,
+  pattern,
+  required,
+  useFormValidation
+} from './useFormValidation';
 
 type ModalProps = {
   open: boolean;
   setOpen: (open: boolean) => void;
 };
 
-type FormData = {
-  name_stc: string;
-  email_stc: string;
-  phone_stc: string;
-  childName_stc: string;
-  age_stc: string;
-  skills_stc: string;
-  month_stc: string;
-  week_stc: string;
-  message_stc?: string;
-  rules_stc: boolean;
+const rules = {
+  name_stc: [required('Imię i nazwisko jest wymagane')],
+  email_stc: [
+    required('E-mail jest wymagany'),
+    email('Podaj poprawny adres e-mail')
+  ],
+  phone_stc: [
+    required('Numer telefonu jest wymagany'),
+    pattern(/^[0-9]{9}$/, 'Numer telefonu musi składać się z 9 cyfr')
+  ],
+  childName_stc: [required('Imię i nazwisko dziecka jest wymagane')],
+  age_stc: [required('Musisz podać wiek dziecka')],
+  skills_stc: [required('Musisz wybrać opis umiejętności dziecka')],
+  month_stc: [required('Musisz wybrać miesiąc')],
+  week_stc: [required('Musisz podać wybrany tydzień')],
+  rules_stc: [checked('Wymagana jest zgoda na przetwarzanie danych osobowych')]
 };
-
-const validationSchema = Yup.object().shape({
-  name_stc: Yup.string().required('Imię i nazwisko jest wymagane'),
-  email_stc: Yup.string()
-    .email('Podaj poprawny adres e-mail')
-    .required('E-mail jest wymagany'),
-  phone_stc: Yup.string()
-    .matches(/^[0-9]{9}$/, 'Numer telefonu musi składać się z 9 cyfr')
-    .required('Numer telefonu jest wymagany'),
-  childName_stc: Yup.string().required('Imię i nazwisko dziecka jest wymagane'),
-  age_stc: Yup.string().required('Musisz podać wiek dziecka'),
-  skills_stc: Yup.string().required('Musisz wybrać opis umiejętności dziecka'),
-  month_stc: Yup.string().required('Musisz wybrać miesiąc'),
-  week_stc: Yup.string().required('Musisz podać wybrany tydzień'),
-  message_stc: Yup.string(),
-  rules_stc: Yup.boolean()
-    .oneOf([true], 'Wymagana jest zgoda na przetwarzanie danych osobowych')
-    .required('Wymagana jest zgoda na przetwarzanie danych osobowych')
-});
 
 function STCForm({ setOpen }: { setOpen: (open: boolean) => void }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -59,38 +49,32 @@ function STCForm({ setOpen }: { setOpen: (open: boolean) => void }) {
   const [openError, setOpenError] = useState(false);
   const [token, setToken] = useState('');
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset
-  } = useForm<FormData>({
-    resolver: yupResolver(validationSchema)
-  });
+  const { errors, onSubmit, onChange, reset } = useFormValidation(
+    rules,
+    async (values, form) => {
+      try {
+        await sendEmail({
+          token,
+          name: values.name_stc,
+          email: values.email_stc,
+          phone: values.phone_stc,
+          childName: values.childName_stc,
+          age: values.age_stc,
+          skills: values.skills_stc,
+          lessons: `Skate Trip Camp 2026 (${values.month_stc} - ${values.week_stc})`,
+          message: values.message_stc,
+          template: 'group' // Reusing group template as it fits
+        });
 
-  const onSubmit: SubmitHandler<FormData> = async data => {
-    try {
-      await axios.post(`${window.location.origin}/api/emails`, {
-        token,
-        name: data.name_stc,
-        email: data.email_stc,
-        phone: data.phone_stc,
-        childName: data.childName_stc,
-        age: data.age_stc,
-        skills: data.skills_stc,
-        lessons: `Skate Trip Camp 2026 (${data.month_stc} - ${data.week_stc})`,
-        message: data.message_stc,
-        template: 'group' // Reusing group template as it fits
-      });
-
-      reset();
-      setOpen(false);
-      setOpenConfirmation(true);
-    } catch (error) {
-      console.error(error);
-      setOpenError(true);
+        reset(form);
+        setOpen(false);
+        setOpenConfirmation(true);
+      } catch (error) {
+        console.error(error);
+        setOpenError(true);
+      }
     }
-  };
+  );
 
   return (
     <div className="flex w-full flex-col items-center">
@@ -102,7 +86,8 @@ function STCForm({ setOpen }: { setOpen: (open: boolean) => void }) {
 
       <form
         className="mx-auto flex w-full flex-col items-center justify-center gap-4"
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={onSubmit}
+        onChange={onChange}
       >
         <p className="relative left-5 top-4 self-start rounded-bl-[50px] rounded-tl-[50px] rounded-tr-[50px] bg-[#FBD24D] px-[17.5px] py-1 font-bold text-black">
           Dane rodzica/opiekuna
@@ -113,24 +98,21 @@ function STCForm({ setOpen }: { setOpen: (open: boolean) => void }) {
             label="Imię i nazwisko"
             placeholder="Wpisz imię i nazwisko"
             required
-            register={register}
-            errorMessage={errors.name_stc?.message}
+            errorMessage={errors.name_stc}
           />
           <Input
             name="email_stc"
             label="E-mail"
             placeholder="Wpisz adres e-mail"
             required
-            register={register}
-            errorMessage={errors.email_stc?.message}
+            errorMessage={errors.email_stc}
           />
           <Input
             name="phone_stc"
             label="Numer telefonu"
             placeholder="Wpisz numer telefonu"
             required
-            register={register}
-            errorMessage={errors.phone_stc?.message}
+            errorMessage={errors.phone_stc}
           />
         </div>
 
@@ -143,15 +125,13 @@ function STCForm({ setOpen }: { setOpen: (open: boolean) => void }) {
             label="Imię i nazwisko dziecka"
             placeholder="Wpisz imię i nazwisko dziecka"
             required
-            register={register}
-            errorMessage={errors.childName_stc?.message}
+            errorMessage={errors.childName_stc}
           />
           <Input
             name="age_stc"
             label="Wiek dziecka"
             required
-            register={register}
-            errorMessage={errors.age_stc?.message}
+            errorMessage={errors.age_stc}
             placeholder="Wpisz wiek dziecka (8-16 lat)"
           />
 
@@ -159,8 +139,7 @@ function STCForm({ setOpen }: { setOpen: (open: boolean) => void }) {
             name="month_stc"
             label="Wybierz miesiąc"
             required
-            register={register}
-            errorMessage={errors.month_stc?.message}
+            errorMessage={errors.month_stc}
             options={[
               { value: 'Lipiec', label: 'Lipiec' },
               { value: 'Sierpień', label: 'Sierpień' }
@@ -172,15 +151,13 @@ function STCForm({ setOpen }: { setOpen: (open: boolean) => void }) {
             label="Który tydzień wybierasz?"
             placeholder="Np. pierwszy tydzień lipca (06-10.07)"
             required
-            register={register}
-            errorMessage={errors.week_stc?.message}
+            errorMessage={errors.week_stc}
           />
 
           <RadioGroup
             name="skills_stc"
             required
-            errorMessage={errors.skills_stc?.message}
-            register={register}
+            errorMessage={errors.skills_stc}
             label="Opis umiejętności dziecka"
             options={[
               {
@@ -203,16 +180,14 @@ function STCForm({ setOpen }: { setOpen: (open: boolean) => void }) {
             label="Wiadomość dodatkowa (opcjonalnie)"
             placeholder="Napisz wiadomość..."
             rows={4}
-            register={register}
-            errorMessage={errors.message_stc?.message}
+            errorMessage={errors.message_stc}
           />
         </div>
 
         <Checkbox
           name="rules_stc"
           required
-          register={register}
-          errorMessage={errors.rules_stc?.message}
+          errorMessage={errors.rules_stc}
         >
           Wyrażam zgodę na przetwarzanie moich danych osobowych zgodnie z{' '}
           <a
@@ -227,9 +202,6 @@ function STCForm({ setOpen }: { setOpen: (open: boolean) => void }) {
         </Checkbox>
 
         <HCaptcha
-          sitekey="7432de0e-7a54-47ea-9a6a-14d8cab4230e"
-          languageOverride="pl"
-          theme="dark"
           onVerify={token => setToken(token)}
           onExpire={() => setToken('')}
         />

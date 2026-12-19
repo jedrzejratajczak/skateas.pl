@@ -1,11 +1,8 @@
-import type { UseFormRegister } from 'react-hook-form';
-
 type InputProps = {
   label: string;
   name: string;
   options: { value: string; label: string }[];
   required?: boolean;
-  register: UseFormRegister<any>;
   errorMessage?: string;
   isDisabled?: boolean;
 };
@@ -15,7 +12,6 @@ export default function RadioGroup({
   name,
   options,
   required = false,
-  register,
   errorMessage,
   isDisabled = false
 }: InputProps) {
@@ -32,7 +28,7 @@ export default function RadioGroup({
               value={option.value}
               disabled={isDisabled}
               className={`form-radio text-amber-300 focus:ring-amber-300 ${isDisabled ? 'cursor-not-allowed' : ''}`}
-              {...register(name, { required })}
+              name={name}
             />
             <span className="text-sm lg:text-base">{option.label}</span>
           </label>

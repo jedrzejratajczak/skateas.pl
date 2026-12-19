@@ -1,75 +1,58 @@
 'use client';
 
-import HCaptcha from '@hcaptcha/react-hcaptcha';
-import { yupResolver } from '@hookform/resolvers/yup';
-import axios from 'axios';
 import { useState } from 'react';
-import { type SubmitHandler, useForm } from 'react-hook-form';
-import * as Yup from 'yup';
 
 import { Button } from './Button';
 import Checkbox from './Checkbox';
+import { HCaptcha } from './HCaptcha';
 import Input from './Input';
 import { ErrorModal, SignupConfirmationModal } from './Modal';
+import { sendEmail } from './sendEmail';
 import Textarea from './Textarea';
+import { checked, email, required, useFormValidation } from './useFormValidation';
 
-type ContactFormInput = {
-  name: string;
-  email: string;
-  message: string;
-  rules: boolean;
+const rules = {
+  name: [required('Imię i nazwisko jest wymagane')],
+  email: [
+    required('E-mail jest wymagany'),
+    email('Podaj poprawny adres e-mail')
+  ],
+  message: [required('Wiadomość jest wymagana')],
+  rules: [checked('Wymagana jest zgoda na przetwarzanie danych osobowych')]
 };
-
-const validationSchema = Yup.object().shape({
-  name: Yup.string().required('Imię i nazwisko jest wymagane'),
-  email: Yup.string()
-    .email('Podaj poprawny adres e-mail')
-    .required('E-mail jest wymagany'),
-  message: Yup.string().required('Wiadomość jest wymagana'),
-  rules: Yup.boolean()
-    .oneOf([true], 'Wymagana jest zgoda na przetwarzanie danych osobowych')
-    .required('Wymagana jest zgoda na przetwarzanie danych osobowych')
-});
 
 export default function ContactForm() {
   const [open, setOpen] = useState(false);
   const [openError, setOpenError] = useState(false);
   const [token, setToken] = useState('');
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset
-  } = useForm<ContactFormInput>({ resolver: yupResolver(validationSchema) });
+  const { errors, onSubmit, onChange, reset } = useFormValidation(
+    rules,
+    async (values, form) => {
+      try {
+        await sendEmail({
+          token,
+          email: values.email,
+          message: values.message,
+          name: values.name,
+          template: 'contact'
+        });
 
-  const onSubmit: SubmitHandler<ContactFormInput> = async ({
-    email,
-    message,
-    name
-  }) => {
-    try {
-      await axios.post(`${window.location.origin}/api/emails`, {
-        token,
-        email,
-        message,
-        name,
-        template: 'contact'
-      });
+        reset(form);
 
-      reset();
-
-      setOpen(true);
-    } catch (error) {
-      console.error(error);
-      setOpenError(true);
+        setOpen(true);
+      } catch (error) {
+        console.error(error);
+        setOpenError(true);
+      }
     }
-  };
+  );
 
   return (
     <form
       className="mx-auto flex w-full flex-col items-center justify-center gap-4 py-3 md:max-w-[75%] lg:max-w-[65%] xl:max-w-[55%] 2xl:max-w-[1000px]"
-      onSubmit={handleSubmit(onSubmit)}
+      onSubmit={onSubmit}
+      onChange={onChange}
     >
       <SignupConfirmationModal open={open} setOpen={setOpen} />
       <ErrorModal open={openError} setOpen={setOpenError} />
@@ -78,16 +61,14 @@ export default function ContactForm() {
         label="Imię i nazwisko"
         placeholder="Wpisz imię i nazwisko"
         required
-        register={register}
-        errorMessage={errors.name?.message}
+        errorMessage={errors.name}
       />
       <Input
         name="email"
         label="E-mail"
         placeholder="Wpisz adres e-mail"
         required
-        register={register}
-        errorMessage={errors.email?.message}
+        errorMessage={errors.email}
       />
       <Textarea
         label="Wiadomość"
@@ -95,14 +76,12 @@ export default function ContactForm() {
         placeholder="Napisz wiadomość..."
         required
         rows={8}
-        register={register}
-        errorMessage={errors.message?.message}
+        errorMessage={errors.message}
       />
       <Checkbox
         name="rules"
         required
-        register={register}
-        errorMessage={errors.rules?.message}
+        errorMessage={errors.rules}
       >
         Wyrażam zgodę na przetwarzanie moich danych osobowych zgodnie z{' '}
         <a
@@ -119,9 +98,6 @@ export default function ContactForm() {
         * pola obowiązkowe
       </p>
       <HCaptcha
-        sitekey="7432de0e-7a54-47ea-9a6a-14d8cab4230e"
-        languageOverride="pl"
-        theme="dark"
         onVerify={token => setToken(token)}
         onExpire={() => setToken('')}
       />

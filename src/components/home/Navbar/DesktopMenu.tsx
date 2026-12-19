@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { IoCaretDown } from 'react-icons/io5';
+import { CaretDownIcon } from '../Icons';
 
 import type { Element, Sublist } from './Navbar';
 
@@ -41,7 +41,7 @@ function Dropdown({ children, sublist }: DropdownProps) {
         onClick={() => setOpen(!open)}
       >
         {children}
-        <IoCaretDown size={12} color="#FFFFFF" />
+        <CaretDownIcon size={12} color="#FFFFFF" />
       </button>
       <ul
         className={`absolute left-0 top-[55px] flex w-max flex-col gap-3 overflow-hidden border-[#3C3C3C] bg-[#171717] transition-all ${open ? 'max-h-[220px] border p-2' : 'max-h-0 border-0 p-0'}`}

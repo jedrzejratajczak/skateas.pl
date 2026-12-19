@@ -1,5 +1,5 @@
 import Image from 'next/image';
-import { IoLogoFacebook, IoLogoInstagram } from 'react-icons/io5';
+import { FacebookIcon, InstagramIcon } from '../Icons';
 
 import { FooterItem } from './FooterItem';
 
@@ -88,7 +88,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                <IoLogoFacebook size={16} className="lg:scale-150" />
+                <FacebookIcon size={16} className="lg:scale-150" />
               </a>
             </li>
             <li className="hover:text-purple-400">
@@ -98,7 +98,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer noopener"
               >
-                <IoLogoInstagram size={16} className="lg:scale-150" />
+                <InstagramIcon size={16} className="lg:scale-150" />
               </a>
             </li>
           </ul>

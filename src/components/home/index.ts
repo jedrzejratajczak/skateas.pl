@@ -24,3 +24,4 @@ export { WelcomeSection } from './sections/WelcomeSection';
 export { Timetable } from './Timetable';
 export { Title } from './Title';
 export { TripleExclamationMark } from './TripleExclamationMark';
+export { FacebookIcon, InstagramIcon } from './Icons';

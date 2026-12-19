@@ -1,6 +1,4 @@
 import { useState } from 'react';
-import type { UseFormRegister } from 'react-hook-form';
-
 type Option = {
   value: string;
   label: string;
@@ -11,7 +9,6 @@ type InputProps = {
   name: string;
   placeholder?: string;
   required?: boolean;
-  register: UseFormRegister<any>;
   errorMessage?: string;
   isDisabled?: boolean;
   options: Option[];
@@ -22,7 +19,6 @@ export default function Select({
   name,
   placeholder,
   required = false,
-  register,
   errorMessage,
   isDisabled = false,
   options
@@ -42,7 +38,7 @@ export default function Select({
         id={name}
         disabled={isDisabled}
         className={`rounded-full border border-white bg-transparent px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-transparent focus:ring-2 focus:ring-amber-300 lg:text-base ${errorMessage ? 'border-0 ring-2 ring-red-500' : ''} ${isDisabled ? 'cursor-not-allowed border-neutral-400' : ''} ${selectedValue === '' ? 'text-neutral-400' : 'text-white'}`}
-        {...register(name, { required })}
+        name={name}
         onChange={handleChange}
       >
         {placeholder && <option value="">{placeholder}</option>}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { IoLogoFacebook, IoLogoInstagram } from 'react-icons/io5';
+import { FacebookIcon, InstagramIcon } from '../Icons';
 
 import Brand from './Brand';
 import BurgerMenu from './BurgerMenu';
@@ -30,9 +30,9 @@ const elements = [
 ];
 
 const socials = [
-  { Icon: IoLogoFacebook, href: 'https://www.facebook.com/SkateAcademy.Wro' },
+  { Icon: FacebookIcon, href: 'https://www.facebook.com/SkateAcademy.Wro' },
   {
-    Icon: IoLogoInstagram,
+    Icon: InstagramIcon,
     href: 'https://www.instagram.com/akademiaskateboardingu/profilecard'
   }
 ];

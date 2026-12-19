@@ -1,20 +1,24 @@
 'use client';
 
-import HCaptcha from '@hcaptcha/react-hcaptcha';
-import { yupResolver } from '@hookform/resolvers/yup';
-import axios from 'axios';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { type SubmitHandler, useForm } from 'react-hook-form';
-import * as Yup from 'yup';
 
 import { Button } from './Button';
 import Checkbox from './Checkbox';
+import { HCaptcha } from './HCaptcha';
 import Input from './Input';
 import { ErrorModal, SignupConfirmationModal } from './Modal';
 import RadioGroup from './Radio';
+import { sendEmail } from './sendEmail';
 import Textarea from './Textarea';
 import { Title } from './Title';
+import {
+  checked,
+  email,
+  pattern,
+  required,
+  useFormValidation
+} from './useFormValidation';
 
 type ModalProps = {
   open: boolean;
@@ -23,33 +27,21 @@ type ModalProps = {
   type: string;
 };
 
-type FormData = {
-  name2: string;
-  email2: string;
-  phone2: string;
-  childName2: string;
-  age2: string;
-  skills2: string;
-  message2?: string;
-  rules2: boolean;
+const rules = {
+  name2: [required('Imię i nazwisko jest wymagane')],
+  email2: [
+    required('E-mail jest wymagany'),
+    email('Podaj poprawny adres e-mail')
+  ],
+  phone2: [
+    required('Numer telefonu jest wymagany'),
+    pattern(/^[0-9]{9}$/, 'Numer telefonu musi składać się z 9 cyfr')
+  ],
+  childName2: [required('Imię i nazwisko dziecka jest wymagane')],
+  age2: [required('Musisz podać wiek dziecka')],
+  skills2: [required('Musisz wybrać opis umiejętności dziecka')],
+  rules2: [checked('Wymagana jest zgoda na przetwarzanie danych osobowych')]
 };
-
-const validationSchema = Yup.object().shape({
-  name2: Yup.string().required('Imię i nazwisko jest wymagane'),
-  email2: Yup.string()
-    .email('Podaj poprawny adres e-mail')
-    .required('E-mail jest wymagany'),
-  phone2: Yup.string()
-    .matches(/^[0-9]{9}$/, 'Numer telefonu musi składać się z 9 cyfr')
-    .required('Numer telefonu jest wymagany'),
-  childName2: Yup.string().required('Imię i nazwisko dziecka jest wymagane'),
-  age2: Yup.string().required('Musisz podać wiek dziecka'),
-  skills2: Yup.string().required('Musisz wybrać opis umiejętności dziecka'),
-  message2: Yup.string(),
-  rules2: Yup.boolean()
-    .oneOf([true], 'Wymagana jest zgoda na przetwarzanie danych osobowych')
-    .required('Wymagana jest zgoda na przetwarzanie danych osobowych')
-});
 
 function Modal({ open, setOpen, group, type }: ModalProps) {
   const ref = useRef<HTMLDivElement>(null);
@@ -57,53 +49,38 @@ function Modal({ open, setOpen, group, type }: ModalProps) {
   const [openError, setOpenError] = useState(false);
   const [token, setToken] = useState('');
 
-  const {
-    register,
-    handleSubmit,
-    formState: { errors },
-    reset
-  } = useForm<FormData>({
-    resolver: yupResolver(validationSchema),
-    defaultValues: {}
-  });
+  const { errors, onSubmit, onChange, reset } = useFormValidation(
+    rules,
+    async (values, form) => {
+      try {
+        await sendEmail({
+          token,
+          name: values.name2,
+          email: values.email2,
+          phone: values.phone2,
+          childName: values.childName2,
+          age: values.age2,
+          skills: values.skills2,
+          lessons:
+            type === 'individual'
+              ? 'Zajęcia indywidualne'
+              : group
+                ? `Zajęcia grupowe ${group}`
+                : 'Zajęcia grupowe',
+          message: values.message2,
+          template: type === 'individual' ? 'solo' : 'group'
+        });
 
-  const onSubmit: SubmitHandler<FormData> = async ({
-    name2,
-    email2,
-    phone2,
-    childName2,
-    age2,
-    skills2,
-    message2
-  }) => {
-    try {
-      await axios.post(`${window.location.origin}/api/emails`, {
-        token,
-        name: name2,
-        email: email2,
-        phone: phone2,
-        childName: childName2,
-        age: age2,
-        skills: skills2,
-        lessons:
-          type === 'individual'
-            ? 'Zajęcia indywidualne'
-            : group
-              ? `Zajęcia grupowe ${group}`
-              : 'Zajęcia grupowe',
-        message: message2,
-        template: type === 'individual' ? 'solo' : 'group'
-      });
+        reset(form);
 
-      reset();
-
-      setOpen(false);
-      setOpenConfirmation(true);
-    } catch (error) {
-      console.error(error);
-      setOpenError(true);
+        setOpen(false);
+        setOpenConfirmation(true);
+      } catch (error) {
+        console.error(error);
+        setOpenError(true);
+      }
     }
-  };
+  );
 
   useEffect(() => {
     const onClickOutside = (event: MouseEvent) => {
@@ -148,7 +125,8 @@ function Modal({ open, setOpen, group, type }: ModalProps) {
         </div>
         <form
           className="mx-auto flex w-full flex-col items-center justify-center gap-4"
-          onSubmit={handleSubmit(onSubmit)}
+          onSubmit={onSubmit}
+          onChange={onChange}
         >
           <SignupConfirmationModal
             open={openConfirmation}
@@ -164,24 +142,21 @@ function Modal({ open, setOpen, group, type }: ModalProps) {
               label="Imię i nazwisko"
               placeholder="Wpisz imię i nazwisko"
               required
-              register={register}
-              errorMessage={errors.name2?.message}
+              errorMessage={errors.name2}
             />
             <Input
               name="email2"
               label="E-mail"
               placeholder="Wpisz adres e-mail"
               required
-              register={register}
-              errorMessage={errors.email2?.message}
+              errorMessage={errors.email2}
             />
             <Input
               name="phone2"
               label="Numer telefonu"
               placeholder="Wpisz numer telefonu"
               required
-              register={register}
-              errorMessage={errors.phone2?.message}
+              errorMessage={errors.phone2}
             />
           </div>
           <p className="relative left-5 top-4 self-start rounded-bl-[50px] rounded-tl-[50px] rounded-tr-[50px] bg-[#FBD24D] px-[17.5px] py-1">
@@ -193,22 +168,19 @@ function Modal({ open, setOpen, group, type }: ModalProps) {
               label="Imię i nazwisko"
               placeholder="Wpisz imię i nazwisko"
               required
-              register={register}
-              errorMessage={errors.childName2?.message}
+              errorMessage={errors.childName2}
             />
             <Input
               name="age2"
               label="Wiek dziecka"
               required
-              register={register}
-              errorMessage={errors.age2?.message}
+              errorMessage={errors.age2}
               placeholder="Wpisz wiek dziecka"
             />
             <RadioGroup
               name="skills2"
               required
-              errorMessage={errors.skills2?.message}
-              register={register}
+              errorMessage={errors.skills2}
               label="Opis umiejętności dziecka"
               options={[
                 {
@@ -236,15 +208,13 @@ function Modal({ open, setOpen, group, type }: ModalProps) {
                   : 'Napisz wiadomość...'
               }
               rows={5}
-              register={register}
-              errorMessage={errors.message2?.message}
+              errorMessage={errors.message2}
             />
           </div>
           <Checkbox
             name="rules2"
             required
-            register={register}
-            errorMessage={errors.rules2?.message}
+            errorMessage={errors.rules2}
           >
             Wyrażam zgodę na przetwarzanie moich danych osobowych zgodnie z{' '}
             <a
@@ -261,9 +231,6 @@ function Modal({ open, setOpen, group, type }: ModalProps) {
             * pola obowiązkowe
           </p>
           <HCaptcha
-            sitekey="7432de0e-7a54-47ea-9a6a-14d8cab4230e"
-            languageOverride="pl"
-            theme="dark"
             onVerify={token => setToken(token)}
             onExpire={() => setToken('')}
           />

@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { IoLogoFacebook, IoLogoInstagram } from 'react-icons/io5';
 
 export const metadata: Metadata = {
   title:
@@ -12,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 import {
+  FacebookIcon,
+  InstagramIcon,
   PhoneNumber,
   QuestionFormSection,
   SectionContainer,
@@ -107,7 +108,7 @@ export default function Trips() {
             target="_blank"
             rel="noreferrer noopener"
           >
-            <IoLogoFacebook
+            <FacebookIcon
               size={24}
               className="transition-colors hover:text-[#5EE9D3] sm:scale-[1.5] lg:scale-[2]"
             />
@@ -117,7 +118,7 @@ export default function Trips() {
             target="_blank"
             rel="noreferrer noopener"
           >
-            <IoLogoInstagram
+            <InstagramIcon
               size={24}
               className="transition-colors hover:text-[#5EE9D3] sm:scale-[1.5] lg:scale-[2]"
             />

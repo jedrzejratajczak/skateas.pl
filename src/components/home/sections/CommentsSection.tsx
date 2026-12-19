@@ -1,9 +1,6 @@
-'use client';
-import 'react-multi-carousel/lib/styles.css';
-
 import Image from 'next/image';
-import Carousel from 'react-multi-carousel';
 
+import { Carousel } from '../Carousel';
 import SectionContainer from '../SectionContainer';
 import { Title } from '../Title';
 
@@ -30,42 +27,26 @@ export function CommentsSection() {
       </div>
       <div className="relative mt-9 pb-12">
         <Carousel
-          responsive={{
-            desktop: { breakpoint: { max: 3000, min: 1024 }, items: 3 },
-            tablet: { breakpoint: { max: 1024, min: 464 }, items: 2 },
-            mobile: { breakpoint: { max: 464, min: 0 }, items: 1 }
-          }}
-          arrows={false}
-          swipeable
-          draggable
-          infinite
-          className="m-auto"
-          containerClass="container"
-          renderDotsOutside
-          autoPlaySpeed={10000}
-          autoPlay
-          showDots
-        >
-          {commentPairs.map(comments => (
-            <div
-              key={comments[0]}
-              className="flex h-full flex-col justify-center gap-4 p-2"
-            >
-              {comments.map(src => (
-                <Image
-                  key={src}
-                  src={src}
-                  alt=""
-                  width="0"
-                  height="0"
-                  className="pointer-events-none h-auto w-full rounded-3xl"
-                  sizes="100vw"
-                  style={{ maxWidth: '100%', height: 'auto' }}
-                />
-              ))}
-            </div>
-          ))}
-        </Carousel>
+          slides={commentPairs.map(comments => ({
+            key: comments[0],
+            content: (
+              <div className="flex h-full flex-col justify-center gap-4 p-2">
+                {comments.map(src => (
+                  <Image
+                    key={src}
+                    src={src}
+                    alt=""
+                    width="0"
+                    height="0"
+                    className="pointer-events-none h-auto w-full rounded-3xl"
+                    sizes="100vw"
+                    style={{ maxWidth: '100%', height: 'auto' }}
+                  />
+                ))}
+              </div>
+            )
+          }))}
+        />
       </div>
     </SectionContainer>
   );

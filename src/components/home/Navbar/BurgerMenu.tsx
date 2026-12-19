@@ -1,9 +1,9 @@
-import { IoClose, IoMenu } from 'react-icons/io5';
+import { CloseIcon, MenuIcon } from '../Icons';
 
 type BurgerMenuProps = { toggle: () => void; open: boolean };
 
 export default function BurgerMenu({ toggle, open }: BurgerMenuProps) {
-  const Icon = open ? IoClose : IoMenu;
+  const Icon = open ? CloseIcon : MenuIcon;
 
   return (
     <button className="md:hidden" aria-label="Mobile menu" onClick={toggle}>
