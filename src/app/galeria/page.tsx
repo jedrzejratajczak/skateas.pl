@@ -7,6 +7,8 @@ import { galleryPhotos } from '@/content/images';
 import { cn } from '@/lib/cn';
 import { pageMetadata } from '@/lib/metadata';
 
+const ABOVE_THE_FOLD = 2;
+
 export const metadata = pageMetadata({
   path: '/galeria',
   title: 'Galeria zdjęć z zajęć | Akademia Skateboardingu',
@@ -50,6 +52,7 @@ export default function GalleryPage() {
                   alt={`Zdjęcie z zajęć akademii ${index + 1}`}
                   className="pointer-events-none object-cover"
                   fill
+                  preload={index < ABOVE_THE_FOLD}
                   sizes={
                     spansBoth
                       ? '(min-width: 950px) 870px, 100vw'
