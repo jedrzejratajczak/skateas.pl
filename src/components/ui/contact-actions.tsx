@@ -16,7 +16,7 @@ export function WhatsAppButton({
   className
 }: {
   label?: string;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'ink' | 'ink-outline';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
 }) {
@@ -28,7 +28,9 @@ export function WhatsAppButton({
         <WhatsAppIcon
           className={cn(
             'size-5 shrink-0',
-            variant === 'primary' ? 'text-ink' : 'text-whatsapp'
+            variant === 'primary' || variant === 'ink-outline'
+              ? 'text-ink'
+              : 'text-whatsapp'
           )}
         />
       }
@@ -42,7 +44,13 @@ export function WhatsAppButton({
   );
 }
 
-export function PhoneReveal({ className }: { className?: string }) {
+export function PhoneReveal({
+  onLight = false,
+  className
+}: {
+  onLight?: boolean;
+  className?: string;
+}) {
   const [visible, setVisible] = useState(false);
   const link = useRef<HTMLAnchorElement>(null);
 
@@ -57,7 +65,8 @@ export function PhoneReveal({ className }: { className?: string }) {
       ref={link}
       href={site.phone.href}
       className={cn(
-        'inline-flex min-h-11 items-center gap-2 font-medium text-brand-yellow underline-offset-4 hover:underline',
+        'inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline',
+        onLight ? 'text-ink' : 'text-brand-yellow',
         className
       )}
     >
@@ -69,7 +78,8 @@ export function PhoneReveal({ className }: { className?: string }) {
       type="button"
       onClick={() => setVisible(true)}
       className={cn(
-        'inline-flex min-h-11 items-center gap-2 font-medium text-brand-yellow underline-offset-4 hover:underline',
+        'inline-flex min-h-11 items-center gap-2 font-medium underline-offset-4 hover:underline',
+        onLight ? 'text-ink' : 'text-brand-yellow',
         className
       )}
     >

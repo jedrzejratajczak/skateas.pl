@@ -19,6 +19,13 @@ export const heroPhoto = picture(
   'Dzieci w kaskach i ochraniaczach z deskorolkami w parku'
 );
 
+export const heroAction = picture(
+  '/home/gallery/gallery3.webp',
+  1204,
+  806,
+  'Wysoki skok na deskorolce na tle lasu'
+);
+
 export const instructorPhoto = picture(
   '/home/adam.webp',
   905,

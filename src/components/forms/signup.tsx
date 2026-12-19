@@ -16,6 +16,7 @@ import {
   lessonKinds,
   lessonSkillLevels
 } from '@/lib/forms/schemas';
+import type { Tone } from '@/lib/tone';
 
 import {
   ConsentField,
@@ -201,13 +202,15 @@ export function SignupButton({
   kind,
   children,
   variant = 'primary',
+  tone,
   size = 'md',
   arrow = false,
   className
 }: {
   kind?: LessonKind;
   children: ReactNode;
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'tone' | 'ink';
+  tone?: Tone;
   size?: 'sm' | 'md' | 'lg';
   arrow?: boolean;
   className?: string;
@@ -216,6 +219,7 @@ export function SignupButton({
   return (
     <Button
       variant={variant}
+      tone={tone}
       size={size}
       arrow={arrow}
       onClick={() => openSignup(kind)}

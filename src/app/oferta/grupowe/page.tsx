@@ -71,6 +71,7 @@ export default function GroupLessonsPage() {
         title={page.termsTitle}
         text={page.terms}
         kind="group"
+        tone={offer.tone}
         signupLabel={page.signupLabel}
         related={[
           {

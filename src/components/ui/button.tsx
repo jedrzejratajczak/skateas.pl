@@ -6,7 +6,7 @@ import type { Tone } from '@/lib/tone';
 
 import { ArrowIcon } from './icons';
 
-type Variant = 'primary' | 'secondary' | 'tone';
+type Variant = 'primary' | 'secondary' | 'tone' | 'ink' | 'ink-outline';
 type Size = 'sm' | 'md' | 'lg';
 
 type CommonProps = {
@@ -71,6 +71,9 @@ export function Button(props: LinkProps | ActionProps) {
           'border-brand-yellow bg-brand-yellow text-ink hover:border-brand-yellow-strong hover:bg-brand-yellow-strong',
         variant === 'secondary' &&
           'border-fg/70 bg-transparent text-fg hover:border-fg hover:bg-fg/10',
+        variant === 'ink' && 'border-ink bg-ink text-fg hover:bg-ink/85',
+        variant === 'ink-outline' &&
+          'border-ink/60 bg-transparent text-ink hover:border-ink hover:bg-ink/10',
         variant === 'tone' &&
           tone === 'yellow' &&
           'border-brand-yellow bg-brand-yellow text-ink hover:bg-brand-yellow-strong',

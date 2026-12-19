@@ -107,6 +107,7 @@
   body {
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
   }
 
   ::selection {
@@ -117,6 +118,11 @@
   :focus-visible {
     outline: 2px solid var(--color-brand-yellow);
     outline-offset: 3px;
+  }
+
+  [data-surface="light"] :focus-visible,
+  [data-surface="light"]:focus-visible {
+    outline-color: var(--color-ink);
   }
 
   button:not(:disabled),

@@ -27,7 +27,15 @@ export const metadata = pageMetadata({
 
 function PriceCard({ card }: { card: PricingCard }) {
   return (
-    <li className="flex flex-col gap-6 rounded-card border border-line bg-surface-soft p-6 lg:p-8">
+    <li
+      className={cn(
+        'flex flex-col gap-6 rounded-card border border-t-4 border-line bg-surface-soft p-6 lg:p-8',
+        card.tone === 'yellow' && 'border-t-brand-yellow',
+        card.tone === 'mint' && 'border-t-brand-mint',
+        card.tone === 'lilac' && 'border-t-brand-lilac',
+        card.tone === 'blue' && 'border-t-brand-blue'
+      )}
+    >
       <h2
         className={cn(
           'font-display text-card lg:text-card-lg',
@@ -66,7 +74,9 @@ function PriceCard({ card }: { card: PricingCard }) {
             {card.action.label}
           </SignupButton>
         ) : (
-          <Button href={card.action.href}>{card.action.label}</Button>
+          <Button href={card.action.href} variant="tone" tone={card.tone}>
+            {card.action.label}
+          </Button>
         )}
         <Link
           href={card.detailsHref}

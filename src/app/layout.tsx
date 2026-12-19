@@ -150,7 +150,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </a>
         <SignupProvider>
           <Navbar />
-          <main id="tresc">
+          <main id="tresc" className="overflow-x-clip">
             <PageTransition>{children}</PageTransition>
           </main>
           <Footer />

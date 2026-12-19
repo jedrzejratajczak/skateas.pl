@@ -45,6 +45,16 @@ export function InstructorSection() {
             {paragraph}
           </p>
         ))}
+        <dl className="grid grid-cols-3 gap-4 border-y border-line py-5">
+          {instructor.facts.map(fact => (
+            <div key={fact.label} className="flex flex-col-reverse gap-1">
+              <dt className="text-small text-fg-muted">{fact.label}</dt>
+              <dd className="font-display text-title text-brand-yellow tabular-nums lg:text-title-lg">
+                {fact.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
         <Button
           href={site.documents.certificate}
           variant="secondary"

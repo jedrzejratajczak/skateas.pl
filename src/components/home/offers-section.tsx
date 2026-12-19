@@ -13,15 +13,16 @@ import { photoTransitionName } from '@/lib/view-transition';
 
 function OfferCard({ offer }: { offer: Offer }) {
   return (
-    <li>
+    <li className="odd:[--tilt:-1deg] even:[--tilt:1deg]">
       <Link
         href={offer.href}
+        data-surface="light"
         className={cn(
-          'group/card flex h-full overflow-hidden rounded-card border border-line bg-surface-soft transition-[translate,border-color] duration-[220ms] ease-standard motion-reduce:transition-none sm:flex-col pointer-fine:hover:-translate-y-1',
-          offer.tone === 'yellow' && 'hover:border-brand-yellow',
-          offer.tone === 'mint' && 'hover:border-brand-mint',
-          offer.tone === 'blue' && 'hover:border-brand-blue',
-          offer.tone === 'lilac' && 'hover:border-brand-lilac'
+          'group/card flex h-full overflow-hidden rounded-card text-ink transition-[translate,rotate,box-shadow] duration-[220ms] ease-standard motion-reduce:transition-none sm:flex-col pointer-fine:hover:shadow-[0_20px_40px_-16px_rgb(0_0_0/0.8)] motion-safe:pointer-fine:hover:-translate-y-1.5 motion-safe:pointer-fine:hover:rotate-(--tilt)',
+          offer.tone === 'yellow' && 'bg-brand-yellow',
+          offer.tone === 'mint' && 'bg-brand-mint',
+          offer.tone === 'blue' && 'bg-brand-blue',
+          offer.tone === 'lilac' && 'bg-brand-lilac'
         )}
       >
         <ViewTransition
@@ -29,33 +30,25 @@ function OfferCard({ offer }: { offer: Offer }) {
           share="morph"
           default="none"
         >
-          <div className="relative w-28 shrink-0 bg-surface-raised sm:aspect-[16/10] sm:w-auto">
+          <div className="relative m-3 size-24 shrink-0 overflow-hidden rounded-panel bg-ink/10 sm:mb-0 sm:aspect-[16/10] sm:h-auto sm:w-auto">
             <Image
               src={offer.image}
               alt=""
               fill
-              sizes="(min-width: 1280px) 280px, (min-width: 640px) 50vw, 112px"
+              sizes="(min-width: 1280px) 260px, (min-width: 640px) 50vw, 96px"
               className="object-cover"
             />
           </div>
         </ViewTransition>
-        <div className="flex flex-1 flex-col gap-2 p-4 sm:gap-3 sm:p-5 lg:p-6">
-          <h3
-            className={cn(
-              'font-display text-card lg:text-card-lg',
-              offer.tone === 'yellow' && 'text-brand-yellow',
-              offer.tone === 'mint' && 'text-brand-mint',
-              offer.tone === 'blue' && 'text-brand-blue',
-              offer.tone === 'lilac' && 'text-brand-lilac'
-            )}
-          >
+        <div className="flex flex-1 flex-col gap-2 py-3 pe-4 sm:gap-3 sm:p-5 lg:p-6">
+          <h3 className="font-display text-card lg:text-card-lg">
             {offer.title}
           </h3>
-          <p className="self-start rounded-full bg-fg/8 px-3 py-1 text-small font-medium text-fg tabular-nums">
+          <p className="self-start rounded-full bg-ink px-3 py-1 text-small font-semibold text-fg tabular-nums">
             {offer.price}
           </p>
-          <p className="text-body text-fg-muted">{offer.summary}</p>
-          <span className="mt-auto inline-flex items-center gap-2 pt-1 text-small font-medium text-fg sm:pt-2 sm:text-body">
+          <p className="text-body text-ink/80">{offer.summary}</p>
+          <span className="mt-auto inline-flex items-center gap-2 pt-1 text-small font-semibold sm:pt-2 sm:text-body">
             Sprawdź szczegóły
             <ArrowIcon className="size-5 transition-transform duration-[220ms] ease-standard motion-reduce:transition-none pointer-fine:group-hover/card:translate-x-[3px]" />
           </span>
@@ -83,9 +76,12 @@ export function OffersSection() {
       </ul>
       <div
         data-reveal=""
-        className="flex flex-col gap-5 rounded-card border border-line p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8"
+        className="flex flex-col gap-5 rounded-card border border-dashed border-line-strong bg-surface-soft/80 p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8"
       >
         <div className="flex flex-col gap-1">
+          <p className="text-small font-medium text-brand-lilac">
+            Dla szkół, fundacji i miast
+          </p>
           <h3 className="font-display text-card text-fg">
             {cooperation.title} dla organizacji
           </h3>

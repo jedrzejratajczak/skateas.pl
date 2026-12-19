@@ -12,6 +12,7 @@ type SectionHeadingProps = {
   align?: 'start' | 'center';
   id?: string;
   reveal?: boolean;
+  onLight?: boolean;
   className?: string;
   children?: ReactNode;
 };
@@ -25,6 +26,7 @@ export function SectionHeading({
   align = 'start',
   id,
   reveal = true,
+  onLight = false,
   className,
   children
 }: SectionHeadingProps) {
@@ -44,10 +46,14 @@ export function SectionHeading({
             size === 'hero'
               ? 'text-hero lg:text-hero-lg'
               : 'text-title lg:text-title-lg',
-            tone === 'yellow' && 'text-brand-yellow',
-            tone === 'mint' && 'text-brand-mint',
-            tone === 'blue' && 'text-brand-blue',
-            tone === 'lilac' && 'text-brand-lilac'
+            !onLight && tone === 'yellow' && 'text-brand-yellow',
+            !onLight && tone === 'mint' && 'text-brand-mint',
+            !onLight && tone === 'blue' && 'text-brand-blue',
+            !onLight && tone === 'lilac' && 'text-brand-lilac',
+            onLight && tone === 'yellow' && 'text-brand-yellow-ink',
+            onLight && tone === 'mint' && 'text-brand-mint-ink',
+            onLight && tone === 'blue' && 'text-brand-blue-ink',
+            onLight && tone === 'lilac' && 'text-brand-lilac-ink'
           )}
         >
           {title}
@@ -55,7 +61,8 @@ export function SectionHeading({
         {subtitle && (
           <span
             className={cn(
-              'block text-fg',
+              'block',
+              onLight ? 'text-ink' : 'text-fg',
               size === 'hero'
                 ? 'ps-6 text-hero-sub lg:ps-12 lg:text-hero-sub-lg'
                 : 'ps-5 text-title-sub lg:ps-10 lg:text-title-sub-lg'
@@ -66,7 +73,12 @@ export function SectionHeading({
         )}
       </Heading>
       {children && (
-        <p className="max-w-prose text-lead text-fg-muted lg:text-lead-lg">
+        <p
+          className={cn(
+            'max-w-prose text-lead lg:text-lead-lg',
+            onLight ? 'text-ink/80' : 'text-fg-muted'
+          )}
+        >
           {children}
         </p>
       )}

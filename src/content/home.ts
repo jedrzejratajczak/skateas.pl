@@ -1,8 +1,5 @@
-export const hero = {
-  title: 'Zajęcia z deskorolki',
-  subtitle: 'dla dzieci we Wrocławiu',
-  lead: 'Twoje dziecko stawia pierwsze kroki na desce albo szlifuje kolejne triki pod okiem licencjonowanego instruktora Polish Skate Federation. Nie musisz kupować sprzętu: deskorolkę, kask i ochraniacze dostanie na zajęciach.'
-};
+export const heroLead =
+  'Twoje dziecko stawia pierwsze kroki na desce albo szlifuje kolejne triki pod okiem licencjonowanego instruktora Polish Skate Federation. Nie musisz kupować sprzętu: deskorolkę, kask i ochraniacze dostanie na zajęciach.';
 
 export const trustItems = [
   'Licencjonowany instruktor PSF',
@@ -34,5 +31,10 @@ export const instructor = {
   ],
   quote:
     'Ogromną częścią skateboardingu, zarówno fizycznie, jak i kulturowo, jest odkrywanie rzeczy, o których nie wiedziałeś, że ich szukasz.',
-  quoteAuthor: 'Jack Sabback'
+  quoteAuthor: 'Jack Sabback',
+  facts: [
+    { value: '2009', label: 'jeżdżę na desce od' },
+    { value: '2021', label: 'uczę od' },
+    { value: 'PSF', label: 'licencja instruktora' }
+  ]
 };

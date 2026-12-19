@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { Section } from '@/components/ui/section';
@@ -7,7 +8,7 @@ import { galleryStrip } from '@/content/images';
 
 export function GalleryStrip() {
   return (
-    <Section className="flex flex-col gap-8 lg:gap-10">
+    <Section className="flex flex-col gap-10 lg:gap-12">
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <SectionHeading title="Zobacz" subtitle="nas w akcji" tone="mint" />
         <Button
@@ -19,26 +20,36 @@ export function GalleryStrip() {
           Cała galeria
         </Button>
       </div>
-      <ul
-        data-reveal=""
-        data-reveal-group=""
-        className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
+      <Link
+        href="/galeria"
+        aria-label="Przejdź do galerii zdjęć"
+        className="block"
       >
-        {galleryStrip.map(photo => (
-          <li
-            key={photo.src}
-            className="relative aspect-square overflow-hidden rounded-panel bg-surface-raised"
-          >
-            <Image
-              src={photo.src}
-              alt={photo.alt}
-              fill
-              sizes="(min-width: 1024px) 280px, 50vw"
-              className="object-cover"
-            />
-          </li>
-        ))}
-      </ul>
+        <ul
+          data-reveal=""
+          data-reveal-group=""
+          className="grid grid-cols-2 gap-5 px-1 lg:grid-cols-4 lg:gap-6"
+        >
+          {galleryStrip.map(photo => (
+            <li
+              key={photo.src}
+              className="relative transition-transform duration-[300ms] ease-standard before:absolute before:-top-2 before:left-1/2 before:z-10 before:h-3.5 before:w-12 before:-translate-x-1/2 before:rotate-2 before:bg-fg/25 odd:-rotate-1 even:rotate-1 motion-reduce:transition-none lg:odd:-rotate-2 lg:even:rotate-2 pointer-fine:hover:rotate-0"
+            >
+              <div className="rounded-control bg-fg p-1.5 pb-4 shadow-[0_14px_30px_-12px_rgb(0_0_0/0.75)]">
+                <div className="relative aspect-square overflow-hidden rounded-[0.25rem] bg-surface-raised">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    sizes="(min-width: 1024px) 260px, 45vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Link>
     </Section>
   );
 }

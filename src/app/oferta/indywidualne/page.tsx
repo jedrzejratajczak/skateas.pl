@@ -77,6 +77,7 @@ export default function IndividualLessonsPage() {
         title={page.termsTitle}
         text={page.terms}
         kind="individual"
+        tone={offer.tone}
         signupLabel={page.signupLabel}
         related={[
           { href: '/oferta/grupowe', label: 'Wolisz zajęcia w grupie?' },

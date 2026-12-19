@@ -55,22 +55,24 @@ export function OfferHero({
           {actions}
         </div>
       </div>
-      <ViewTransition
-        name={photoTransitionName(image.src)}
-        share="morph"
-        default="none"
-      >
-        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface-raised lg:aspect-square">
-          <Image
-            src={image.src}
-            alt={image.alt}
-            fill
-            preload
-            sizes="(min-width: 1024px) 520px, 100vw"
-            className="object-cover"
-          />
-        </div>
-      </ViewTransition>
+      <figure className="mx-auto w-full max-w-md -rotate-2 rounded-control bg-fg p-2 pb-5 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] lg:max-w-none">
+        <ViewTransition
+          name={photoTransitionName(image.src)}
+          share="morph"
+          default="none"
+        >
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[0.25rem] bg-surface-raised lg:aspect-square">
+            <Image
+              src={image.src}
+              alt={image.alt}
+              fill
+              preload
+              sizes="(min-width: 1024px) 460px, (min-width: 640px) 440px, 100vw"
+              className="object-cover"
+            />
+          </div>
+        </ViewTransition>
+      </figure>
     </Section>
   );
 }

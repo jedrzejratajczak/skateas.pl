@@ -43,7 +43,13 @@ export function ItemCards({
         {items.map(item => (
           <li
             key={item.title}
-            className="flex flex-col gap-2 rounded-card border border-line bg-surface-soft p-6"
+            className={cn(
+              'flex flex-col gap-2 rounded-card border border-t-4 border-line bg-surface-soft p-6',
+              tone === 'yellow' && 'border-t-brand-yellow',
+              tone === 'mint' && 'border-t-brand-mint',
+              tone === 'blue' && 'border-t-brand-blue',
+              tone === 'lilac' && 'border-t-brand-lilac'
+            )}
           >
             <h3
               className={cn(
@@ -140,38 +146,46 @@ export function TermsSection({
   title,
   text,
   kind,
+  tone,
   signupLabel,
   related
 }: {
   title: string;
   text: string;
   kind: LessonKind;
+  tone: Tone;
   signupLabel: string;
   related: { href: string; label: string }[];
 }) {
   return (
-    <Section id={anchors.terms}>
-      <div
-        data-sticky-hide=""
-        data-reveal=""
-        className="flex flex-col gap-6 rounded-card border border-line bg-surface-soft p-5 sm:p-10 lg:p-12"
-      >
-        <SectionHeading title={title} subtitle="i zapisy" reveal={false}>
+    <div
+      data-surface="light"
+      data-sticky-hide=""
+      className={cn(
+        'text-ink',
+        tone === 'yellow' && 'bg-brand-yellow',
+        tone === 'mint' && 'bg-brand-mint',
+        tone === 'blue' && 'bg-brand-blue',
+        tone === 'lilac' && 'bg-brand-lilac'
+      )}
+    >
+      <Section id={anchors.terms} className="flex flex-col gap-6">
+        <SectionHeading title={title} subtitle="i zapisy" tone={tone} onLight>
           {text}
         </SectionHeading>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <SignupButton kind={kind} size="lg" arrow>
+          <SignupButton kind={kind} variant="ink" size="lg" arrow>
             {signupLabel}
           </SignupButton>
-          <WhatsAppButton size="lg" />
+          <WhatsAppButton variant="ink-outline" size="lg" />
         </div>
-        <PhoneReveal className="self-start" />
-        <ul className="flex flex-col gap-1 border-t border-line pt-5 sm:flex-row sm:gap-6">
+        <PhoneReveal onLight className="self-start" />
+        <ul className="flex flex-col gap-1 border-t border-ink/20 pt-5 sm:flex-row sm:gap-6">
           {related.map(link => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="group/related inline-flex min-h-11 items-center gap-2 font-medium text-fg hover:text-brand-yellow"
+                className="group/related inline-flex min-h-11 items-center gap-2 font-medium text-ink underline-offset-4 hover:underline"
               >
                 {link.label}
                 <ArrowIcon className="size-5 transition-transform duration-[220ms] ease-standard motion-reduce:transition-none pointer-fine:group-hover/related:translate-x-[3px]" />
@@ -179,7 +193,7 @@ export function TermsSection({
             </li>
           ))}
         </ul>
-      </div>
-    </Section>
+      </Section>
+    </div>
   );
 }
