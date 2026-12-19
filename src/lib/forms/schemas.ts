@@ -1,16 +1,24 @@
 import { campMonths } from '../../content/camp';
 
-import { accepted, email, oneOf, phone, required, type Schema } from './rules';
+import {
+  accepted,
+  age,
+  email,
+  oneOf,
+  phone,
+  required,
+  type Schema
+} from './rules';
 
 const CONSENT = 'Wymagana jest zgoda na przetwarzanie danych osobowych';
 
-export const lessonSkills = [
+export const lessonSkillLevels = [
   'Nigdy nie jeździł/a na deskorolce. Chce nauczyć się jazdy od podstaw.',
   'Potrafi stanąć na deskorolce, odpychać się, skręcać.',
   'Czuje się pewnie w jeździe, potrafi jakiś trick.'
 ] as const;
 
-export const campSkills = [
+export const campSkillLevels = [
   'Początkujący (nauka od podstaw)',
   'Średniozaawansowany (podstawy opanowane)',
   'Zaawansowany (triki i skatepark)'
@@ -30,7 +38,10 @@ const guardian: Schema = {
     phone('Numer telefonu musi składać się z 9 cyfr')
   ],
   childName: [required('Imię i nazwisko dziecka jest wymagane')],
-  age: [required('Musisz podać wiek dziecka')],
+  age: [
+    required('Musisz podać wiek dziecka'),
+    age('Podaj wiek dziecka w latach, np. 9')
+  ],
   message: [],
   consent: [accepted(CONSENT)]
 };
@@ -49,19 +60,18 @@ export const forms = {
     ...guardian,
     skills: [
       required('Musisz wybrać opis umiejętności dziecka'),
-      oneOf(lessonSkills, 'Wybierz jedną z podanych odpowiedzi')
+      oneOf(lessonSkillLevels, 'Wybierz jedną z podanych odpowiedzi')
     ],
     kind: [
       required('Nieznany rodzaj zajęć'),
       oneOf(lessonKinds, 'Nieznany rodzaj zajęć')
-    ],
-    group: []
+    ]
   },
   camp: {
     ...guardian,
     skills: [
       required('Musisz wybrać opis umiejętności dziecka'),
-      oneOf(campSkills, 'Wybierz jedną z podanych odpowiedzi')
+      oneOf(campSkillLevels, 'Wybierz jedną z podanych odpowiedzi')
     ],
     month: [
       required('Musisz wybrać miesiąc'),

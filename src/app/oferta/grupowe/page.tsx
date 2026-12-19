@@ -81,7 +81,7 @@ export default function GroupLessonsPage() {
         subtitle="zajęć grupowych"
         titleClassName="text-brand-yellow -left-10 md:-left-16"
         signupTone="yellow"
-        signupLabel="Zapisz na zajęcia grupowe >>"
+        signupLabel="Zapisz na zajęcia grupowe"
         intro={
           <>
             Terminy zajęć grupowych są&nbsp;ustalane na&nbsp;bieżąco,

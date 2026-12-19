@@ -1,11 +1,9 @@
-import {
-  CONTACT_SECTION_ID,
-  ContactSection
-} from '@/components/sections/contact-section';
+import { ContactSection } from '@/components/sections/contact-section';
+import { NextSectionLink } from '@/components/ui/next-section-link';
 import { PhoneReveal } from '@/components/ui/phone-reveal';
-import { NextSectionButton } from '@/components/ui/scroll-button';
 import { Section } from '@/components/ui/section';
 import { Title } from '@/components/ui/title';
+import { anchors } from '@/content/anchors';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -36,7 +34,7 @@ export default function CooperationPage() {
         <p>Skontaktuj się ze mną przez WhatsApp:</p>
         <PhoneReveal />
         <p>lub przez formularz kontaktowy</p>
-        <NextSectionButton target={CONTACT_SECTION_ID} />
+        <NextSectionLink target={anchors.contact} />
       </Section>
       <ContactSection />
     </>

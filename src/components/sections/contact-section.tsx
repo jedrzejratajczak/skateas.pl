@@ -1,14 +1,13 @@
 import { ContactForm } from '@/components/forms/contact-form';
 import { Section } from '@/components/ui/section';
 import { Title } from '@/components/ui/title';
-
-export const CONTACT_SECTION_ID = 'pytania';
+import { anchors } from '@/content/anchors';
 
 export function ContactSection() {
   return (
     <Section className="flex flex-col gap-5 overflow-hidden">
       <Title
-        id={CONTACT_SECTION_ID}
+        id={anchors.contact}
         title="Masz pytania?"
         subtitle="Napisz do mnie!"
         titleClassName="text-brand-lilac -left-2"

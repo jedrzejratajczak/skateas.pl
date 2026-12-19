@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
-const SITE_KEY = '7432de0e-7a54-47ea-9a6a-14d8cab4230e';
+import { site } from '@/content/site';
+import { HCAPTCHA_SITE_KEY } from '@/lib/captcha';
+
 const SCRIPT_URL = 'https://js.hcaptcha.com/1/api.js?render=explicit&hl=pl';
 const PRELOAD_MARGIN = '300px';
 
@@ -36,15 +38,16 @@ function loadHCaptcha() {
     const script = document.createElement('script');
     script.src = SCRIPT_URL;
     script.async = true;
+    const fail = (message: string) => {
+      loading = null;
+      script.remove();
+      reject(new Error(message));
+    };
     script.onload = () =>
       window.hcaptcha
         ? resolve(window.hcaptcha)
-        : reject(new Error('hCaptcha did not initialise'));
-    script.onerror = () => {
-      loading = null;
-      script.remove();
-      reject(new Error('hCaptcha failed to load'));
-    };
+        : fail('hCaptcha did not initialise');
+    script.onerror = () => fail('hCaptcha failed to load');
     document.head.append(script);
   });
   return loading;
@@ -53,10 +56,12 @@ function loadHCaptcha() {
 type HCaptchaProps = {
   onVerify: (token: string) => void;
   onExpire: () => void;
+  error?: string;
 };
 
-export function HCaptcha({ onVerify, onExpire }: HCaptchaProps) {
+export function HCaptcha({ onVerify, onExpire, error }: HCaptchaProps) {
   const container = useRef<HTMLDivElement>(null);
+  const [failed, setFailed] = useState(false);
   const handlers = useRef({ onVerify, onExpire });
 
   useEffect(() => {
@@ -76,7 +81,7 @@ export function HCaptcha({ onVerify, onExpire }: HCaptchaProps) {
         .then(api => {
           if (active && widgetId === null) {
             widgetId = api.render(element, {
-              sitekey: SITE_KEY,
+              sitekey: HCAPTCHA_SITE_KEY,
               theme: 'dark',
               callback: token => handlers.current.onVerify(token),
               'expired-callback': () => handlers.current.onExpire(),
@@ -84,7 +89,12 @@ export function HCaptcha({ onVerify, onExpire }: HCaptchaProps) {
             });
           }
         })
-        .catch(() => handlers.current.onExpire());
+        .catch(() => {
+          handlers.current.onExpire();
+          if (active) {
+            setFailed(true);
+          }
+        });
 
     const observer = new IntersectionObserver(
       entries => {
@@ -106,5 +116,29 @@ export function HCaptcha({ onVerify, onExpire }: HCaptchaProps) {
     };
   }, []);
 
-  return <div ref={container} className="min-h-[76px]" />;
+  return (
+    <div className="flex flex-col items-center gap-2">
+      <div ref={container} className="min-h-[76px]" />
+      {error && (
+        <span
+          role="alert"
+          className="font-roboto text-xs text-red-400 lg:text-sm"
+        >
+          {error}
+        </span>
+      )}
+      {failed && (
+        <p
+          role="alert"
+          className="max-w-[303px] text-center font-roboto text-xs text-red-400 lg:text-sm"
+        >
+          Nie udało się załadować zabezpieczenia formularza. Odśwież stronę albo
+          zadzwoń:{' '}
+          <a href={site.phone.href} className="underline">
+            {site.phone.label}
+          </a>
+        </p>
+      )}
+    </div>
+  );
 }

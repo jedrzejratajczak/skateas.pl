@@ -6,8 +6,10 @@ import { ExclamationMark } from '@/components/ui/marks';
 import { cn } from '@/lib/cn';
 import { seasonOf } from '@/lib/season';
 
-export function SeasonHeadline({ builtAt }: { builtAt: string }) {
-  const [season, setSeason] = useState(() => seasonOf(new Date(builtAt)));
+type Season = ReturnType<typeof seasonOf>;
+
+export function SeasonHeadline({ initial }: { initial: Season }) {
+  const [season, setSeason] = useState(initial);
 
   useEffect(() => {
     setSeason(seasonOf(new Date()));

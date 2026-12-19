@@ -3,6 +3,7 @@ import { describe, it } from 'node:test';
 
 import {
   accepted,
+  age,
   email,
   MAX_LENGTH,
   matches,
@@ -60,18 +61,42 @@ describe('email', () => {
 describe('phone', () => {
   const rule = phone('bad phone');
 
-  it('accepts exactly nine digits', () => {
-    assert.equal(rule('732427072'), undefined);
+  it('accepts nine digits written in common ways', () => {
+    for (const value of [
+      '732427072',
+      '732 427 072',
+      '732-427-072',
+      '+48732427072',
+      '+48 732 427 072'
+    ]) {
+      assert.equal(rule(value), undefined, value);
+    }
   });
 
-  it('rejects other lengths, spaces and prefixes', () => {
+  it('rejects other lengths and letters', () => {
     for (const value of [
       '73242707',
       '7324270721',
-      '732 427 072',
-      '+48732427072'
+      '73242707a',
+      '+49732427072'
     ]) {
-      assert.equal(rule(value), 'bad phone');
+      assert.equal(rule(value), 'bad phone', value);
+    }
+  });
+});
+
+describe('age', () => {
+  const rule = age('bad age');
+
+  it('accepts a number of years with an optional word', () => {
+    for (const value of ['9', '12', '9 lat', '12 lata', '1 rok']) {
+      assert.equal(rule(value), undefined, value);
+    }
+  });
+
+  it('rejects anything that is not an age', () => {
+    for (const value of ['dziewięć', '123', '9-12', 'lat 9']) {
+      assert.equal(rule(value), 'bad age', value);
     }
   });
 });

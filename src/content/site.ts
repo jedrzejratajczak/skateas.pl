@@ -18,3 +18,8 @@ export const site = {
     certificate: '/home/docs/certyfikat.pdf'
   }
 } as const;
+
+export const socialLinks = [
+  { network: 'facebook', label: 'Facebook', href: site.socials.facebook },
+  { network: 'instagram', label: 'Instagram', href: site.socials.instagram }
+] as const;

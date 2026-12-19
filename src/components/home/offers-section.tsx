@@ -1,62 +1,14 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-import { ButtonLink } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { DoubleGreaterThanMark } from '@/components/ui/marks';
 import { Section } from '@/components/ui/section';
-import type { Tone } from '@/content/tone';
+import { anchors } from '@/content/anchors';
+import { type OfferCard as OfferCardData, offerCards } from '@/content/offers';
 import { cn } from '@/lib/cn';
 
-export const OFFERS_SECTION_ID = 'oferta';
-
-type Offer = {
-  title: string;
-  text: string;
-  href: string;
-  image: string;
-  tone: Tone;
-  ink: string;
-  lowered?: boolean;
-};
-
-const offers: Offer[] = [
-  {
-    title: 'Zajęcia indywidualne',
-    text: 'Spersonalizowana nauka na lekcjach indywidualnych',
-    href: '/oferta/indywidualne',
-    image: '/home/offers/offer1.webp',
-    tone: 'mint',
-    ink: '#134E4A'
-  },
-  {
-    title: 'Zajęcia grupowe',
-    text: 'Wspólny rozwój i zabawa w grupie',
-    href: '/oferta/grupowe',
-    image: '/home/offers/offer2.webp',
-    tone: 'yellow',
-    ink: '#78350F',
-    lowered: true
-  },
-  {
-    title: 'Wyjazdy',
-    text: 'Jednodniowe wypady pełne wrażeń i ekspresowej nauki',
-    href: '/oferta/wyjazdy',
-    image: '/home/offers/offer3.webp',
-    tone: 'blue',
-    ink: '#0C4A6E'
-  },
-  {
-    title: 'Warsztaty',
-    text: 'Przeprowadzenie warsztatów deskorolkowych dla grup',
-    href: '/oferta/warsztaty',
-    image: '/home/offers/offer4.webp',
-    tone: 'lilac',
-    ink: '#581C86',
-    lowered: true
-  }
-];
-
-function OfferCard({ offer }: { offer: Offer }) {
+function OfferCard({ offer }: { offer: OfferCardData }) {
   return (
     <li>
       <Link
@@ -81,8 +33,13 @@ function OfferCard({ offer }: { offer: Offer }) {
         </div>
         <div className="gap-3 md:flex md:max-w-[200px] md:flex-col">
           <h2
-            className="font-poetsen-one text-base md:text-xl lg:text-2xl xl:text-3xl"
-            style={{ color: offer.ink }}
+            className={cn(
+              'font-poetsen-one text-base md:text-xl lg:text-2xl xl:text-3xl',
+              offer.tone === 'mint' && 'text-brand-mint-ink',
+              offer.tone === 'yellow' && 'text-brand-yellow-ink',
+              offer.tone === 'blue' && 'text-brand-blue-ink',
+              offer.tone === 'lilac' && 'text-brand-lilac-ink'
+            )}
           >
             {offer.title}
           </h2>
@@ -91,7 +48,7 @@ function OfferCard({ offer }: { offer: Offer }) {
           </p>
         </div>
         <DoubleGreaterThanMark
-          color={offer.ink}
+          tone={offer.tone}
           className="mr-3 text-[32px] md:mr-0 md:h-10 md:-translate-y-5 md:justify-self-center md:text-[50px] md:font-semibold xl:h-16 xl:-translate-y-8 xl:text-[64px]"
         />
       </Link>
@@ -101,9 +58,9 @@ function OfferCard({ offer }: { offer: Offer }) {
 
 export function OffersSection() {
   return (
-    <Section id={OFFERS_SECTION_ID} className="flex flex-col gap-6 md:gap-12">
+    <Section id={anchors.offers} className="flex flex-col gap-6 md:gap-12">
       <ul className="grid gap-y-4 md:grid-cols-2 md:place-items-center md:gap-y-10 lg:grid-cols-4 lg:gap-x-4">
-        {offers.map(offer => (
+        {offerCards.map(offer => (
           <OfferCard key={offer.href} offer={offer} />
         ))}
       </ul>
@@ -112,9 +69,9 @@ export function OffersSection() {
         lub warsztaty skateboardingu. Skontaktuj się ze mną i porozmawiajmy o
         współpracy B2B.
       </p>
-      <ButtonLink href="/oferta/wspolpraca" tone="mint" className="m-auto">
-        Dowiedz się więcej &gt;&gt;
-      </ButtonLink>
+      <Button href="/oferta/wspolpraca" tone="mint" className="m-auto" arrow>
+        Dowiedz się więcej
+      </Button>
     </Section>
   );
 }

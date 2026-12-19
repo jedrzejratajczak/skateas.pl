@@ -11,13 +11,15 @@ const MAX_VISIBLE = 3;
 
 type CarouselProps = {
   label: string;
+  slideLabel: string;
   slides: { key: string; content: ReactNode }[];
 };
 
-export function Carousel({ label, slides }: CarouselProps) {
+export function Carousel({ label, slideLabel, slides }: CarouselProps) {
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
+  const [stopped, setStopped] = useState(false);
   const swipeStart = useRef<number | null>(null);
   const count = slides.length;
   const track = [...slides, ...slides.slice(0, MAX_VISIBLE)];
@@ -26,6 +28,7 @@ export function Carousel({ label, slides }: CarouselProps) {
   useEffect(() => {
     if (
       paused ||
+      stopped ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
       return;
@@ -35,7 +38,7 @@ export function Carousel({ label, slides }: CarouselProps) {
       setIndex(position => position + 1);
     }, AUTO_PLAY_MS);
     return () => clearInterval(timer);
-  }, [paused]);
+  }, [paused, stopped]);
 
   useEffect(() => {
     if (index < count) {
@@ -49,6 +52,7 @@ export function Carousel({ label, slides }: CarouselProps) {
   }, [index, count]);
 
   const goTo = (next: number) => {
+    setStopped(true);
     setAnimate(true);
     setIndex((next + count) % count);
   };
@@ -82,6 +86,9 @@ export function Carousel({ label, slides }: CarouselProps) {
         onPointerLeave={() => {
           swipeStart.current = null;
         }}
+        onPointerCancel={() => {
+          swipeStart.current = null;
+        }}
       >
         <ul className="relative m-0 flex w-full list-none flex-row p-0 backface-hidden transform-3d">
           {track.map((slide, position) => (
@@ -107,11 +114,11 @@ export function Carousel({ label, slides }: CarouselProps) {
           <li key={slide.key}>
             <button
               type="button"
-              aria-label={`Pokaż opinię ${position + 1}`}
+              aria-label={`${slideLabel} ${position + 1}`}
               aria-current={current === position}
               onClick={() => goTo(position)}
               className={cn(
-                'mr-1.5 inline-block size-3.5 cursor-pointer rounded-full border-2 border-white p-0 transition-[background] duration-500',
+                'relative mr-1.5 inline-block size-3.5 cursor-pointer rounded-full border-2 border-white p-0 transition-[background] duration-500 after:absolute after:-inset-[7px] after:content-[""]',
                 current === position && 'bg-white'
               )}
             />

@@ -1,6 +1,7 @@
 import { type ReactNode, useId } from 'react';
 
 import { site } from '@/content/site';
+import { HONEYPOT_FIELD } from '@/lib/captcha';
 import { cn } from '@/lib/cn';
 
 type FieldProps = {
@@ -133,7 +134,7 @@ export function RadioGroupField({
               name={name}
               value={option}
               aria-invalid={index === 0 && Boolean(error)}
-              className="form-radio text-amber-300 focus:ring-amber-300"
+              className="text-amber-300 focus:ring-amber-300"
             />
             <span className="text-sm lg:text-base">{option}</span>
           </label>
@@ -157,7 +158,7 @@ export function ConsentField({ error }: { error?: string }) {
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
           className={cn(
-            'rounded-[5px] border border-[#C084FC] bg-white text-[#C084FC] ring-offset-transparent! checked:bg-[#C084FC] checked:ring-0 hover:border-[#A855F7] hover:checked:bg-[#A855F7] focus:ring-1 focus:ring-amber-300',
+            'rounded-[5px] border border-purple-400 bg-white text-purple-400 ring-offset-transparent! checked:bg-purple-400 checked:ring-0 hover:border-purple-500 hover:checked:bg-purple-500 focus:ring-1 focus:ring-amber-300',
             error && 'border-transparent ring-2 ring-red-400'
           )}
         />
@@ -217,5 +218,24 @@ export function RequiredNote() {
     <p className="self-start font-roboto text-xs text-white lg:text-sm">
       * pola obowiązkowe
     </p>
+  );
+}
+
+export function HoneypotField() {
+  return (
+    <div
+      aria-hidden="true"
+      className="absolute -left-[9999px] h-px w-px overflow-hidden"
+    >
+      <label>
+        Strona internetowa
+        <input
+          type="text"
+          name={HONEYPOT_FIELD}
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </label>
+    </div>
   );
 }

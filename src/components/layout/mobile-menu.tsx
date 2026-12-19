@@ -1,5 +1,6 @@
+'use client';
+
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 
 import {
   CaretDownIcon,
@@ -7,15 +8,12 @@ import {
   InstagramIcon
 } from '@/components/ui/icons';
 import { isGroup, navigation } from '@/content/navigation';
-import { site } from '@/content/site';
+import { socialLinks } from '@/content/site';
 import { cn } from '@/lib/cn';
 
-type MobileMenuProps = { id: string; open: boolean; close: () => void };
+import { useCurrentPath } from './use-current-path';
 
-const socials = [
-  { label: 'Facebook', href: site.socials.facebook, Icon: FacebookIcon },
-  { label: 'Instagram', href: site.socials.instagram, Icon: InstagramIcon }
-];
+type MobileMenuProps = { id: string; open: boolean; close: () => void };
 
 function MenuLink({
   href,
@@ -28,7 +26,7 @@ function MenuLink({
   close: () => void;
   nested?: boolean;
 }) {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const current = pathname === href;
   return (
     <li
@@ -55,7 +53,7 @@ export function MobileMenu({ id, open, close }: MobileMenuProps) {
       id={id}
       inert={!open}
       className={cn(
-        'absolute top-14 z-40 flex h-[calc(100vh-56px)] w-full flex-col justify-between overflow-y-auto bg-neutral-700 transition-transform duration-500',
+        'absolute top-14 z-40 flex h-[calc(100dvh-56px)] w-full flex-col justify-between overflow-y-auto bg-neutral-700 transition-transform duration-500',
         open ? 'translate-x-0' : 'translate-x-full'
       )}
     >
@@ -68,7 +66,7 @@ export function MobileMenu({ id, open, close }: MobileMenuProps) {
             >
               <p className="flex w-full items-center gap-2 px-5 py-3 text-start uppercase">
                 {item.name}
-                <CaretDownIcon size={12} color="#FFFFFF" />
+                <CaretDownIcon size={12} className="text-white" />
               </p>
               <ul>
                 {item.links.map(link => (
@@ -82,18 +80,21 @@ export function MobileMenu({ id, open, close }: MobileMenuProps) {
         )}
       </ul>
       <ul className="mt-3 flex flex-row gap-5 border-t border-white bg-neutral-900 p-3">
-        {socials.map(({ label, href, Icon }) => (
-          <li key={href} className="text-white hover:text-purple-400">
-            <a
-              href={href}
-              aria-label={label}
-              target="_blank"
-              rel="noreferrer noopener"
-            >
-              <Icon size={24} />
-            </a>
-          </li>
-        ))}
+        {socialLinks.map(({ network, label, href }) => {
+          const Icon = network === 'facebook' ? FacebookIcon : InstagramIcon;
+          return (
+            <li key={href} className="text-white hover:text-purple-400">
+              <a
+                href={href}
+                aria-label={label}
+                target="_blank"
+                rel="noreferrer noopener"
+              >
+                <Icon size={24} />
+              </a>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

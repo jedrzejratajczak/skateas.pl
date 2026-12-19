@@ -5,24 +5,24 @@ import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { CloseButton, Dialog } from '@/components/ui/dialog';
 import { Title } from '@/components/ui/title';
-import type { Tone } from '@/content/tone';
-import { type LessonKind, lessonSkills } from '@/lib/forms/schemas';
+import { type LessonKind, lessonSkillLevels } from '@/lib/forms/schemas';
+import type { Tone } from '@/lib/tone';
 
 import {
   ConsentField,
   FieldGroup,
+  HoneypotField,
   RadioGroupField,
   RequiredNote,
   TextAreaField,
   TextField
 } from './fields';
 import { HCaptcha } from './h-captcha';
-import { StatusDialogs } from './status-dialogs';
+import { SIGNUP_SENT, StatusDialogs } from './status-dialogs';
 import { useFormSubmission } from './use-form-submission';
 
 type LessonSignupProps = {
   kind: LessonKind;
-  group?: string;
   tone: Tone;
   className?: string;
   children: ReactNode;
@@ -30,15 +30,24 @@ type LessonSignupProps = {
 
 export function LessonSignup({
   kind,
-  group,
   tone,
   className,
   children
 }: LessonSignupProps) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  const { errors, status, canSubmit, setToken, onSubmit, onChange, dismiss } =
-    useFormSubmission('lesson', { onSent: close });
+  const {
+    errors,
+    status,
+    hasToken,
+    sending,
+    captchaKey,
+    onVerify,
+    onExpire,
+    onSubmit,
+    onChange,
+    dismiss
+  } = useFormSubmission('lesson', { onSent: close });
 
   return (
     <>
@@ -46,7 +55,7 @@ export function LessonSignup({
         open={open}
         onClose={close}
         label="Zapisz się na zajęcia"
-        className="bg-white/10 font-roboto"
+        className="bg-white/10 p-0 font-roboto"
       >
         <div className="absolute top-1/2 left-1/2 flex max-h-[calc(100vh-50px)] w-[calc(100%-20px)] max-w-[700px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-5 overflow-auto rounded-[25px] bg-black px-5 py-10">
           <div>
@@ -65,7 +74,6 @@ export function LessonSignup({
             className="mx-auto flex w-full flex-col items-center justify-center gap-4"
           >
             <input type="hidden" name="kind" value={kind} />
-            {group && <input type="hidden" name="group" value={group} />}
             <FieldGroup title="Dane rodzica/opiekuna">
               <TextField
                 name="name"
@@ -115,7 +123,7 @@ export function LessonSignup({
               <RadioGroupField
                 name="skills"
                 label="Opis umiejętności dziecka"
-                options={lessonSkills}
+                options={lessonSkillLevels}
                 required
                 error={errors.skills}
               />
@@ -132,15 +140,30 @@ export function LessonSignup({
               />
             </FieldGroup>
             <ConsentField error={errors.consent} />
+            <HoneypotField />
             <RequiredNote />
-            <HCaptcha onVerify={setToken} onExpire={() => setToken('')} />
-            <Button tone="yellow" type="submit" disabled={!canSubmit}>
-              Zapisz &gt;&gt;
+            <HCaptcha
+              key={captchaKey}
+              onVerify={onVerify}
+              onExpire={onExpire}
+              error={errors.captcha}
+            />
+            <Button
+              tone="yellow"
+              type="submit"
+              inactive={!hasToken}
+              disabled={sending}
+            >
+              Zapisz
             </Button>
           </form>
         </div>
       </Dialog>
-      <StatusDialogs status={status} onClose={dismiss} />
+      <StatusDialogs
+        status={status}
+        sentMessage={SIGNUP_SENT}
+        onClose={dismiss}
+      />
       <Button tone={tone} className={className} onClick={() => setOpen(true)}>
         {children}
       </Button>

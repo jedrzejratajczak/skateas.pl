@@ -53,18 +53,22 @@
       "react": "recommended"
     },
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "nursery": {
         "useTailwindSortedClasses": {
           "level": "error",
           "fix": "safe"
         }
+      },
+      "correctness": {
+        "noUnusedImports": "error",
+        "noUnusedVariables": "error"
       }
     }
   },
   "overrides": [
     {
-      "includes": ["src/app/layout.tsx"],
+      "includes": ["src/components/layout/structured-data.tsx"],
       "linter": {
         "rules": {
           "security": {

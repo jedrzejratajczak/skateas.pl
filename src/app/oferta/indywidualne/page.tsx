@@ -63,7 +63,7 @@ export default function IndividualLessonsPage() {
         subtitle="zajęć indywidualnych"
         titleClassName="text-brand-blue -left-10 md:-left-16"
         signupTone="blue"
-        signupLabel="Zapisz na zajęcia >>"
+        signupLabel="Zapisz na zajęcia"
         intro={
           <>
             Terminy zajęć indywidualnych są&nbsp;ustalane elastycznie,

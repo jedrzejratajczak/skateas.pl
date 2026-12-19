@@ -1,6 +1,6 @@
 'use client';
 
-import { type ReactNode, useEffect, useRef } from 'react';
+import { type ReactNode, useEffect, useId, useRef } from 'react';
 
 import { cn } from '@/lib/cn';
 
@@ -8,6 +8,7 @@ type DialogProps = {
   open: boolean;
   onClose: () => void;
   label: string;
+  describedBy?: string;
   children: ReactNode;
   className?: string;
   closeOnBackdrop?: boolean;
@@ -17,6 +18,7 @@ export function Dialog({
   open,
   onClose,
   label,
+  describedBy,
   children,
   className,
   closeOnBackdrop = true
@@ -40,6 +42,7 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-label={label}
+      aria-describedby={describedBy}
       onCancel={event => {
         event.preventDefault();
         onClose();
@@ -50,7 +53,7 @@ export function Dialog({
         }
       }}
       className={cn(
-        'fixed inset-0 m-0 size-full max-h-none max-w-none border-0 bg-transparent p-0 text-inherit backdrop:bg-transparent',
+        'fixed inset-0 m-0 size-full max-h-none max-w-none border-0 text-black backdrop:bg-transparent',
         className
       )}
     >
@@ -86,22 +89,31 @@ type MessageDialogProps = {
   open: boolean;
   onClose: () => void;
   message: string;
+  tone: 'success' | 'error';
 };
 
-export function MessageDialog({ open, onClose, message }: MessageDialogProps) {
+export function MessageDialog({
+  open,
+  onClose,
+  message,
+  tone
+}: MessageDialogProps) {
+  const messageId = useId();
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      label={message}
+      label={tone === 'success' ? 'Wysłano' : 'Nie udało się wysłać'}
+      describedBy={messageId}
       closeOnBackdrop={false}
-      className="bg-white/10 font-roboto text-xs sm:text-base xl:text-xl"
+      className="bg-white/10 p-0 font-roboto text-xs sm:text-base xl:text-xl"
     >
-      <div
-        role="status"
-        className="absolute top-1/2 left-1/2 flex w-[300px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-5 rounded-[25px] bg-black p-5 sm:w-[400px] xl:w-[500px]"
-      >
-        <p className="rounded-[15px] border-[2px] border-brand-yellow p-5 text-center text-white">
+      <div className="absolute top-1/2 left-1/2 flex w-[300px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-5 rounded-[25px] bg-black p-5 sm:w-[400px] xl:w-[500px]">
+        <p
+          id={messageId}
+          role={tone === 'error' ? 'alert' : undefined}
+          className="rounded-[15px] border-[2px] border-brand-yellow p-5 text-center text-white"
+        >
           {message}
         </p>
         <button

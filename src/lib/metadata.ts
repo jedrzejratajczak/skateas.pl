@@ -1,5 +1,14 @@
 import type { Metadata } from 'next';
 
+import { site } from '../content/site';
+
+export const baseOpenGraph = {
+  type: 'website',
+  locale: 'pl_PL',
+  siteName: site.name,
+  images: [{ url: '/home/skate.webp', width: 1487, height: 1029 }]
+} satisfies Metadata['openGraph'];
+
 type PageMetadata = {
   path: string;
   title: string;
@@ -18,6 +27,6 @@ export function pageMetadata({
     description,
     keywords,
     alternates: { canonical: path },
-    openGraph: { title, description, url: path }
+    openGraph: { ...baseOpenGraph, title, description, url: path }
   };
 }

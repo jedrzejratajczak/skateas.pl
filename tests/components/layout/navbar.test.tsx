@@ -9,6 +9,10 @@ import { render } from '../../support/render';
 describe('Navbar', () => {
   const html = render(<Navbar />);
 
+  it('sits in a header landmark', () => {
+    assert.ok(html.startsWith('<header>'));
+  });
+
   it('labels the menu toggle and links it to the mobile menu', () => {
     const toggle =
       html.match(/<button type="button" class="md:hidden"[^>]*>/)?.[0] ?? '';

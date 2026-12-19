@@ -3,14 +3,15 @@ import Image from 'next/image';
 import { Carousel } from '@/components/ui/carousel';
 import { Section } from '@/components/ui/section';
 import { Title } from '@/components/ui/title';
-import { commentPairs } from '@/content/images';
+import { anchors } from '@/content/anchors';
+import { reviewPairs } from '@/content/images';
 
 export function CommentsSection() {
   return (
     <Section className="flex flex-col">
       <div className="relative">
         <Title
-          id="opinie"
+          id={anchors.reviews}
           title="Poznaj opinie"
           subtitle="o akademii"
           titleClassName="text-brand-mint md:-left-16"
@@ -22,7 +23,8 @@ export function CommentsSection() {
       <div className="relative mt-9 pb-12">
         <Carousel
           label="Opinie o akademii"
-          slides={commentPairs.map(pair => ({
+          slideLabel="Pokaż opinię"
+          slides={reviewPairs.map(pair => ({
             key: pair[0].src,
             content: (
               <div className="flex h-full flex-col justify-center gap-4 p-2">
@@ -32,7 +34,7 @@ export function CommentsSection() {
                     src={comment.src}
                     width={comment.width}
                     height={comment.height}
-                    alt="Opinia rodzica o zajęciach w akademii"
+                    alt={comment.alt}
                     className="pointer-events-none h-auto w-full max-w-full rounded-3xl"
                     sizes="(min-width: 1024px) 33vw, (min-width: 464px) 50vw, 100vw"
                   />

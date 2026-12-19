@@ -1,5 +1,5 @@
 import { ContactSection } from '@/components/sections/contact-section';
-import { ButtonLink } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { Section } from '@/components/ui/section';
 import { Title } from '@/components/ui/title';
 import { documents } from '@/content/documents';
@@ -32,9 +32,10 @@ export default function DocumentsPage() {
                 document.tone === 'mint' && 'text-brand-mint'
               )}
             />
-            <ButtonLink tone={document.tone} href={document.href}>
+            <Button tone={document.tone} href={document.href} arrow>
               {document.label}
-            </ButtonLink>
+              <span className="sr-only">: {document.title}</span>
+            </Button>
           </div>
         ))}
       </Section>

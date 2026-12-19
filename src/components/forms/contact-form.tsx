@@ -2,14 +2,30 @@
 
 import { Button } from '@/components/ui/button';
 
-import { ConsentField, RequiredNote, TextAreaField, TextField } from './fields';
+import {
+  ConsentField,
+  HoneypotField,
+  RequiredNote,
+  TextAreaField,
+  TextField
+} from './fields';
 import { HCaptcha } from './h-captcha';
-import { StatusDialogs } from './status-dialogs';
+import { MESSAGE_SENT, StatusDialogs } from './status-dialogs';
 import { useFormSubmission } from './use-form-submission';
 
 export function ContactForm() {
-  const { errors, status, canSubmit, setToken, onSubmit, onChange, dismiss } =
-    useFormSubmission('contact');
+  const {
+    errors,
+    status,
+    hasToken,
+    sending,
+    captchaKey,
+    onVerify,
+    onExpire,
+    onSubmit,
+    onChange,
+    dismiss
+  } = useFormSubmission('contact');
 
   return (
     <form
@@ -19,7 +35,11 @@ export function ContactForm() {
       onChange={onChange}
       className="mx-auto flex w-full flex-col items-center justify-center gap-4 py-3 md:max-w-[75%] lg:max-w-[65%] xl:max-w-[55%] 2xl:max-w-[1000px]"
     >
-      <StatusDialogs status={status} onClose={dismiss} />
+      <StatusDialogs
+        status={status}
+        sentMessage={MESSAGE_SENT}
+        onClose={dismiss}
+      />
       <TextField
         name="name"
         label="Imię i nazwisko"
@@ -46,10 +66,21 @@ export function ContactForm() {
         error={errors.message}
       />
       <ConsentField error={errors.consent} />
+      <HoneypotField />
       <RequiredNote />
-      <HCaptcha onVerify={setToken} onExpire={() => setToken('')} />
-      <Button tone="lilac" type="submit" disabled={!canSubmit}>
-        Wyślij wiadomość &gt;&gt;
+      <HCaptcha
+        key={captchaKey}
+        onVerify={onVerify}
+        onExpire={onExpire}
+        error={errors.captcha}
+      />
+      <Button
+        tone="lilac"
+        type="submit"
+        inactive={!hasToken}
+        disabled={sending}
+      >
+        Wyślij wiadomość
       </Button>
     </form>
   );

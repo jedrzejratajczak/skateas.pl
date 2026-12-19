@@ -40,7 +40,7 @@ export function OfferHero({
           alt={image.alt}
           className="pointer-events-none rounded-s-full object-cover object-left"
           fill
-          priority
+          preload
           sizes="(min-width: 1024px) 400px, (min-width: 768px) 300px, 250px"
         />
       </div>

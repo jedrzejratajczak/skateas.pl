@@ -6,8 +6,10 @@ import type { ReactNode } from 'react';
 
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
+import { StructuredData } from '@/components/layout/structured-data';
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
+import { baseOpenGraph } from '@/lib/metadata';
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
@@ -25,25 +27,6 @@ const poetsenOne = Poetsen_One({
 const description =
   'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu. Zajęcia z deskorolki, nauka jazdy na deskorolce, aktywność na świeżym powietrzu. Zapisz dziecko na zajęcia!';
 
-const structuredData = {
-  '@context': 'https://schema.org',
-  '@type': 'SportsActivityLocation',
-  name: site.name,
-  description: 'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu',
-  url: site.url,
-  logo: `${site.url}/home/logo.webp`,
-  image: `${site.url}/home/skate.webp`,
-  telephone: site.phone.href.replace('tel:', ''),
-  email: site.email,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Wrocław',
-    addressCountry: 'PL'
-  },
-  areaServed: 'Wrocław',
-  sameAs: [site.socials.facebook, site.socials.instagram]
-};
-
 export const viewport: Viewport = {
   themeColor: '#171717'
 };
@@ -56,13 +39,11 @@ export const metadata: Metadata = {
     'zajęcia z deskorolki dla dzieci Wrocław, szkoła deskorolki dla dzieci, nauka jazdy na deskorolce dla dzieci, aktywność na świeżym powietrzu, skateboard Wrocław',
   alternates: { canonical: '/' },
   openGraph: {
+    ...baseOpenGraph,
     title: 'Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
     description:
       'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu. Zapisz dziecko na zajęcia z deskorolki!',
-    type: 'website',
-    locale: 'pl_PL',
-    siteName: site.name,
-    images: [{ url: '/home/skate.webp', width: 1487, height: 1029 }]
+    url: '/'
   },
   icons: {
     icon: [
@@ -161,12 +142,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       )}
     >
       <body className="bg-surface font-inter">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData).replace(/</g, '\\u003c')
-          }}
-        />
+        <StructuredData />
         <a
           href="#tresc"
           className="sr-only z-50 rounded-full bg-brand-yellow px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"

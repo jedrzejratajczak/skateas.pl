@@ -1,0 +1,80 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, it } from 'node:test';
+
+import { routes } from '@/content/routes';
+import { site } from '@/content/site';
+
+const OUT = join(import.meta.dirname, '../../out');
+const skip = existsSync(OUT) ? false : 'run pnpm build first';
+
+const htmlFor = (path: string) =>
+  readFileSync(join(OUT, path === '/' ? 'index.html' : `${path}.html`), 'utf8');
+
+const meta = (html: string, property: string) =>
+  html.match(new RegExp(`<meta property="${property}" content="([^"]*)"`))?.[1];
+
+describe('built pages', { skip }, () => {
+  for (const route of routes) {
+    describe(route.path, () => {
+      const html = skip ? '' : htmlFor(route.path);
+
+      it('is in Polish', () => {
+        assert.ok(html.includes('<html lang="pl"'));
+      });
+
+      it('has exactly one top-level heading', () => {
+        assert.equal(html.split('<h1').length - 1, 1);
+      });
+
+      it('declares its own canonical address', () => {
+        assert.ok(
+          html.includes(
+            `<link rel="canonical" href="${new URL(route.path, site.url).href.replace(/\/$/, '')}"/>`
+          )
+        );
+      });
+
+      it('keeps the full social preview', () => {
+        assert.ok(meta(html, 'og:image'));
+        assert.equal(meta(html, 'og:site_name'), site.name);
+        assert.equal(meta(html, 'og:locale'), 'pl_PL');
+        assert.ok(meta(html, 'og:title'));
+      });
+
+      it('does not expose the phone number before it is revealed', () => {
+        assert.ok(!html.includes(site.phone.href));
+        assert.ok(!html.includes(site.phone.href.replace('tel:', '')));
+      });
+
+      it('loads no third-party script up front', () => {
+        assert.ok(!html.includes('hcaptcha.com/1/api.js'));
+        assert.ok(!html.includes('fonts.googleapis.com'));
+      });
+    });
+  }
+
+  it('gives every page a different title', () => {
+    const titles = routes.map(
+      route => htmlFor(route.path).match(/<title>([^<]*)<\/title>/)?.[1]
+    );
+    assert.equal(new Set(titles).size, routes.length);
+  });
+
+  it('keeps the error page out of search results', () => {
+    const html = readFileSync(join(OUT, '404.html'), 'utf8');
+    assert.ok(html.includes('<meta name="robots" content="noindex"/>'));
+    assert.ok(!html.includes('rel="canonical"'));
+  });
+
+  it('lists every page in the sitemap', () => {
+    const sitemap = readFileSync(join(OUT, 'sitemap.xml'), 'utf8');
+    for (const route of routes) {
+      assert.ok(
+        sitemap.includes(`<loc>${new URL(route.path, site.url).href}</loc>`),
+        route.path
+      );
+    }
+  });
+});

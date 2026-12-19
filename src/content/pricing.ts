@@ -1,4 +1,4 @@
-import type { Tone } from './tone';
+import type { Tone } from '../lib/tone';
 
 export type PricePoint = { description?: string; price: string };
 

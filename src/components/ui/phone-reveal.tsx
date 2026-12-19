@@ -1,14 +1,22 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { site } from '@/content/site';
 
 export function PhoneReveal() {
   const [visible, setVisible] = useState(false);
+  const link = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    if (visible) {
+      link.current?.focus();
+    }
+  }, [visible]);
 
   return visible ? (
     <a
+      ref={link}
       href={site.phone.href}
       className="m-auto font-bold text-brand-yellow hover:text-brand-yellow-strong"
     >

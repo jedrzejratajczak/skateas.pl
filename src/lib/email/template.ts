@@ -1,7 +1,19 @@
 import type { FormValues } from '../forms/rules';
 import type { FormName } from '../forms/schemas';
 
-export const SUBJECT = 'Formularz skateas.pl';
+const SUBJECTS: Record<FormName, string> = {
+  contact: 'Wiadomość ze strony',
+  lesson: 'Zapis na zajęcia',
+  camp: 'Zapis na Skate Trip Camp'
+};
+
+export function subjectFor(form: FormName, values: FormValues) {
+  const name = (values.name ?? '')
+    .replace(/[\r\n]+/g, ' ')
+    .trim()
+    .slice(0, 80);
+  return `Formularz skateas.pl: ${SUBJECTS[form]}${name ? ` (${name})` : ''}`;
+}
 
 export function escapeHtml(value: string) {
   return value
@@ -16,10 +28,9 @@ export function describeLessons(form: FormName, values: FormValues) {
   if (form === 'camp') {
     return `Skate Trip Camp 2026 (${values.month} - ${values.week})`;
   }
-  if (values.kind === 'individual') {
-    return 'Zajęcia indywidualne';
-  }
-  return values.group ? `Zajęcia grupowe ${values.group}` : 'Zajęcia grupowe';
+  return values.kind === 'individual'
+    ? 'Zajęcia indywidualne'
+    : 'Zajęcia grupowe';
 }
 
 const rows = (
@@ -48,7 +59,10 @@ const rows = (
 export function renderEmail(form: FormName, values: FormValues) {
   const title = form === 'contact' ? '<p>Formularz kontaktowy</p>' : '';
   const body = rows(form, values)
-    .map(([label, value]) => `<p>${label}: ${escapeHtml(value ?? '')}</p>`)
+    .map(
+      ([label, value]) =>
+        `<p>${label}: ${escapeHtml(value ?? '').replace(/\r?\n/g, '<br>')}</p>`
+    )
     .join('');
   return `<html><head></head><body>${title}${body}</body></html>`;
 }

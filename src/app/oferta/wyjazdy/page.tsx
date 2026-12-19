@@ -6,7 +6,7 @@ import { FacebookIcon, InstagramIcon } from '@/components/ui/icons';
 import { PhoneReveal } from '@/components/ui/phone-reveal';
 import { Section } from '@/components/ui/section';
 import { Title } from '@/components/ui/title';
-import { site } from '@/content/site';
+import { socialLinks } from '@/content/site';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -18,11 +18,6 @@ export const metadata = pageMetadata({
   keywords:
     'wyjazdy skateboard, skateparki Polska, zajęcia z deskorolki dla dzieci, aktywność na świeżym powietrzu, nauka jazdy na deskorolce'
 });
-
-const socials = [
-  { label: 'Facebook', href: site.socials.facebook, Icon: FacebookIcon },
-  { label: 'Instagram', href: site.socials.instagram, Icon: InstagramIcon }
-];
 
 export default function TripsPage() {
   return (
@@ -66,7 +61,7 @@ export default function TripsPage() {
                 alt=""
                 src="/home/icons/people-green.svg"
                 width={20}
-                height={16.41}
+                height={16}
                 unoptimized
                 className="sm:mb-2 sm:scale-150 lg:mb-4 lg:scale-[2]"
               />
@@ -74,7 +69,7 @@ export default function TripsPage() {
                 alt=""
                 src="/home/icons/people-pink.svg"
                 width={32}
-                height={26.26}
+                height={26}
                 unoptimized
                 className="sm:mb-2 sm:scale-150 lg:mb-4 lg:scale-[2]"
               />
@@ -96,21 +91,24 @@ export default function TripsPage() {
           przegapić!
         </p>
         <ul className="flex justify-center gap-4 sm:gap-10 lg:gap-20">
-          {socials.map(({ label, href, Icon }) => (
-            <li key={href}>
-              <a
-                href={href}
-                aria-label={label}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                <Icon
-                  size={24}
-                  className="transition-colors hover:text-brand-mint sm:scale-[1.5] lg:scale-[2]"
-                />
-              </a>
-            </li>
-          ))}
+          {socialLinks.map(({ network, label, href }) => {
+            const Icon = network === 'facebook' ? FacebookIcon : InstagramIcon;
+            return (
+              <li key={href}>
+                <a
+                  href={href}
+                  aria-label={label}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  <Icon
+                    size={24}
+                    className="transition-colors hover:text-brand-mint sm:scale-[1.5] lg:scale-[2]"
+                  />
+                </a>
+              </li>
+            );
+          })}
         </ul>
         <p className="text-center font-roboto">
           Ceny wyjazdów zależą od docelowego miejsca, dlatego zachęcamy do

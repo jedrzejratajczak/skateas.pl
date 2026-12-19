@@ -1,14 +1,13 @@
 import Image from 'next/image';
 
-import {
-  CONTACT_SECTION_ID,
-  ContactSection
-} from '@/components/sections/contact-section';
+import { ContactSection } from '@/components/sections/contact-section';
 import { OfferHero } from '@/components/sections/offer-hero';
+import { NextSectionLink } from '@/components/ui/next-section-link';
 import { PhoneReveal } from '@/components/ui/phone-reveal';
-import { NextSectionButton } from '@/components/ui/scroll-button';
 import { Section } from '@/components/ui/section';
 import { Title } from '@/components/ui/title';
+import { anchors } from '@/content/anchors';
+import { workshopProvisions } from '@/content/offers';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -19,25 +18,6 @@ export const metadata = pageMetadata({
   keywords:
     'warsztaty deskorolkowe, warsztaty skateboardowe dla szkół, deskorolka na kolonie, urodziny na skateparku'
 });
-
-const provisions = [
-  {
-    icon: '/home/icons/skateboard.svg',
-    label: 'kompletny sprzęt, w tym deskorolki, kaski, ochraniacze'
-  },
-  {
-    icon: '/home/icons/check.svg',
-    label: 'profesjonalną opiekę wykwalifikowanych instruktorów'
-  },
-  {
-    icon: '/home/icons/skateboarder.svg',
-    label: 'dostosowany trening deskorolkowy'
-  },
-  {
-    icon: '/home/icons/ramp.svg',
-    label: 'przeszkody, w celu urozmaicenia nauki i zabawy'
-  }
-];
 
 export default function WorkshopsPage() {
   return (
@@ -74,11 +54,11 @@ export default function WorkshopsPage() {
           jednorazowo, jak&nbsp;i&nbsp;w&nbsp;kilku terminach, dostosowując
           program do&nbsp;potrzeb uczestników.
         </p>
-        <h2 className="text-center font-roboto text-base font-bold text-white sm:text-xl xl:text-2xl">
+        <h3 className="text-center font-roboto text-base font-bold text-white sm:text-xl xl:text-2xl">
           Zapewniamy:
-        </h2>
+        </h3>
         <ul className="mb-4 grid grid-cols-2 items-center justify-center gap-4 p-3 text-center font-poetsen-one text-xs text-white sm:text-base lg:grid-cols-4 xl:text-xl">
-          {provisions.map(provision => (
+          {workshopProvisions.map(provision => (
             <li
               key={provision.icon}
               className="m-auto flex max-w-[200px] flex-col items-center justify-center gap-2"
@@ -111,7 +91,7 @@ export default function WorkshopsPage() {
           przeszkód lub lokalizacji na skateparku. Chętnie dostosujemy ofertę do
           Twoich oczekiwań!
         </p>
-        <NextSectionButton target={CONTACT_SECTION_ID} />
+        <NextSectionLink target={anchors.contact} />
       </Section>
       <ContactSection />
     </>

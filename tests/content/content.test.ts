@@ -6,9 +6,9 @@ import { describe, it } from 'node:test';
 import { documents } from '@/content/documents';
 import {
   camp,
-  commentPairs,
   galleryPhotos,
-  galleryPreview
+  galleryPreview,
+  reviewPairs
 } from '@/content/images';
 import { locations } from '@/content/locations';
 import { isGroup, navigation } from '@/content/navigation';
@@ -61,9 +61,9 @@ describe('downloadable documents', () => {
   it('link either to an existing file or to a page', () => {
     const pages = routes.map(route => route.path);
     for (const document of documents) {
-      const target = document.internal
-        ? pages.includes(document.href)
-        : existsSync(publicFile(document.href));
+      const target = document.href.endsWith('.pdf')
+        ? existsSync(publicFile(document.href))
+        : pages.includes(document.href);
       assert.ok(target, `${document.title} points to ${document.href}`);
     }
   });
@@ -71,7 +71,7 @@ describe('downloadable documents', () => {
 
 describe('images', () => {
   const pictures = [
-    ...commentPairs.flat(),
+    ...reviewPairs.flat(),
     ...galleryPhotos,
     camp.poster,
     camp.schedule

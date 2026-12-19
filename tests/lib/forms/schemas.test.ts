@@ -54,7 +54,7 @@ describe('form schemas', () => {
 
   it('reject a phone number that is not nine digits', () => {
     assert.ok(
-      validate(forms.lesson, { ...lessonValues, phone: '600 700 800' }).phone
+      validate(forms.lesson, { ...lessonValues, phone: '600 700 80' }).phone
     );
   });
 });

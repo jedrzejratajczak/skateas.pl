@@ -7,9 +7,10 @@ import { site } from '@/content/site';
 import { render } from '../../support/render';
 
 describe('PhoneReveal', () => {
-  it('hides the number from scrapers until clicked', () => {
+  it('keeps the number out of the markup until clicked', () => {
     const html = render(<PhoneReveal />);
-    assert.doesNotMatch(html, new RegExp(site.phone.href));
-    assert.match(html, /Kliknij, aby zobaczyć numer telefonu/);
+    assert.ok(!html.includes(site.phone.href));
+    assert.ok(!html.includes(site.phone.label));
+    assert.ok(html.includes('Kliknij, aby zobaczyć numer telefonu'));
   });
 });

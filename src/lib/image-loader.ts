@@ -7,7 +7,7 @@ export default function netlifyImageLoader({
   width,
   quality
 }: LoaderParams) {
-  if (process.env.NODE_ENV === 'development') {
+  if (process.env.NODE_ENV === 'development' || src.endsWith('.svg')) {
     return src;
   }
   const params = new URLSearchParams({

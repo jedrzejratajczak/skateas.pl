@@ -19,8 +19,15 @@ describe('ContactForm', () => {
     assert.match(html, /<form[^>]*novalidate=""/i);
   });
 
-  it('keeps the submit button disabled until the captcha is solved', () => {
-    assert.match(html, /<button type="submit" disabled=""/);
+  it('marks the submit button inactive, not disabled, until the captcha is solved', () => {
+    const button = html.match(/<button type="submit"[^>]*>/)?.[0] ?? '';
+    assert.ok(button.includes('aria-disabled="true"'));
+    assert.ok(!button.includes(' disabled=""'));
+  });
+
+  it('hides a trap field from people but not from bots', () => {
+    assert.ok(html.includes('name="website"'));
+    assert.ok(html.includes('tabindex="-1"') || html.includes('tabIndex="-1"'));
   });
 
   it('helps browsers autofill contact details', () => {

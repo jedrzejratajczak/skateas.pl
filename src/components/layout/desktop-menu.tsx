@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useEffect, useId, useRef, useState } from 'react';
 
 import { CaretDownIcon } from '@/components/ui/icons';
@@ -12,11 +11,14 @@ import {
 } from '@/content/navigation';
 import { cn } from '@/lib/cn';
 
+import { useCurrentPath } from './use-current-path';
+
 function MenuGroup({ group }: { group: NavigationGroup }) {
   const ref = useRef<HTMLLIElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const listId = useId();
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
   const active = group.links.some(link => link.href === pathname);
 
   useEffect(() => {
@@ -31,6 +33,7 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        toggle.current?.focus();
         close();
       }
     };
@@ -47,12 +50,18 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
   return (
     <li
       ref={ref}
+      onBlur={event => {
+        if (!ref.current?.contains(event.relatedTarget)) {
+          setOpen(false);
+        }
+      }}
       className={cn(
         'relative font-roboto text-xs leading-5 font-bold tracking-widest hover:text-purple-400 lg:text-sm',
         active ? 'text-purple-400' : 'text-white'
       )}
     >
       <button
+        ref={toggle}
         type="button"
         aria-expanded={open}
         aria-controls={listId}
@@ -60,7 +69,7 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
         onClick={() => setOpen(current => !current)}
       >
         {group.name}
-        <CaretDownIcon size={12} color="#FFFFFF" />
+        <CaretDownIcon size={12} className="text-white" />
       </button>
       <ul
         id={listId}
@@ -94,7 +103,7 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
 }
 
 export function DesktopMenu() {
-  const pathname = usePathname();
+  const pathname = useCurrentPath();
 
   return (
     <ul className="hidden items-center justify-center md:flex">

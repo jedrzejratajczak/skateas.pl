@@ -16,9 +16,11 @@ describe('Footer', () => {
       site.documents.participationConsent,
       site.documents.tripConsent
     ]) {
-      assert.match(
-        html,
-        new RegExp(`href="${path}" target="_blank" rel="noreferrer noopener"`)
+      assert.ok(
+        html.includes(
+          `href="${path}" target="_blank" rel="noreferrer noopener"`
+        ),
+        path
       );
     }
   });

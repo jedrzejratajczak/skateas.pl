@@ -4,8 +4,9 @@ import type { ReactNode } from 'react';
 
 import { CurrentYear } from '@/components/ui/current-year';
 import { FacebookIcon, InstagramIcon } from '@/components/ui/icons';
+import { anchors } from '@/content/anchors';
 import { offerLinks } from '@/content/navigation';
-import { site } from '@/content/site';
+import { site, socialLinks } from '@/content/site';
 
 function FooterLink({ href, children }: { href: string; children: ReactNode }) {
   return (
@@ -49,8 +50,8 @@ export function Footer() {
                   ))}
               </ul>
             </li>
-            <FooterLink href="/#instruktor">Instruktor</FooterLink>
-            <FooterLink href="/#opinie">Opinie</FooterLink>
+            <FooterLink href={`/#${anchors.instructor}`}>Instruktor</FooterLink>
+            <FooterLink href={`/#${anchors.reviews}`}>Opinie</FooterLink>
             <FooterLink href="/galeria">Galeria</FooterLink>
             <FooterLink href="/kontakt">Kontakt</FooterLink>
           </ul>
@@ -88,26 +89,22 @@ export function Footer() {
             Jeździj z nami!
           </p>
           <ul className="flex gap-2 pt-2 lg:gap-4 lg:text-sm">
-            <li className="hover:text-purple-400">
-              <a
-                href={site.socials.facebook}
-                aria-label="Facebook"
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                <FacebookIcon size={16} className="lg:scale-150" />
-              </a>
-            </li>
-            <li className="hover:text-purple-400">
-              <a
-                href={site.socials.instagram}
-                aria-label="Instagram"
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                <InstagramIcon size={16} className="lg:scale-150" />
-              </a>
-            </li>
+            {socialLinks.map(link => {
+              const Icon =
+                link.network === 'facebook' ? FacebookIcon : InstagramIcon;
+              return (
+                <li key={link.href} className="hover:text-purple-400">
+                  <a
+                    href={link.href}
+                    aria-label={link.label}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                  >
+                    <Icon size={16} className="lg:scale-150" />
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

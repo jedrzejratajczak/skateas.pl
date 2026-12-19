@@ -6,17 +6,19 @@ import { Button } from '@/components/ui/button';
 import { CloseButton, Dialog } from '@/components/ui/dialog';
 import { Title } from '@/components/ui/title';
 import { campMonths } from '@/content/camp';
-import { campSkills } from '@/lib/forms/schemas';
+import { campSkillLevels } from '@/lib/forms/schemas';
 
 import {
   ConsentField,
   FieldGroup,
+  HoneypotField,
   RadioGroupField,
+  RequiredNote,
   TextAreaField,
   TextField
 } from './fields';
 import { HCaptcha } from './h-captcha';
-import { StatusDialogs } from './status-dialogs';
+import { SIGNUP_SENT, StatusDialogs } from './status-dialogs';
 import { useFormSubmission } from './use-form-submission';
 
 const OpenCampSignup = createContext<() => void>(() => undefined);
@@ -24,8 +26,18 @@ const OpenCampSignup = createContext<() => void>(() => undefined);
 export function CampSignupProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
-  const { errors, status, canSubmit, setToken, onSubmit, onChange, dismiss } =
-    useFormSubmission('camp', { onSent: close });
+  const {
+    errors,
+    status,
+    hasToken,
+    sending,
+    captchaKey,
+    onVerify,
+    onExpire,
+    onSubmit,
+    onChange,
+    dismiss
+  } = useFormSubmission('camp', { onSent: close });
 
   return (
     <OpenCampSignup.Provider value={() => setOpen(true)}>
@@ -124,7 +136,7 @@ export function CampSignupProvider({ children }: { children: ReactNode }) {
               <RadioGroupField
                 name="skills"
                 label="Opis umiejętności dziecka"
-                options={campSkills}
+                options={campSkillLevels}
                 required
                 error={errors.skills}
               />
@@ -137,19 +149,31 @@ export function CampSignupProvider({ children }: { children: ReactNode }) {
               />
             </FieldGroup>
             <ConsentField error={errors.consent} />
-            <HCaptcha onVerify={setToken} onExpire={() => setToken('')} />
+            <HoneypotField />
+            <RequiredNote />
+            <HCaptcha
+              key={captchaKey}
+              onVerify={onVerify}
+              onExpire={onExpire}
+              error={errors.captcha}
+            />
             <Button
               tone="yellow"
               type="submit"
-              disabled={!canSubmit}
+              inactive={!hasToken}
+              disabled={sending}
               className="mt-4"
             >
-              Zapisz na Skate Trip Camp &gt;&gt;
+              Zapisz na Skate Trip Camp
             </Button>
           </form>
         </div>
       </Dialog>
-      <StatusDialogs status={status} onClose={dismiss} />
+      <StatusDialogs
+        status={status}
+        sentMessage={SIGNUP_SENT}
+        onClose={dismiss}
+      />
     </OpenCampSignup.Provider>
   );
 }

@@ -1,4 +1,4 @@
-import type { Tone } from './tone';
+import type { Tone } from '../lib/tone';
 
 export type Question = { title: string; answer: string; tone: Tone };
 

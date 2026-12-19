@@ -13,7 +13,7 @@ type ZoomableImageProps = {
   alt: string;
   sizes: string;
   className?: string;
-  priority?: boolean;
+  preload?: boolean;
 };
 
 export function ZoomableImage({
@@ -21,7 +21,7 @@ export function ZoomableImage({
   alt,
   sizes,
   className,
-  priority = false
+  preload = false
 }: ZoomableImageProps) {
   const [open, setOpen] = useState(false);
 
@@ -38,7 +38,7 @@ export function ZoomableImage({
           alt={alt}
           fill
           sizes={sizes}
-          priority={priority}
+          preload={preload}
           className="rounded-3xl object-contain shadow-2xl transition-transform group-hover:scale-[1.02]"
         />
         <span className="absolute inset-0 flex items-center justify-center rounded-3xl bg-black/20 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">

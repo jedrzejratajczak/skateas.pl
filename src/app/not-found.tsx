@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 
-import { ButtonLink } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { Section } from '@/components/ui/section';
 import { Title } from '@/components/ui/title';
 
 export const metadata: Metadata = {
   title: { absolute: 'Nie znaleziono strony | Akademia Skateboardingu' },
-  robots: { index: false }
+  robots: { index: false },
+  alternates: { canonical: null }
 };
 
 export default function NotFound() {
@@ -19,9 +20,9 @@ export default function NotFound() {
         titleClassName="text-brand-yellow"
       />
       <p>Strona mogła zostać przeniesiona albo adres zawiera literówkę.</p>
-      <ButtonLink href="/" tone="yellow">
-        Wróć na stronę główną &gt;&gt;
-      </ButtonLink>
+      <Button href="/" tone="yellow" arrow>
+        Wróć na stronę główną
+      </Button>
     </Section>
   );
 }

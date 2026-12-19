@@ -15,7 +15,6 @@ export function Brand() {
         alt=""
         width={32}
         height={32}
-        priority
       />
       <span className="p-2 font-poetsen-one text-base">{site.name}</span>
     </Link>

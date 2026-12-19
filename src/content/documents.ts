@@ -1,12 +1,11 @@
+import type { Tone } from '../lib/tone';
 import { site } from './site';
-import type { Tone } from './tone';
 
 export type DocumentEntry = {
   title: string;
   tone: Tone;
   href: string;
   label: string;
-  internal?: boolean;
 };
 
 export const documents: DocumentEntry[] = [
@@ -14,25 +13,24 @@ export const documents: DocumentEntry[] = [
     title: 'Regulamin',
     tone: 'lilac',
     href: site.documents.rules,
-    label: 'Pobierz regulamin >>'
+    label: 'Pobierz regulamin'
   },
   {
     title: 'Zgoda na udział w zajęciach',
     tone: 'blue',
     href: site.documents.participationConsent,
-    label: 'Pobierz zgodę >>'
+    label: 'Pobierz zgodę'
   },
   {
     title: 'Cennik',
     tone: 'yellow',
     href: '/oferta/cennik',
-    label: 'Zobacz cennik >>',
-    internal: true
+    label: 'Zobacz cennik'
   },
   {
     title: 'Zgoda na wycieczkę',
     tone: 'mint',
     href: site.documents.tripConsent,
-    label: 'Pobierz zgodę >>'
+    label: 'Pobierz zgodę'
   }
 ];

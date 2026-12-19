@@ -1,16 +1,15 @@
 import Image from 'next/image';
 
-import { NextSectionButton } from '@/components/ui/scroll-button';
+import { NextSectionLink } from '@/components/ui/next-section-link';
 import { Section } from '@/components/ui/section';
 import { Title } from '@/components/ui/title';
-
-import { OFFERS_SECTION_ID } from './offers-section';
+import { anchors } from '@/content/anchors';
 
 export function AboutSchoolSection() {
   return (
     <Section className="relative flex flex-col gap-2.5 md:gap-8">
       <Title
-        id="akademia"
+        id={anchors.academy}
         title="Akademia"
         subtitle="Skateboardingu"
         titleClassName="text-brand-blue -left-3.5"
@@ -34,7 +33,7 @@ export function AboutSchoolSection() {
         <li className="max-w-36">Zajęcia na każdym poziomie</li>
         <li className="max-w-36">Doświadczony instruktor</li>
       </ul>
-      <NextSectionButton target={OFFERS_SECTION_ID} />
+      <NextSectionLink target={anchors.offers} />
       <div className="absolute top-0 -left-[120px] h-[200px] w-[200px] scale-x-[-1] min-[375px]:-top-[30px] min-[375px]:-left-[70px] min-[2000px]:-top-[130px] min-[2000px]:left-0 min-[2000px]:rotate-12 sm:-top-[60px] sm:-left-[130px] sm:h-[300px] sm:w-[300px] lg:-top-[80px] lg:-left-[150px] lg:h-[400px] lg:w-[400px]">
         <Image
           src="/home/board1.webp"

@@ -20,7 +20,7 @@ export const campDay = [
   { time: '15:30–16:00', task: 'powrót i odbiór dzieci' }
 ];
 
-export const campSkills = [
+export const campLearningOutcomes = [
   'bezpiecznych podstaw jazdy lub nowych tricków',
   'kontroli nad deską i ciałem',
   'zasad poruszania się po skateparku',

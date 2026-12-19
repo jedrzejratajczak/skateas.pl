@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import { ButtonLink } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import { locations } from '@/content/locations';
 
 export function Locations() {
@@ -20,9 +20,10 @@ export function Locations() {
             className="mb-2 md:scale-[1.2] xl:scale-[1.5]"
           />
           <p>{location.name}</p>
-          <ButtonLink href={location.mapUrl} tone="mint">
-            Zobacz na mapie &gt;&gt;
-          </ButtonLink>
+          <Button href={location.mapUrl} tone="mint" arrow>
+            Zobacz na mapie
+            <span className="sr-only">: {location.name}</span>
+          </Button>
         </li>
       ))}
     </ul>

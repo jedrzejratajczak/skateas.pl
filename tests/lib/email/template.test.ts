@@ -1,7 +1,12 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { describeLessons, escapeHtml, renderEmail } from '@/lib/email/template';
+import {
+  describeLessons,
+  escapeHtml,
+  renderEmail,
+  subjectFor
+} from '@/lib/email/template';
 
 import {
   campValues,
@@ -19,18 +24,8 @@ describe('escapeHtml', () => {
 });
 
 describe('describeLessons', () => {
-  it('names the chosen group', () => {
-    assert.equal(
-      describeLessons('lesson', lessonValues),
-      'Zajęcia grupowe Grupa od podstaw, Wtorek 16:30'
-    );
-  });
-
-  it('falls back to a generic group label', () => {
-    assert.equal(
-      describeLessons('lesson', { ...lessonValues, group: '' }),
-      'Zajęcia grupowe'
-    );
+  it('labels group lessons', () => {
+    assert.equal(describeLessons('lesson', lessonValues), 'Zajęcia grupowe');
   });
 
   it('labels individual lessons', () => {
@@ -44,6 +39,28 @@ describe('describeLessons', () => {
     assert.equal(
       describeLessons('camp', campValues),
       'Skate Trip Camp 2026 (Lipiec - 06-10.07)'
+    );
+  });
+});
+
+describe('subjectFor', () => {
+  it('names the form and the sender so threads do not merge', () => {
+    assert.equal(
+      subjectFor('contact', contactValues),
+      'Formularz skateas.pl: Wiadomość ze strony (Jan Kowalski)'
+    );
+    assert.equal(
+      subjectFor('camp', campValues),
+      'Formularz skateas.pl: Zapis na Skate Trip Camp (Anna Nowak)'
+    );
+  });
+
+  it('strips line breaks from the sender name', () => {
+    assert.ok(
+      !subjectFor('contact', {
+        ...contactValues,
+        name: 'Jan\r\nBcc: x@y.pl'
+      }).includes('\n')
     );
   });
 });
@@ -69,6 +86,14 @@ describe('renderEmail', () => {
       'Wybrane zajęcia',
       'Wiadomość dodatkowa'
     ]);
+  });
+
+  it('keeps line breaks of a multiline message', () => {
+    const html = renderEmail('contact', {
+      ...contactValues,
+      message: 'Pierwsza linia\nDruga linia'
+    });
+    assert.ok(html.includes('Pierwsza linia<br>Druga linia'));
   });
 
   it('neutralises HTML injected through form fields', () => {

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { Button, ButtonLink } from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 
 import { attribute, render } from '../../support/render';
 
-describe('Button', () => {
+describe('Button as an action', () => {
   it('is a plain button unless told to submit', () => {
     assert.equal(
       attribute(render(<Button tone="yellow">Ok</Button>), 'button', 'type'),
@@ -31,46 +31,68 @@ describe('Button', () => {
         Ok
       </Button>
     );
-    assert.match(html, /bg-brand-mint/);
-    assert.match(html, /m-auto/);
-    assert.doesNotMatch(html, /bg-brand-yellow/);
+    assert.ok(html.includes('bg-brand-mint'));
+    assert.ok(html.includes('m-auto'));
+    assert.ok(!html.includes('bg-brand-yellow'));
   });
 
-  it('can be disabled', () => {
-    assert.match(
-      render(
-        <Button tone="lilac" disabled>
-          Ok
-        </Button>
-      ),
-      /disabled=""/
+  it('stays focusable when inactive and blocks clicks only while busy', () => {
+    const inactive = render(
+      <Button tone="lilac" inactive>
+        Ok
+      </Button>
     );
+    assert.equal(attribute(inactive, 'button', 'aria-disabled'), 'true');
+    assert.equal(attribute(inactive, 'button', 'disabled'), undefined);
+    assert.equal(
+      attribute(
+        render(
+          <Button tone="lilac" disabled>
+            Ok
+          </Button>
+        ),
+        'button',
+        'disabled'
+      ),
+      ''
+    );
+  });
+
+  it('hides the decorative arrow from screen readers', () => {
+    const html = render(
+      <Button tone="blue" arrow>
+        Zapisz
+      </Button>
+    );
+    assert.ok(html.includes('Zapisz <span aria-hidden="true">&gt;&gt;</span>'));
   });
 });
 
-describe('ButtonLink', () => {
+describe('Button as a link', () => {
   it('opens files and other sites in a new tab safely', () => {
     for (const href of [
       '/home/docs/regulamin.pdf',
       'https://maps.app.goo.gl/x'
     ]) {
       const html = render(
-        <ButtonLink tone="blue" href={href}>
+        <Button tone="blue" href={href}>
           Otwórz
-        </ButtonLink>
+        </Button>
       );
       assert.equal(attribute(html, 'a', 'target'), '_blank');
       assert.equal(attribute(html, 'a', 'rel'), 'noreferrer noopener');
     }
   });
 
-  it('keeps internal pages in the same tab', () => {
-    const html = render(
-      <ButtonLink tone="blue" href="/oferta/cennik">
-        Cennik
-      </ButtonLink>
-    );
-    assert.equal(attribute(html, 'a', 'href'), '/oferta/cennik');
-    assert.equal(attribute(html, 'a', 'target'), undefined);
+  it('keeps pages and anchors in the same tab', () => {
+    for (const href of ['/oferta/cennik', '#terminy']) {
+      const html = render(
+        <Button tone="blue" href={href}>
+          Dalej
+        </Button>
+      );
+      assert.equal(attribute(html, 'a', 'href'), href);
+      assert.equal(attribute(html, 'a', 'target'), undefined);
+    }
   });
 });

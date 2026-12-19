@@ -9,9 +9,9 @@ import { Title } from '@/components/ui/title';
 import { ZoomableImage } from '@/components/ui/zoomable-image';
 import {
   campDay,
+  campLearningOutcomes,
   campReasons,
   campSafety,
-  campSkills,
   campStops
 } from '@/content/camp';
 import { camp } from '@/content/images';
@@ -59,14 +59,14 @@ export default function CampPage() {
             </p>
           </div>
           <CampSignupButton className="w-fit">
-            ZAPISZ SIĘ TERAZ &gt;&gt;
+            ZAPISZ SIĘ TERAZ
           </CampSignupButton>
         </div>
         <div className="relative flex justify-center">
           <ZoomableImage
             picture={camp.poster}
             alt="Skate Trip Camp 2026 Plakat"
-            priority
+            preload
             sizes="(min-width: 1024px) 500px, 100vw"
             className="h-[300px] w-full max-w-[500px] sm:h-[400px] lg:h-[550px]"
           />
@@ -150,7 +150,7 @@ export default function CampPage() {
             subtitleClassName="left-6"
           />
           <ul className="flex list-none flex-col gap-3 font-roboto text-white">
-            {campSkills.map(skill => (
+            {campLearningOutcomes.map(skill => (
               <li key={skill} className="flex items-start gap-3">
                 <span aria-hidden="true" className="text-brand-yellow-strong">
                   ✔
@@ -240,7 +240,7 @@ export default function CampPage() {
               Zapisz swoje dziecko już dziś!
             </p>
             <CampSignupButton className="w-full py-4 text-center text-xl shadow-xl transition-transform hover:scale-[1.02]">
-              OTWÓRZ FORMULARZ ZAPISÓW &gt;&gt;
+              OTWÓRZ FORMULARZ ZAPISÓW
             </CampSignupButton>
             <p className="text-center font-roboto text-sm text-neutral-400">
               Liczba miejsc jest ograniczona. Decyduje kolejność zgłoszeń.

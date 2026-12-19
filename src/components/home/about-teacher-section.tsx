@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { TripleExclamationMark } from '@/components/ui/marks';
 import { Section } from '@/components/ui/section';
 import { Title } from '@/components/ui/title';
+import { anchors } from '@/content/anchors';
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
 
@@ -53,7 +54,7 @@ export function AboutTeacherSection() {
   return (
     <Section className="flex flex-col items-center justify-center gap-5">
       <Title
-        id="instruktor"
+        id={anchors.instructor}
         title="Kilka słów"
         subtitle="o mnie"
         titleClassName="text-brand-yellow -left-[10px]"

@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn';
+import type { Tone } from '@/lib/tone';
 
 type MarkProps = { className?: string; big?: boolean };
 
@@ -6,8 +7,13 @@ export function ExclamationMark({ className, big = false }: MarkProps) {
   return (
     <span
       aria-hidden="true"
-      className={cn('font-poetsen-one text-transparent', className)}
-      style={{ WebkitTextStroke: big ? '3px #FFFFFF' : '2px #FFFFFF' }}
+      className={cn(
+        'font-poetsen-one text-transparent',
+        big
+          ? '[-webkit-text-stroke:3px_white]'
+          : '[-webkit-text-stroke:2px_white]',
+        className
+      )}
     >
       !
     </span>
@@ -33,9 +39,11 @@ export function QuestionMark({ className, big = false }: MarkProps) {
       aria-hidden="true"
       className={cn(
         'absolute font-poetsen-one text-transparent md:scale-125 xl:scale-150',
+        big
+          ? '[-webkit-text-stroke:3px_white]'
+          : '[-webkit-text-stroke:2px_white]',
         className
       )}
-      style={{ WebkitTextStroke: big ? '3px #FFFFFF' : '2px #FFFFFF' }}
     >
       ?
     </span>
@@ -76,14 +84,27 @@ export function TripleQuestionMark({
 
 export function DoubleGreaterThanMark({
   className,
-  color = '#FFF',
-  big = false
-}: MarkProps & { color?: string }) {
+  tone
+}: {
+  className?: string;
+  tone?: Tone;
+}) {
   return (
     <div
       aria-hidden="true"
-      className={cn('w-fit font-poetsen-one text-transparent', className)}
-      style={{ WebkitTextStroke: big ? `3px ${color}` : `2px ${color}` }}
+      className={cn(
+        'w-fit font-poetsen-one text-transparent',
+        !tone && '[-webkit-text-stroke:2px_white]',
+        tone === 'mint' &&
+          '[-webkit-text-stroke:2px_var(--color-brand-mint-ink)]',
+        tone === 'yellow' &&
+          '[-webkit-text-stroke:2px_var(--color-brand-yellow-ink)]',
+        tone === 'blue' &&
+          '[-webkit-text-stroke:2px_var(--color-brand-blue-ink)]',
+        tone === 'lilac' &&
+          '[-webkit-text-stroke:2px_var(--color-brand-lilac-ink)]',
+        className
+      )}
     >
       &gt;&gt;
     </div>

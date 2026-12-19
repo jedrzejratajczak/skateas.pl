@@ -5,6 +5,7 @@ export type FormErrors = Record<string, string>;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE = /^[0-9]{9}$/;
+const AGE = /^\d{1,2}(\s*(lat|lata|rok))?$/i;
 export const MAX_LENGTH = 5000;
 
 export const required =
@@ -33,7 +34,15 @@ export const maxLength =
     value.length <= limit ? undefined : message;
 
 export const email = (message: string) => matches(EMAIL, message);
-export const phone = (message: string) => matches(PHONE, message);
+export const normalizePhone = (value: string) =>
+  value.replace(/[\s-]/g, '').replace(/^(\+48|0048)/, '');
+
+export const phone =
+  (message: string): Rule =>
+  value =>
+    value === '' || PHONE.test(normalizePhone(value)) ? undefined : message;
+
+export const age = (message: string) => matches(AGE, message);
 
 export function validate(schema: Schema, values: FormValues): FormErrors {
   const errors: FormErrors = {};
