@@ -1,4 +1,5 @@
 import { locations } from '../content/locations';
+import { reviewSources } from '../content/reviews';
 import { site } from '../content/site';
 
 const ORGANIZATION_ID = `${site.url}/#organizacja`;
@@ -43,7 +44,11 @@ export function siteGraph() {
             hasMap: location.mapUrl
           }))
         ],
-        sameAs: [site.socials.facebook, site.socials.instagram]
+        sameAs: [
+          site.socials.facebook,
+          site.socials.instagram,
+          reviewSources.google.href
+        ]
       }
     ]
   };

@@ -7,7 +7,7 @@ import { StarIcon } from '@/components/ui/icons';
 import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { anchors } from '@/content/anchors';
-import { reviews } from '@/content/reviews';
+import { reviewSources, reviews } from '@/content/reviews';
 import { cn } from '@/lib/cn';
 import type { Tone } from '@/lib/tone';
 
@@ -73,23 +73,38 @@ export function ReviewsSection() {
                 >
                   {review.quote}
                 </blockquote>
-                <figcaption className="mt-auto font-medium text-fg">
-                  {review.author}
+                <figcaption className="mt-auto flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                  <span className="font-medium text-fg">{review.author}</span>
+                  <span className="text-small text-fg-subtle">
+                    opinia z {reviewSources[review.source].name}
+                  </span>
                 </figcaption>
               </figure>
             </li>
           );
         })}
       </ul>
-      {!expanded && (
-        <Button
-          variant="secondary"
-          onClick={() => setExpanded(true)}
-          className="self-start md:hidden"
-        >
-          Pokaż wszystkie opinie ({reviews.length})
-        </Button>
-      )}
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {!expanded && (
+          <Button
+            variant="secondary"
+            onClick={() => setExpanded(true)}
+            className="md:hidden"
+          >
+            Pokaż wszystkie opinie ({reviews.length})
+          </Button>
+        )}
+        {Object.values(reviewSources).map(source => (
+          <Button
+            key={source.href}
+            href={source.href}
+            variant="secondary"
+            arrow
+          >
+            {source.linkLabel}
+          </Button>
+        ))}
+      </div>
     </Section>
   );
 }

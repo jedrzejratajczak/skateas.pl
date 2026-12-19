@@ -8,7 +8,7 @@ import { galleryPhotos, heroPhoto, instructorPhoto } from '@/content/images';
 import { locations } from '@/content/locations';
 import { isGroup, navigation } from '@/content/navigation';
 import { offers } from '@/content/offers';
-import { reviews } from '@/content/reviews';
+import { reviewSources, reviews } from '@/content/reviews';
 import { routes } from '@/content/routes';
 import { site } from '@/content/site';
 import { baseOpenGraph } from '@/lib/metadata';
@@ -115,6 +115,13 @@ describe('offers', () => {
 describe('reviews', () => {
   it('feature three reviews for the mobile layout', () => {
     assert.equal(reviews.filter(review => review.featured).length, 3);
+  });
+
+  it('credit every review to a public source', () => {
+    for (const review of reviews) {
+      const source = reviewSources[review.source];
+      assert.match(source.href, /^https:\/\//, review.author);
+    }
   });
 
   it('name every author once', () => {
