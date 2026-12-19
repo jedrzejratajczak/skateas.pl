@@ -8,6 +8,7 @@ import { HCAPTCHA_SITE_KEY } from '@/lib/captcha';
 const READY_CALLBACK = 'onHCaptchaReady';
 const SCRIPT_URL = `https://js.hcaptcha.com/1/api.js?render=explicit&hl=pl&onload=${READY_CALLBACK}`;
 const PRELOAD_MARGIN = '300px';
+const INIT_TIMEOUT_MS = 5000;
 
 type HCaptchaApi = {
   render: (
@@ -37,16 +38,33 @@ function loadHCaptcha() {
     const script = document.createElement('script');
     script.src = SCRIPT_URL;
     script.async = true;
+    let initTimer: number | undefined;
+    let ready = false;
     const fail = (message: string) => {
+      window.clearTimeout(initTimer);
       loading = null;
       delete window[READY_CALLBACK];
       script.remove();
       reject(new Error(message));
     };
-    window[READY_CALLBACK] = () =>
-      window.hcaptcha
-        ? resolve(window.hcaptcha)
-        : fail('hCaptcha did not initialise');
+    window[READY_CALLBACK] = () => {
+      ready = true;
+      window.clearTimeout(initTimer);
+      if (window.hcaptcha) {
+        resolve(window.hcaptcha);
+      } else {
+        fail('hCaptcha did not initialise');
+      }
+    };
+    script.onload = () => {
+      if (ready) {
+        return;
+      }
+      initTimer = window.setTimeout(
+        () => fail('hCaptcha did not initialise'),
+        INIT_TIMEOUT_MS
+      );
+    };
     script.onerror = () => fail('hCaptcha failed to load');
     document.head.append(script);
   });

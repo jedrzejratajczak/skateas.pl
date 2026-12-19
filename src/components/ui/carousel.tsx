@@ -84,6 +84,9 @@ export function Carousel({ label, slideLabel, slides }: CarouselProps) {
           swipeStart.current = event.clientX;
         }}
         onPointerUp={event => finishSwipe(event.clientX)}
+        onPointerLeave={() => {
+          swipeStart.current = null;
+        }}
         onPointerCancel={() => {
           swipeStart.current = null;
         }}

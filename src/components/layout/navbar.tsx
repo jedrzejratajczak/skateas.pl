@@ -13,9 +13,12 @@ const DESKTOP_QUERY = '(min-width: 48rem)';
 
 export function Navbar() {
   const pathname = useCurrentPath();
-  const [openOn, setOpenOn] = useState<string | null>(null);
-  const open = openOn === pathname;
-  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null);
+  const [open, setOpen] = useState(false);
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setOpen(false);
+  }
   const toggle = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const Icon = open ? CloseIcon : MenuIcon;
@@ -27,13 +30,13 @@ export function Navbar() {
     const desktop = window.matchMedia(DESKTOP_QUERY);
     const closeOnDesktop = () => {
       if (desktop.matches) {
-        setOpenOn(null);
+        setOpen(false);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         toggle.current?.focus();
-        setOpenOn(null);
+        setOpen(false);
       }
     };
     desktop.addEventListener('change', closeOnDesktop);
@@ -59,7 +62,7 @@ export function Navbar() {
             aria-label={open ? 'Zamknij menu' : 'Otwórz menu'}
             aria-expanded={open}
             aria-controls={menuId}
-            onClick={() => setOpen(!open)}
+            onClick={() => setOpen(current => !current)}
           >
             <Icon
               size={32}
