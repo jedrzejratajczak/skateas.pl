@@ -71,8 +71,8 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
         aria-expanded={open}
         aria-controls={listId}
         className={cn(
-          'relative inline-flex min-h-11 items-center gap-1.5 px-4 text-small font-medium transition-colors duration-[120ms] after:absolute after:inset-x-4 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-current after:transition-transform after:duration-[220ms] after:ease-standard hover:after:scale-x-100 motion-reduce:after:transition-none',
-          active ? 'text-brand-yellow' : 'text-fg'
+          'relative inline-flex min-h-11 items-center gap-1.5 px-4 text-small font-medium transition-colors duration-[120ms] after:absolute after:inset-x-4 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-yellow after:transition-transform after:duration-[220ms] after:ease-standard hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
+          active ? 'text-brand-yellow after:scale-x-100' : 'text-fg'
         )}
         onClick={() => setOpen(current => !current)}
       >
@@ -126,7 +126,7 @@ export function DesktopMenu() {
               href={item.href}
               aria-current={pathname === item.href ? 'page' : undefined}
               className={cn(
-                'relative inline-flex min-h-11 items-center gap-1.5 px-4 text-small font-medium transition-colors duration-[120ms] after:absolute after:inset-x-4 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-current after:transition-transform after:duration-[220ms] after:ease-standard hover:after:scale-x-100 motion-reduce:after:transition-none',
+                'relative inline-flex min-h-11 items-center gap-1.5 px-4 text-small font-medium transition-colors duration-[120ms] after:absolute after:inset-x-4 after:bottom-2 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-brand-yellow after:transition-transform after:duration-[220ms] after:ease-standard hover:after:scale-x-100 aria-[current=page]:after:scale-x-100 motion-reduce:after:transition-none',
                 pathname === item.href ? 'text-brand-yellow' : 'text-fg'
               )}
             >

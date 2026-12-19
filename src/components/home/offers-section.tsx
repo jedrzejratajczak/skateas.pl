@@ -18,7 +18,7 @@ function OfferCard({ offer }: { offer: Offer }) {
         href={offer.href}
         data-surface="light"
         className={cn(
-          'group/card flex h-full overflow-hidden rounded-card text-ink transition-[translate,rotate,box-shadow] duration-[220ms] ease-standard motion-reduce:transition-none sm:flex-col pointer-fine:hover:shadow-[0_20px_40px_-16px_rgb(0_0_0/0.8)] motion-safe:pointer-fine:hover:-translate-y-1.5 motion-safe:pointer-fine:hover:rotate-(--tilt)',
+          'group/card flex h-full overflow-hidden rounded-card text-ink transition-[translate,rotate,box-shadow] duration-[220ms] ease-standard motion-safe:active:scale-[0.985] motion-reduce:transition-none sm:flex-col pointer-fine:hover:shadow-[0_20px_40px_-16px_rgb(0_0_0/0.8)] motion-safe:pointer-fine:hover:-translate-y-1.5 motion-safe:pointer-fine:hover:rotate-(--tilt)',
           offer.tone === 'yellow' && 'bg-brand-yellow',
           offer.tone === 'mint' && 'bg-brand-mint',
           offer.tone === 'blue' && 'bg-brand-blue',

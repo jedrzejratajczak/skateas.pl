@@ -54,7 +54,10 @@ export function OfferHero({
           {actions}
         </div>
       </div>
-      <figure className="mx-auto w-full max-w-md -rotate-2 rounded-control bg-fg p-2 pb-5 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] lg:max-w-none">
+      <figure
+        data-fx="hero-main"
+        className="mx-auto w-full max-w-md -rotate-2 rounded-control bg-fg p-2 pb-5 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] lg:max-w-none"
+      >
         <ViewTransition
           name={photoTransitionName(image.src)}
           share="morph"

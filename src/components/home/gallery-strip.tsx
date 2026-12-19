@@ -30,9 +30,9 @@ export function GalleryStrip() {
             <li
               key={photo.src}
               data-fx="deal"
-              className="relative [rotate:var(--deal-to)] transition-transform duration-[300ms] ease-standard before:absolute before:-top-2 before:left-1/2 before:z-10 before:h-3.5 before:w-12 before:-translate-x-1/2 before:rotate-2 before:bg-fg/25 odd:[--deal-from:-7deg] odd:[--deal-to:-1deg] even:[--deal-from:7deg] even:[--deal-to:1deg] motion-reduce:transition-none lg:odd:[--deal-to:-2deg] lg:even:[--deal-to:2deg] pointer-fine:hover:[transform:rotate(calc(var(--deal-to)*-1))_translateY(-4px)]"
+              className="odd:[--deal-delta:-5deg] odd:[--rest:-1deg] even:[--deal-delta:5deg] even:[--rest:1deg] lg:odd:[--rest:-2deg] lg:even:[--rest:2deg]"
             >
-              <div className="rounded-control bg-fg p-1.5 pb-4 shadow-[0_14px_30px_-12px_rgb(0_0_0/0.75)]">
+              <div className="relative [rotate:var(--rest)] rounded-control bg-fg p-1.5 pb-4 shadow-[0_14px_30px_-12px_rgb(0_0_0/0.75)] transition-[rotate,translate] duration-[300ms] ease-standard before:absolute before:-top-2 before:left-1/2 before:z-10 before:h-3.5 before:w-12 before:-translate-x-1/2 before:rotate-2 before:bg-fg/25 motion-reduce:transition-none pointer-fine:hover:-translate-y-1.5 pointer-fine:hover:[rotate:0deg]">
                 <div className="relative aspect-square overflow-hidden rounded-[0.25rem] bg-surface-raised">
                   <Image
                     src={photo.src}

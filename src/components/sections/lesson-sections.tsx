@@ -114,10 +114,10 @@ export function LocationsSection() {
               href={location.mapUrl}
               target="_blank"
               rel="noreferrer noopener"
-              className="group/location flex min-h-20 items-center gap-4 rounded-card border border-line bg-surface-soft p-5 transition-colors duration-[120ms] hover:border-brand-blue"
+              className="group/location flex min-h-20 items-center gap-4 rounded-card border border-line bg-surface-soft p-5 transition-[border-color,scale] transition-colors duration-[120ms] hover:border-brand-blue motion-safe:active:scale-[0.985]"
             >
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-blue/15 text-brand-blue">
-                <MapPinIcon className="size-5 motion-safe:group-hover/location:animate-[fx-hop_500ms_ease-out]" />
+                <MapPinIcon className="size-5 motion-safe:pointer-fine:group-hover/location:animate-[fx-hop_500ms_ease-out]" />
               </span>
               <span className="flex flex-col">
                 <span className="font-medium text-fg">{location.name}</span>

@@ -18,7 +18,10 @@ describe('SectionHeading', () => {
 
   it('defaults to h2 in yellow', () => {
     const html = render(<SectionHeading title="Cennik" />);
-    assert.match(html, /<h2[^>]*><span data-fx="line-a" class="[^"]*text-brand-yellow/);
+    assert.match(
+      html,
+      /<h2[^>]*><span data-fx="line-a" class="[^"]*text-brand-yellow/
+    );
   });
 
   it('colours the first line with the tone', () => {

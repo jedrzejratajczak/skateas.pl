@@ -78,7 +78,10 @@ export function Hero() {
             />
           </div>
         </figure>
-        <p className="absolute -top-5 right-0 grid size-24 rotate-6 place-items-center rounded-full border-2 border-dashed border-brand-yellow-ink/40 bg-brand-yellow p-2 text-center font-display text-body leading-tight text-ink shadow-lg lg:-right-3 lg:size-28 lg:text-body-lg">
+        <p
+          data-fx="hero-badge"
+          className="absolute -top-5 right-0 grid size-24 rotate-6 place-items-center rounded-full border-2 border-dashed border-brand-yellow-ink/40 bg-brand-yellow p-2 text-center font-display text-body leading-tight text-ink shadow-lg lg:-right-3 lg:size-28 lg:text-body-lg"
+        >
           Licencja PSF
         </p>
       </Tilt>

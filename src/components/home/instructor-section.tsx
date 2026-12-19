@@ -18,16 +18,21 @@ export function InstructorSection() {
       <div className="relative mx-auto w-full max-w-xs md:max-w-sm">
         <ExclamationMarks className="absolute -top-8 -right-2 z-10 w-16 text-fg lg:w-20" />
         <div className="relative aspect-[5/9] overflow-hidden rounded-t-full rounded-b-card bg-brand-yellow">
-          <p className="absolute inset-x-0 top-[9%] text-center font-display text-title text-brand-blue-ink">
+          <p
+            data-fx="portrait-name"
+            className="absolute inset-x-0 top-[9%] text-center font-display text-title text-brand-blue-ink"
+          >
             {instructor.name}
           </p>
-          <div className="absolute inset-x-0 top-[20%] bottom-0">
+          <div
+            data-fx="portrait"
+            className="absolute inset-x-0 top-[20%] bottom-0"
+          >
             <Image
               src={instructorPhoto.src}
               alt={instructorPhoto.alt}
               fill
               sizes="(min-width: 768px) 384px, 320px"
-              data-fx="inner-parallax"
               className="object-contain object-bottom"
             />
           </div>

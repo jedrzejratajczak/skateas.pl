@@ -73,6 +73,11 @@ export function Navbar() {
             <Icon className="size-7" />
           </button>
         </div>
+        <div
+          aria-hidden="true"
+          data-fx="progress"
+          className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-brand-yellow"
+        />
         <MobileMenu id={menuId} open={open} close={() => setOpen(false)} />
       </nav>
       <div className="h-16" />
