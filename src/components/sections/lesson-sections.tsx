@@ -1,123 +1,165 @@
-import type { ReactNode } from 'react';
-
-import { LessonSignup } from '@/components/forms/lesson-signup';
-import { Button } from '@/components/ui/button';
-import { PhoneReveal } from '@/components/ui/phone-reveal';
+import { SignupButton } from '@/components/forms/signup';
+import { PhoneReveal, WhatsAppButton } from '@/components/ui/contact-actions';
+import { CheckIcon, MapPinIcon } from '@/components/ui/icons';
 import { Section } from '@/components/ui/section';
-import { Title } from '@/components/ui/title';
+import { SectionHeading } from '@/components/ui/section-heading';
 import { anchors } from '@/content/anchors';
+import type { Item } from '@/content/lessons';
+import { locationsNote } from '@/content/lessons';
+import { locations } from '@/content/locations';
+import { cn } from '@/lib/cn';
 import type { LessonKind } from '@/lib/forms/schemas';
 import type { Tone } from '@/lib/tone';
 
-import { Locations } from './locations';
-import { SkateBenefits } from './skate-benefits';
-
-type WhyLessonsProps = {
-  titleClassName: string;
-  signupTone: Tone;
-  pricingTone: Tone;
-  children: ReactNode;
-};
-
-export function WhyLessons({
-  titleClassName,
-  signupTone,
-  pricingTone,
-  children
-}: WhyLessonsProps) {
-  return (
-    <Section className="relative flex flex-col gap-5 md:gap-8">
-      <Title
-        title="Dlaczego warto"
-        titleClassName={titleClassName}
-        decoration="questions-left"
-      />
-      <div className="text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
-        <div className="mx-auto flex max-w-4xl flex-col gap-4 text-left">
-          {children}
-          <p>
-            Niezależnie od&nbsp;poziomu umiejętności, nasze zajęcia będą
-            idealnym wyborem!
-          </p>
-          <SkateBenefits />
-        </div>
-      </div>
-      <div className="m-auto my-4 flex gap-4">
-        <Button tone={signupTone} href={`#${anchors.terms}`} arrow>
-          Zapisz na zajęcia
-        </Button>
-        <Button tone={pricingTone} href="/oferta/cennik">
-          Cennik
-        </Button>
-      </div>
-    </Section>
-  );
-}
-
-export function LessonLocations({
+export function ItemCards({
+  title,
   subtitle,
-  titleClassName
+  tone,
+  items,
+  children
 }: {
-  subtitle: string;
-  titleClassName: string;
+  title: string;
+  subtitle?: string;
+  tone: Tone;
+  items: Item[];
+  children?: string;
 }) {
   return (
-    <Section className="relative flex flex-col gap-6 md:gap-8 lg:gap-10">
-      <Title
-        title="Lokalizacje"
-        subtitle={subtitle}
-        titleClassName={titleClassName}
-        subtitleClassName="left-6"
-      />
-      <p className="text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
-        Zajęcia są&nbsp;prowadzone w&nbsp;różnych lokalizacjach, które
-        znajdziesz poniżej. Informacje o&nbsp;wybranej lokalizacji najbliższych
-        zajęć przekażemy telefonicznie z&nbsp;odpowiednim wyprzedzeniem,
-        aby&nbsp;zapewnić pełną wygodę i&nbsp;łatwy dojazd.
-      </p>
-      <Locations />
+    <Section className="flex flex-col gap-8 lg:gap-10">
+      <SectionHeading title={title} subtitle={subtitle} tone={tone}>
+        {children}
+      </SectionHeading>
+      <ul
+        data-reveal=""
+        data-reveal-group=""
+        className={cn(
+          'grid gap-4 lg:gap-6',
+          items.length === 3 && 'md:grid-cols-3',
+          items.length !== 3 && 'sm:grid-cols-2 xl:grid-cols-4'
+        )}
+      >
+        {items.map(item => (
+          <li
+            key={item.title}
+            className="flex flex-col gap-2 rounded-card border border-line bg-surface-soft p-6"
+          >
+            <h3
+              className={cn(
+                'font-display text-card',
+                tone === 'yellow' && 'text-brand-yellow',
+                tone === 'mint' && 'text-brand-mint',
+                tone === 'blue' && 'text-brand-blue',
+                tone === 'lilac' && 'text-brand-lilac'
+              )}
+            >
+              {item.title}
+            </h3>
+            <p className="text-body text-fg-muted">{item.text}</p>
+          </li>
+        ))}
+      </ul>
     </Section>
   );
 }
 
-type LessonTermsProps = {
-  kind: LessonKind;
-  subtitle: string;
-  titleClassName: string;
-  signupTone: Tone;
-  signupLabel: string;
-  intro: ReactNode;
-  outro?: ReactNode;
-};
-
-export function LessonTerms({
-  kind,
+export function BenefitList({
+  title,
   subtitle,
-  titleClassName,
-  signupTone,
-  signupLabel,
-  intro,
-  outro
-}: LessonTermsProps) {
+  items
+}: {
+  title: string;
+  subtitle?: string;
+  items: Item[];
+}) {
   return (
-    <Section className="relative flex flex-col gap-6 text-xs text-white sm:text-base md:gap-8 lg:gap-10 xl:text-xl">
-      <Title
-        id={anchors.terms}
-        title="Terminy"
-        subtitle={subtitle}
-        titleClassName={titleClassName}
-        subtitleClassName="left-6"
-      />
-      <p className="text-center font-roboto">{intro}</p>
-      <PhoneReveal />
-      <p className="text-center font-roboto">
-        lub wypełnij formularz, który znajduje się&nbsp;na&nbsp;dole strony albo
-        klikając w&nbsp;poniższy przycisk:
-      </p>
-      <LessonSignup kind={kind} tone={signupTone} className="m-auto">
-        {signupLabel}
-      </LessonSignup>
-      {outro && <p className="text-center font-roboto">{outro}</p>}
+    <Section className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+      <SectionHeading title={title} subtitle={subtitle} tone="mint" />
+      <ul
+        data-reveal=""
+        data-reveal-group=""
+        className="grid gap-6 sm:grid-cols-2"
+      >
+        {items.map(item => (
+          <li key={item.title} className="flex gap-4">
+            <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-mint/15 text-brand-mint">
+              <CheckIcon className="size-5" />
+            </span>
+            <div className="flex flex-col gap-1">
+              <h3 className="text-body-lg font-medium text-fg">{item.title}</h3>
+              <p className="text-body text-fg-muted">{item.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+export function LocationsSection() {
+  return (
+    <Section className="flex flex-col gap-8 lg:gap-10">
+      <SectionHeading title="Gdzie" subtitle="jeździmy" tone="blue">
+        {locationsNote}
+      </SectionHeading>
+      <ul
+        data-reveal=""
+        data-reveal-group=""
+        className="grid gap-4 md:grid-cols-3 lg:gap-6"
+      >
+        {locations.map(location => (
+          <li key={location.name}>
+            <a
+              href={location.mapUrl}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="group/location flex min-h-20 items-center gap-4 rounded-card border border-line bg-surface-soft p-5 transition-colors duration-[120ms] hover:border-brand-blue"
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-blue/15 text-brand-blue">
+                <MapPinIcon className="size-5" />
+              </span>
+              <span className="flex flex-col">
+                <span className="font-medium text-fg">{location.name}</span>
+                <span className="text-small text-fg-subtle group-hover/location:text-brand-blue">
+                  Otwórz w Mapach Google
+                </span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+export function TermsSection({
+  title,
+  text,
+  kind,
+  signupLabel
+}: {
+  title: string;
+  text: string;
+  kind: LessonKind;
+  signupLabel: string;
+}) {
+  return (
+    <Section id={anchors.terms}>
+      <div
+        data-sticky-hide=""
+        data-reveal=""
+        className="flex flex-col gap-6 rounded-card border border-line bg-surface-soft p-7 sm:p-10 lg:p-12"
+      >
+        <SectionHeading title={title} subtitle="i zapisy" reveal={false}>
+          {text}
+        </SectionHeading>
+        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <SignupButton kind={kind} size="lg" arrow>
+            {signupLabel}
+          </SignupButton>
+          <WhatsAppButton size="lg" />
+        </div>
+        <PhoneReveal className="self-start" />
+      </div>
     </Section>
   );
 }

@@ -19,9 +19,10 @@ describe('ContactForm', () => {
     assert.match(html, /<form[^>]*novalidate=""/i);
   });
 
-  it('marks the submit button inactive, not disabled, until the captcha is solved', () => {
+  it('keeps the submit button active before the captcha is solved', () => {
     const button = html.match(/<button type="submit"[^>]*>/)?.[0] ?? '';
-    assert.ok(button.includes('aria-disabled="true"'));
+    assert.ok(button);
+    assert.ok(!button.includes('aria-disabled'));
     assert.ok(!button.includes(' disabled=""'));
   });
 

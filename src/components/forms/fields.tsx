@@ -9,34 +9,42 @@ type FieldProps = {
   error?: string;
   required?: boolean;
   placeholder?: string;
+  hint?: string;
 };
 
 function Label({
   htmlFor,
-  id,
   label,
   required
 }: {
-  htmlFor?: string;
-  id?: string;
+  htmlFor: string;
   label: string;
   required?: boolean;
 }) {
-  const Tag = htmlFor ? 'label' : 'p';
   return (
-    <Tag id={id} htmlFor={htmlFor} className="text-xs lg:text-sm">
-      {label} {required && '*'}
-    </Tag>
+    <label htmlFor={htmlFor} className="text-small font-medium text-fg">
+      {label}
+      {required && (
+        <span aria-hidden="true" className="text-brand-yellow">
+          {' '}
+          *
+        </span>
+      )}
+    </label>
   );
 }
 
 function FieldError({ id, error }: { id: string; error?: string }) {
   return error ? (
-    <span id={id} className="text-xs text-red-400 lg:text-sm">
+    <span id={id} className="text-small text-danger">
       {error}
     </span>
   ) : null;
 }
+
+const describedBy = (id: string, error?: string, hint?: string) =>
+  [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(' ') ||
+  undefined;
 
 type TextFieldProps = FieldProps & {
   type?: 'text' | 'email' | 'tel';
@@ -50,13 +58,14 @@ export function TextField({
   error,
   required = false,
   placeholder,
+  hint,
   type = 'text',
   autoComplete,
   inputMode
 }: TextFieldProps) {
   const id = useId();
   return (
-    <div className="flex w-full flex-col gap-2 font-roboto text-white">
+    <div className="flex w-full flex-col gap-1.5">
       <Label htmlFor={id} label={label} required={required} />
       <input
         id={id}
@@ -67,13 +76,18 @@ export function TextField({
         placeholder={placeholder}
         aria-required={required}
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
+        aria-describedby={describedBy(id, error, hint)}
         className={cn(
-          'rounded-full bg-transparent px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-transparent focus:ring-2 focus:ring-amber-300 lg:text-base',
-          error ? 'border-0 ring-2 ring-red-500' : 'border border-white'
+          'min-h-12 w-full rounded-input border bg-surface px-4 text-base text-fg transition-colors duration-[120ms] focus:border-brand-yellow',
+          error ? 'border-danger' : 'border-line-strong hover:border-fg-subtle'
         )}
       />
       <FieldError id={`${id}-error`} error={error} />
+      {hint && !error && (
+        <span id={`${id}-hint`} className="text-small text-fg-subtle">
+          {hint}
+        </span>
+      )}
     </div>
   );
 }
@@ -84,11 +98,12 @@ export function TextAreaField({
   error,
   required = false,
   placeholder,
+  hint,
   rows
 }: FieldProps & { rows: number }) {
   const id = useId();
   return (
-    <div className="flex w-full flex-col gap-2 font-roboto text-white">
+    <div className="flex w-full flex-col gap-1.5">
       <Label htmlFor={id} label={label} required={required} />
       <textarea
         id={id}
@@ -97,58 +112,86 @@ export function TextAreaField({
         placeholder={placeholder}
         aria-required={required}
         aria-invalid={Boolean(error)}
-        aria-describedby={error ? `${id}-error` : undefined}
+        aria-describedby={describedBy(id, error, hint)}
         className={cn(
-          'rounded-2xl bg-transparent px-3 py-2.5 text-sm placeholder:text-neutral-400 focus:border-transparent focus:ring-2 focus:ring-amber-300 lg:text-base',
-          error ? 'border-0 ring-2 ring-red-500' : 'border border-white'
+          'w-full resize-y rounded-input border bg-surface px-4 py-3 text-base text-fg transition-colors duration-[120ms] focus:border-brand-yellow',
+          error ? 'border-danger' : 'border-line-strong hover:border-fg-subtle'
         )}
       />
       <FieldError id={`${id}-error`} error={error} />
+      {hint && !error && (
+        <span id={`${id}-hint`} className="text-small text-fg-subtle">
+          {hint}
+        </span>
+      )}
     </div>
   );
 }
+
+type Option = { value: string; label: string };
 
 export function RadioGroupField({
   name,
   label,
   error,
   required = false,
-  options
-}: Omit<FieldProps, 'placeholder'> & { options: readonly string[] }) {
+  options,
+  value,
+  onChange
+}: Omit<FieldProps, 'placeholder' | 'hint'> & {
+  options: readonly (string | Option)[];
+  value?: string;
+  onChange?: (value: string) => void;
+}) {
   const id = useId();
   return (
-    <div
-      role="radiogroup"
-      aria-labelledby={`${id}-label`}
-      aria-required={required}
+    <fieldset
       aria-describedby={error ? `${id}-error` : undefined}
-      className="flex w-full flex-col gap-2 font-roboto text-white"
+      className="flex w-full flex-col gap-1.5"
     >
-      <Label id={`${id}-label`} label={label} required={required} />
-      <div className="flex flex-col gap-2">
-        {options.map((option, index) => (
-          <label key={option} className="flex items-center gap-2">
+      <legend className="mb-1.5 text-small font-medium text-fg">
+        {label}
+        {required && (
+          <span aria-hidden="true" className="text-brand-yellow">
+            {' '}
+            *
+          </span>
+        )}
+      </legend>
+      {options.map((option, index) => {
+        const { value: optionValue, label: optionLabel } =
+          typeof option === 'string'
+            ? { value: option, label: option }
+            : option;
+        return (
+          <label
+            key={optionValue}
+            className="flex min-h-11 cursor-pointer items-center gap-3 text-body text-fg-muted"
+          >
             <input
               type="radio"
               name={name}
-              value={option}
+              value={optionValue}
+              checked={value === undefined ? undefined : value === optionValue}
+              onChange={onChange && (() => onChange(optionValue))}
+              required={required}
               aria-invalid={index === 0 && Boolean(error)}
-              className="text-amber-300 focus:ring-amber-300"
+              className="size-5 shrink-0 cursor-pointer accent-brand-yellow"
             />
-            <span className="text-sm lg:text-base">{option}</span>
+            {optionLabel}
           </label>
-        ))}
-      </div>
+        );
+      })}
       <FieldError id={`${id}-error`} error={error} />
-    </div>
+    </fieldset>
   );
 }
 
 export function ConsentField({ error }: { error?: string }) {
   const id = useId();
   return (
-    <div className="flex w-full flex-col flex-wrap gap-2 font-roboto text-xs text-white sm:text-sm">
-      <div className="flex w-full items-center gap-2">
+    <div className="flex w-full flex-col gap-1.5">
+      <div className="flex items-start gap-3">
         <input
           id={id}
           name="consent"
@@ -156,24 +199,23 @@ export function ConsentField({ error }: { error?: string }) {
           aria-required="true"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={cn(
-            'rounded-[5px] border bg-white text-purple-400 ring-offset-transparent! checked:bg-purple-400 checked:ring-0 hover:checked:bg-purple-500 focus:ring-1 focus:ring-amber-300',
-            error
-              ? 'border-transparent ring-2 ring-red-400'
-              : 'border-purple-400 hover:border-purple-500'
-          )}
+          className="mt-0.5 size-5 shrink-0 cursor-pointer accent-brand-yellow"
         />
-        <label htmlFor={id}>
+        <label htmlFor={id} className="cursor-pointer text-small text-fg-muted">
           Wyrażam zgodę na przetwarzanie moich danych osobowych zgodnie z{' '}
           <a
             href={site.documents.privacyPolicy}
-            className="font-medium text-brand-gold"
+            className="font-medium text-brand-yellow underline underline-offset-4"
             rel="noreferrer noopener"
             target="_blank"
           >
             polityką prywatności
           </a>{' '}
-          w celu odpowiedzi na moje zapytanie *
+          w celu odpowiedzi na moje zgłoszenie.
+          <span aria-hidden="true" className="text-brand-yellow">
+            {' '}
+            *
+          </span>
         </label>
       </div>
       <FieldError id={`${id}-error`} error={error} />
@@ -183,41 +225,25 @@ export function ConsentField({ error }: { error?: string }) {
 
 export function FieldGroup({
   title,
-  children,
-  className,
-  titleClassName
+  children
 }: {
   title: string;
   children: ReactNode;
-  className?: string;
-  titleClassName?: string;
 }) {
   return (
-    <>
-      <p
-        className={cn(
-          'relative top-4 left-5 self-start rounded-tl-[50px] rounded-tr-[50px] rounded-bl-[50px] bg-brand-yellow px-[17.5px] py-1',
-          titleClassName
-        )}
-      >
+    <fieldset className="flex w-full flex-col gap-4">
+      <legend className="mb-4 font-display text-card text-brand-yellow">
         {title}
-      </p>
-      <div
-        className={cn(
-          'relative flex w-full flex-col gap-5 rounded-[15px] border-[2px] border-brand-yellow p-5',
-          className
-        )}
-      >
-        {children}
-      </div>
-    </>
+      </legend>
+      {children}
+    </fieldset>
   );
 }
 
 export function RequiredNote() {
   return (
-    <p className="self-start font-roboto text-xs text-white lg:text-sm">
-      * pola obowiązkowe
+    <p className="text-small text-fg-subtle">
+      <span className="text-brand-yellow">*</span> pole obowiązkowe
     </p>
   );
 }

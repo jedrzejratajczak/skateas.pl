@@ -1,8 +1,11 @@
 'use client';
 
-import { type ReactNode, useEffect, useId, useRef } from 'react';
+import { type ReactNode, useId, useLayoutEffect, useRef } from 'react';
 
 import { cn } from '@/lib/cn';
+
+import { Button } from './button';
+import { CloseIcon } from './icons';
 
 type DialogProps = {
   open: boolean;
@@ -10,8 +13,9 @@ type DialogProps = {
   label: string;
   describedBy?: string;
   children: ReactNode;
-  className?: string;
+  variant?: 'sheet' | 'center' | 'fullscreen';
   closeOnBackdrop?: boolean;
+  className?: string;
 };
 
 export function Dialog({
@@ -20,12 +24,13 @@ export function Dialog({
   label,
   describedBy,
   children,
-  className,
-  closeOnBackdrop = true
+  variant = 'sheet',
+  closeOnBackdrop = true,
+  className
 }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current;
     if (!dialog) {
       return;
@@ -58,34 +63,50 @@ export function Dialog({
         }
       }}
       className={cn(
-        'fixed inset-0 m-0 size-full max-h-none max-w-none border-0 text-black backdrop:bg-transparent',
-        className
+        'fixed inset-0 m-0 size-full max-h-none max-w-none bg-black/75 p-0 text-fg backdrop:bg-transparent',
+        variant === 'center' && 'grid place-items-center p-5',
+        variant === 'sheet' && 'grid items-end md:place-items-center md:p-6',
+        variant === 'fullscreen' && 'bg-black/95'
       )}
     >
-      {children}
+      <div
+        data-dialog-panel
+        className={cn(
+          'relative',
+          variant === 'sheet' &&
+            'max-h-[92dvh] w-full overflow-y-auto overscroll-contain rounded-t-card border-t border-line bg-surface-soft px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:max-h-[90dvh] md:max-w-2xl md:rounded-card md:border md:px-8 md:pt-8',
+          variant === 'center' &&
+            'w-full max-w-md rounded-card border border-line bg-surface-soft p-6',
+          variant === 'fullscreen' && 'size-full',
+          className
+        )}
+      >
+        {children}
+      </div>
     </dialog>
   );
 }
 
 export function CloseButton({
   onClick,
+  label = 'Zamknij',
   className
 }: {
   onClick: () => void;
+  label?: string;
   className?: string;
 }) {
   return (
     <button
       type="button"
-      aria-label="Zamknij"
+      aria-label={label}
       onClick={onClick}
       className={cn(
-        'absolute h-8 w-8 rounded-full border-[2px] border-white',
+        'grid size-11 place-items-center rounded-full text-fg transition-colors duration-[120ms] hover:bg-fg/10',
         className
       )}
     >
-      <span className="absolute top-1/2 left-1/2 h-5 w-[2px] -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-sm bg-white" />
-      <span className="absolute top-1/2 left-1/2 h-5 w-[2px] -translate-x-1/2 -translate-y-1/2 -rotate-45 rounded-sm bg-white" />
+      <CloseIcon className="size-6" />
     </button>
   );
 }
@@ -93,41 +114,50 @@ export function CloseButton({
 type MessageDialogProps = {
   open: boolean;
   onClose: () => void;
+  title: string;
   message: string;
   tone: 'success' | 'error';
+  children?: ReactNode;
 };
 
 export function MessageDialog({
   open,
   onClose,
+  title,
   message,
-  tone
+  tone,
+  children
 }: MessageDialogProps) {
   const messageId = useId();
   return (
     <Dialog
       open={open}
       onClose={onClose}
-      label={tone === 'success' ? 'Wysłano' : 'Nie udało się wysłać'}
+      label={title}
       describedBy={messageId}
+      variant="center"
       closeOnBackdrop={false}
-      className="bg-white/10 p-0 font-roboto text-xs sm:text-base xl:text-xl"
     >
-      <div className="absolute top-1/2 left-1/2 flex w-[300px] -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-5 rounded-[25px] bg-black p-5 sm:w-[400px] xl:w-[500px]">
+      <div className="flex flex-col gap-5">
+        <p
+          className={cn(
+            'font-display text-card lg:text-card-lg',
+            tone === 'success' ? 'text-brand-mint' : 'text-danger'
+          )}
+        >
+          {title}
+        </p>
         <p
           id={messageId}
           role={tone === 'error' ? 'alert' : undefined}
-          className="rounded-[15px] border-[2px] border-brand-yellow p-5 text-center text-white"
+          className="text-body text-fg-muted"
         >
           {message}
         </p>
-        <button
-          type="button"
-          onClick={onClose}
-          className="rounded-[50px] bg-brand-yellow px-4 py-1"
-        >
+        {children}
+        <Button variant="secondary" onClick={onClose} className="self-start">
           Zamknij
-        </button>
+        </Button>
       </div>
     </Dialog>
   );

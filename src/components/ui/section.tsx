@@ -6,14 +6,16 @@ type SectionProps = {
   children: ReactNode;
   className?: string;
   id?: string;
+  labelledBy?: string;
 };
 
-export function Section({ children, className, id }: SectionProps) {
+export function Section({ children, className, id, labelledBy }: SectionProps) {
   return (
     <section
       id={id}
+      aria-labelledby={labelledBy}
       className={cn(
-        'mx-auto max-w-[2000px] scroll-mt-14 overflow-hidden px-5 py-5 sm:px-10 sm:py-10 lg:px-16 lg:py-16',
+        'mx-auto w-full max-w-page scroll-mt-20 px-5 py-14 sm:px-8 lg:px-12 lg:py-22',
         className
       )}
     >

@@ -1,30 +1,34 @@
-import type { Tone } from '../lib/tone';
-
-export type Question = { title: string; answer: string; tone: Tone };
+export type Question = { title: string; answer: string };
 
 export const questions: Question[] = [
   {
-    title: 'Czy skateboarding jest bezpieczny?',
+    title: 'Czy jazda na deskorolce jest bezpieczna?',
     answer:
-      'Tak, dbamy o bezpieczeństwo! Każdy uczestnik ma obowiązek noszenia kasku oraz ochraniaczy na kolana i łokcie, a instruktorzy pilnują, by wszystko odbywało się w kontrolowanych warunkach. Bezpieczeństwo jest dla nas priorytetem, więc możesz być spokojny! Już na początku przygody uczymy się kontrolowanych upadków.',
-    tone: 'blue'
+      'Tak. Każdy uczestnik jeździ w kasku i ochraniaczach na kolana i łokcie, a instruktor pilnuje, żeby wszystko działo się w kontrolowanych warunkach. Od pierwszych zajęć uczymy też bezpiecznego upadania.'
   },
   {
-    title: 'Nigdy nie jeździłem(-am) na desce – dam radę?',
+    title: 'Moje dziecko nigdy nie jeździło. Czy da radę?',
     answer:
-      'Oczywiście! Zajęcia są dostosowane do poziomu każdej osoby, również tych, które dopiero zaczynają. Instruktorzy prowadzą krok po kroku, więc nauczysz się w swoim tempie, bez presji.',
-    tone: 'lilac'
+      'Tak. Zajęcia są dopasowane do poziomu, także dla zupełnie początkujących. Instruktor prowadzi krok po kroku, w tempie dziecka i bez presji.'
   },
   {
-    title: 'Ile zajmie nauka podstawowych trików?',
+    title: 'Ile trwa nauka pierwszych trików?',
     answer:
-      'To zależy od tego, jak często będziesz trenować i ile czasu chcesz poświęcić. Zwykle po kilku tygodniach można poczuć się pewniej na desce i zaczynają wychodzić pierwsze triki.',
-    tone: 'yellow'
+      'To zależy od tego, jak często dziecko trenuje. Zwykle po kilku tygodniach czuje się pewniej na desce i wychodzą mu pierwsze triki.'
   },
   {
-    title: 'Czy muszę mieć własną deskorolkę i sprzęt?',
+    title: 'Czy trzeba mieć własną deskorolkę i sprzęt?',
     answer:
-      'Nie, nie musisz. Mamy deskorolki i ochraniacze dla tych, którzy dopiero zaczynają lub jeszcze nie mają własnego sprzętu. Ale jeśli masz swoją deskorolkę – śmiało, możesz ją zabrać na zajęcia!',
-    tone: 'mint'
+      'Nie. Na zajęciach są deskorolki, kaski i ochraniacze. Jeśli dziecko ma własną deskę, może ją zabrać.'
+  },
+  {
+    title: 'Co, jeśli pogoda będzie zła?',
+    answer:
+      'Gdy odwołujemy zajęcia z powodu złej pogody, przekładamy je na inny termin bez dodatkowych kosztów.'
+  },
+  {
+    title: 'Jak i kiedy się płaci?',
+    answer:
+      'Opłatę pobieramy przed rozpoczęciem zajęć, gotówką albo przelewem. Numer konta znajdziesz w regulaminie.'
   }
 ];

@@ -2,11 +2,9 @@
 
 import Link from 'next/link';
 
-import {
-  CaretDownIcon,
-  FacebookIcon,
-  InstagramIcon
-} from '@/components/ui/icons';
+import { SignupButton } from '@/components/forms/signup';
+import { WhatsAppButton } from '@/components/ui/contact-actions';
+import { FacebookIcon, InstagramIcon } from '@/components/ui/icons';
 import { isGroup, navigation } from '@/content/navigation';
 import { socialLinks } from '@/content/site';
 import { cn } from '@/lib/cn';
@@ -29,17 +27,16 @@ function MenuLink({
   const pathname = useCurrentPath();
   const current = pathname === href;
   return (
-    <li
-      className={cn(
-        'font-roboto text-xs leading-5 font-bold tracking-widest uppercase hover:bg-purple-400 hover:text-neutral-700',
-        current ? 'bg-purple-600 text-white' : 'bg-inherit text-white'
-      )}
-    >
+    <li>
       <Link
         href={href}
         aria-current={current ? 'page' : undefined}
-        className={cn('block py-3', nested ? 'pr-5 pl-12' : 'px-5')}
         onClick={close}
+        className={cn(
+          'flex min-h-12 items-center rounded-input px-3 transition-colors duration-[120ms] hover:bg-fg/10',
+          nested ? 'text-body' : 'font-display text-card',
+          current ? 'text-brand-yellow' : 'text-fg'
+        )}
       >
         {name}
       </Link>
@@ -53,22 +50,18 @@ export function MobileMenu({ id, open, close }: MobileMenuProps) {
       id={id}
       inert={!open}
       className={cn(
-        'absolute top-14 z-40 flex h-[calc(100dvh-56px)] w-full flex-col justify-between overflow-y-auto bg-neutral-700 transition-transform duration-500',
-        open ? 'translate-x-0' : 'translate-x-full'
+        'fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-surface transition-[opacity,translate] duration-[300ms] ease-enter motion-reduce:transition-none lg:hidden',
+        open ? 'opacity-100' : 'pointer-events-none translate-x-4 opacity-0'
       )}
     >
-      <ul>
+      <ul className="flex flex-col gap-1 px-3 py-4">
         {navigation.map(item =>
           isGroup(item) ? (
-            <li
-              key={item.name}
-              className="font-roboto text-xs leading-5 font-bold tracking-widest text-white uppercase"
-            >
-              <p className="flex w-full items-center gap-2 px-5 py-3 text-start uppercase">
+            <li key={item.name}>
+              <p className="px-3 pt-2 pb-1 text-small font-medium text-fg-subtle">
                 {item.name}
-                <CaretDownIcon size={12} className="text-white" />
               </p>
-              <ul>
+              <ul className="flex flex-col">
                 {item.links.map(link => (
                   <MenuLink key={link.href} {...link} close={close} nested />
                 ))}
@@ -78,24 +71,32 @@ export function MobileMenu({ id, open, close }: MobileMenuProps) {
             <MenuLink key={item.href} {...item} close={close} />
           )
         )}
+        <MenuLink href="/dokumenty" name="Dokumenty" close={close} />
       </ul>
-      <ul className="mt-3 flex flex-row gap-5 border-t border-white bg-neutral-900 p-3">
-        {socialLinks.map(({ network, label, href }) => {
-          const Icon = network === 'facebook' ? FacebookIcon : InstagramIcon;
-          return (
-            <li key={href} className="text-white hover:text-purple-400">
-              <a
-                href={href}
-                aria-label={label}
-                target="_blank"
-                rel="noreferrer noopener"
-              >
-                <Icon size={24} />
-              </a>
-            </li>
-          );
-        })}
-      </ul>
+      <div className="mt-auto flex flex-col gap-3 border-t border-line px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        <div className="grid gap-3" onClickCapture={close}>
+          <SignupButton>Zapisz dziecko</SignupButton>
+          <WhatsAppButton />
+        </div>
+        <ul className="flex justify-center gap-2">
+          {socialLinks.map(({ network, label, href }) => {
+            const Icon = network === 'facebook' ? FacebookIcon : InstagramIcon;
+            return (
+              <li key={href}>
+                <a
+                  href={href}
+                  aria-label={label}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="grid size-11 place-items-center rounded-full text-fg transition-colors duration-[120ms] hover:bg-fg/10"
+                >
+                  <Icon className="size-6" />
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </div>
   );
 }

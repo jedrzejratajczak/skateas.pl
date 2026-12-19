@@ -2,52 +2,72 @@ import Image from 'next/image';
 import { type ReactNode, ViewTransition } from 'react';
 
 import { Section } from '@/components/ui/section';
-import { Title } from '@/components/ui/title';
-import { cn } from '@/lib/cn';
+import { SectionHeading } from '@/components/ui/section-heading';
+import type { Tone } from '@/lib/tone';
 import { photoTransitionName } from '@/lib/view-transition';
 
 type OfferHeroProps = {
   title: string;
   subtitle: string;
-  titleClassName: string;
+  tone: Tone;
+  lead: string;
+  price?: string;
+  priceNote?: string;
   image: { src: string; alt: string };
-  children: ReactNode;
+  actions: ReactNode;
 };
 
 export function OfferHero({
   title,
   subtitle,
-  titleClassName,
+  tone,
+  lead,
+  price,
+  priceNote,
   image,
-  children
+  actions
 }: OfferHeroProps) {
   return (
-    <Section className="grid grid-cols-[2fr_1fr] items-center xl:min-h-[600px] xl:gap-10">
-      <div className="flex max-w-[180px] flex-col gap-6 py-3 pr-1 min-[375px]:max-w-none md:gap-12">
-        <Title
+    <Section className="grid items-center gap-10 pt-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:pt-14">
+      <div className="flex flex-col gap-6 lg:gap-8">
+        <SectionHeading
           level="h1"
+          size="hero"
           title={title}
           subtitle={subtitle}
-          titleClassName={cn(titleClassName, 'min-[425px]:-left-4 md:-left-10')}
-          subtitleClassName="min-[425px]:left-6 md:left-10"
+          tone={tone}
+          reveal={false}
         />
-        <p className="font-roboto text-xs text-white sm:text-base xl:text-xl">
-          {children}
+        <p className="max-w-prose text-lead text-fg-muted lg:text-lead-lg">
+          {lead}
         </p>
+        {price && (
+          <p className="flex flex-col gap-1">
+            <span className="text-price font-medium text-fg tabular-nums lg:text-price-lg">
+              {price}
+            </span>
+            {priceNote && (
+              <span className="text-small text-fg-subtle">{priceNote}</span>
+            )}
+          </p>
+        )}
+        <div data-sticky-anchor className="flex flex-col gap-3 sm:flex-row">
+          {actions}
+        </div>
       </div>
       <ViewTransition
         name={photoTransitionName(image.src)}
         share="morph"
         default="none"
       >
-        <div className="relative -right-5 h-[300px] w-[150px] min-[425px]:w-[200px] sm:-right-10 sm:h-[400px] sm:w-[250px] md:-right-16 md:h-[400px] md:w-[300px] lg:h-[450px] lg:w-[400px] xl:absolute xl:right-0">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface-raised lg:aspect-[4/5]">
           <Image
             src={image.src}
             alt={image.alt}
-            className="pointer-events-none rounded-s-full object-cover object-left"
             fill
             preload
-            sizes="(min-width: 1024px) 400px, (min-width: 768px) 300px, 250px"
+            sizes="(min-width: 1024px) 520px, 100vw"
+            className="object-cover"
           />
         </div>
       </ViewTransition>

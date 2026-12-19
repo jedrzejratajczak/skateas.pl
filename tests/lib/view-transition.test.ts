@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { offerCards } from '@/content/offers';
+import { offers } from '@/content/offers';
 import { photoTransitionName } from '@/lib/view-transition';
 
 describe('photoTransitionName', () => {
@@ -26,7 +26,7 @@ describe('photoTransitionName', () => {
   });
 
   it('keeps the offer photos apart', () => {
-    const names = offerCards.map(offer => photoTransitionName(offer.image));
-    assert.equal(new Set(names).size, offerCards.length);
+    const names = offers.map(offer => photoTransitionName(offer.image));
+    assert.equal(new Set(names).size, offers.length);
   });
 });

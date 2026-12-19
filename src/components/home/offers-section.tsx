@@ -3,25 +3,25 @@ import Link from 'next/link';
 import { ViewTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { DoubleGreaterThanMark } from '@/components/ui/marks';
+import { ArrowIcon } from '@/components/ui/icons';
 import { Section } from '@/components/ui/section';
+import { SectionHeading } from '@/components/ui/section-heading';
 import { anchors } from '@/content/anchors';
-import { type OfferCard as OfferCardData, offerCards } from '@/content/offers';
+import { cooperation, type Offer, offers } from '@/content/offers';
 import { cn } from '@/lib/cn';
 import { photoTransitionName } from '@/lib/view-transition';
 
-function OfferCard({ offer }: { offer: OfferCardData }) {
+function OfferCard({ offer }: { offer: Offer }) {
   return (
     <li>
       <Link
         href={offer.href}
         className={cn(
-          'grid grid-cols-[min-content_1fr_min-content] items-center gap-3 rounded-full p-[5px] text-left md:grid-flow-col md:grid-cols-1 md:grid-rows-[min-content_min-content_min-content] md:content-between md:gap-6 md:px-4 md:py-6 md:text-center lg:max-w-[427px] xl:gap-10',
-          offer.tone === 'mint' && 'bg-brand-mint',
-          offer.tone === 'yellow' && 'bg-brand-yellow',
-          offer.tone === 'blue' && 'bg-brand-blue',
-          offer.tone === 'lilac' && 'bg-brand-lilac',
-          offer.lowered && 'md:translate-y-32'
+          'group/card flex h-full overflow-hidden rounded-card border border-line bg-surface-soft transition-[translate,border-color] duration-[220ms] ease-standard motion-reduce:transition-none sm:flex-col pointer-fine:hover:-translate-y-1',
+          offer.tone === 'yellow' && 'hover:border-brand-yellow',
+          offer.tone === 'mint' && 'hover:border-brand-mint',
+          offer.tone === 'blue' && 'hover:border-brand-blue',
+          offer.tone === 'lilac' && 'hover:border-brand-lilac'
         )}
       >
         <ViewTransition
@@ -29,36 +29,37 @@ function OfferCard({ offer }: { offer: OfferCardData }) {
           share="morph"
           default="none"
         >
-          <div className="relative mx-auto h-[70px] w-[70px] overflow-hidden rounded-full md:h-[170px] md:w-[170px]">
+          <div className="relative w-28 shrink-0 bg-surface-raised sm:aspect-[16/10] sm:w-auto">
             <Image
               src={offer.image}
               alt=""
-              className="pointer-events-none rounded-full object-cover object-center"
               fill
-              sizes="(min-width: 768px) 170px, 70px"
+              sizes="(min-width: 1280px) 280px, (min-width: 640px) 50vw, 112px"
+              className="object-cover"
             />
           </div>
         </ViewTransition>
-        <div className="gap-3 md:flex md:max-w-[200px] md:flex-col">
-          <h2
+        <div className="flex flex-1 flex-col gap-2 p-4 sm:gap-3 sm:p-5 lg:p-6">
+          <h3
             className={cn(
-              'font-poetsen-one text-base md:text-xl lg:text-2xl xl:text-3xl',
-              offer.tone === 'mint' && 'text-brand-mint-ink',
-              offer.tone === 'yellow' && 'text-brand-yellow-ink',
-              offer.tone === 'blue' && 'text-brand-blue-ink',
-              offer.tone === 'lilac' && 'text-brand-lilac-ink'
+              'font-display text-card lg:text-card-lg',
+              offer.tone === 'yellow' && 'text-brand-yellow',
+              offer.tone === 'mint' && 'text-brand-mint',
+              offer.tone === 'blue' && 'text-brand-blue',
+              offer.tone === 'lilac' && 'text-brand-lilac'
             )}
           >
             {offer.title}
-          </h2>
-          <p className="text-xs text-surface md:mx-auto md:max-w-[224px] md:text-sm lg:text-lg xl:text-xl">
-            {offer.text}
+          </h3>
+          <p className="self-start rounded-full bg-fg/8 px-3 py-1 text-small font-medium text-fg tabular-nums">
+            {offer.price}
           </p>
+          <p className="text-body text-fg-muted">{offer.summary}</p>
+          <span className="mt-auto inline-flex items-center gap-2 pt-1 text-small font-medium text-fg sm:pt-2 sm:text-body">
+            Sprawdź szczegóły
+            <ArrowIcon className="size-5 transition-transform duration-[220ms] ease-standard motion-reduce:transition-none pointer-fine:group-hover/card:translate-x-[3px]" />
+          </span>
         </div>
-        <DoubleGreaterThanMark
-          tone={offer.tone}
-          className="mr-3 text-[32px] md:mr-0 md:h-10 md:-translate-y-5 md:justify-self-center md:text-[50px] md:font-semibold xl:h-16 xl:-translate-y-8 xl:text-[64px]"
-        />
       </Link>
     </li>
   );
@@ -66,20 +67,41 @@ function OfferCard({ offer }: { offer: OfferCardData }) {
 
 export function OffersSection() {
   return (
-    <Section id={anchors.offers} className="flex flex-col gap-6 md:gap-12">
-      <ul className="grid gap-y-4 md:grid-cols-2 md:place-items-center md:gap-y-10 lg:grid-cols-4 lg:gap-x-4">
-        {offerCards.map(offer => (
-          <OfferCard key={offer.href} offer={offer} />
+    <Section id={anchors.offers} className="flex flex-col gap-8 lg:gap-10">
+      <SectionHeading title="Wybierz" subtitle="swoje zajęcia">
+        Od pierwszych kroków na desce po wyjazdy na skateparki w innych
+        miastach.
+      </SectionHeading>
+      <ul
+        data-reveal=""
+        data-reveal-group=""
+        className="grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4"
+      >
+        {offers.map(offer => (
+          <OfferCard key={offer.key} offer={offer} />
         ))}
       </ul>
-      <p className="m-auto max-w-[800px] text-center font-roboto text-xs text-white sm:text-base md:mt-32 xl:text-xl">
-        Spraw, aby Twoje wydarzenie było wyjątkowe! Zorganizuję zajęcia, pokazy
-        lub warsztaty skateboardingu. Skontaktuj się ze mną i porozmawiajmy o
-        współpracy B2B.
-      </p>
-      <Button href="/oferta/wspolpraca" tone="mint" className="m-auto" arrow>
-        Dowiedz się więcej
-      </Button>
+      <div
+        data-reveal=""
+        className="flex flex-col gap-5 rounded-card border border-line p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8"
+      >
+        <div className="flex flex-col gap-1">
+          <h3 className="font-display text-card text-fg">
+            {cooperation.title} dla organizacji
+          </h3>
+          <p className="max-w-prose text-body text-fg-muted">
+            {cooperation.summary}
+          </p>
+        </div>
+        <Button
+          href={cooperation.href}
+          variant="secondary"
+          arrow
+          className="shrink-0"
+        >
+          Dowiedz się więcej
+        </Button>
+      </div>
     </Section>
   );
 }

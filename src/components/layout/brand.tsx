@@ -7,7 +7,7 @@ export function Brand() {
   return (
     <Link
       href="/"
-      className="flex items-center text-white transition-colors hover:text-purple-400"
+      className="flex min-h-11 items-center gap-2.5 text-fg transition-colors duration-[120ms] hover:text-brand-yellow"
     >
       <Image
         src="/home/logo.webp"
@@ -16,7 +16,7 @@ export function Brand() {
         width={32}
         height={32}
       />
-      <span className="p-2 font-poetsen-one text-base">{site.name}</span>
+      <span className="font-display text-body-lg">{site.name}</span>
     </Link>
   );
 }

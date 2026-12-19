@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { SignupButton } from '@/components/forms/signup';
 import { CloseIcon, MenuIcon } from '@/components/ui/icons';
 
 import { Brand } from './brand';
@@ -9,7 +10,7 @@ import { DesktopMenu } from './desktop-menu';
 import { MobileMenu } from './mobile-menu';
 import { useCurrentPath } from './use-current-path';
 
-const DESKTOP_QUERY = '(min-width: 48rem)';
+const DESKTOP_QUERY = '(min-width: 64rem)';
 
 export function Navbar() {
   const pathname = useCurrentPath();
@@ -51,29 +52,30 @@ export function Navbar() {
     <header>
       <nav
         aria-label="Menu główne"
-        className="fixed z-40 flex w-full flex-col items-center justify-between border-b border-line bg-surface [view-transition-name:site-header]"
+        data-menu-open={open || undefined}
+        className="fixed inset-x-0 top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md [view-transition-name:site-header]"
       >
-        <div className="m-auto flex w-full max-w-[2000px] justify-between px-5 py-2">
+        <div className="mx-auto flex h-16 w-full max-w-page items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
           <Brand />
+          <DesktopMenu />
+          <div className="hidden lg:block">
+            <SignupButton size="sm">Zapisz dziecko</SignupButton>
+          </div>
           <button
             ref={toggle}
             type="button"
-            className="md:hidden"
+            className="-me-2.5 grid size-11 place-items-center rounded-full text-fg transition-colors duration-[120ms] hover:bg-fg/10 lg:hidden"
             aria-label={open ? 'Zamknij menu' : 'Otwórz menu'}
             aria-expanded={open}
             aria-controls={menuId}
             onClick={() => setOpen(current => !current)}
           >
-            <Icon
-              size={32}
-              className="text-white transition duration-1000 ease-in"
-            />
+            <Icon className="size-7" />
           </button>
-          <DesktopMenu />
         </div>
         <MobileMenu id={menuId} open={open} close={() => setOpen(false)} />
       </nav>
-      <div className="h-[56px]" />
+      <div className="h-16" />
     </header>
   );
 }

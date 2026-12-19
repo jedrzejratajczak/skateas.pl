@@ -135,21 +135,15 @@ export function HCaptcha({ onVerify, onExpire, error }: HCaptchaProps) {
   }, []);
 
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex flex-col items-start gap-2">
       <div ref={container} className="min-h-[76px]" />
       {error && (
-        <span
-          role="alert"
-          className="font-roboto text-xs text-red-400 lg:text-sm"
-        >
+        <span role="alert" className="text-small text-danger">
           {error}
         </span>
       )}
       {failed && (
-        <p
-          role="alert"
-          className="max-w-[303px] text-center font-roboto text-xs text-red-400 lg:text-sm"
-        >
+        <p role="alert" className="max-w-[303px] text-small text-danger">
           Nie udało się załadować zabezpieczenia formularza. Odśwież stronę albo
           zadzwoń:{' '}
           <a href={site.phone.href} className="underline">

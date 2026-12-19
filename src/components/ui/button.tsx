@@ -1,13 +1,22 @@
 import Link from 'next/link';
 import type { ElementType, ReactNode } from 'react';
+
 import { cn } from '@/lib/cn';
 import type { Tone } from '@/lib/tone';
 
+import { ArrowIcon } from './icons';
+
+type Variant = 'primary' | 'secondary' | 'tone';
+type Size = 'sm' | 'md' | 'lg';
+
 type CommonProps = {
   children: ReactNode;
-  tone: Tone;
-  className?: string;
+  variant?: Variant;
+  tone?: Tone;
+  size?: Size;
+  icon?: ReactNode;
   arrow?: boolean;
+  className?: string;
 };
 
 type LinkProps = CommonProps & { href: string };
@@ -16,7 +25,6 @@ type ActionProps = CommonProps & {
   href?: never;
   type?: 'button' | 'submit';
   onClick?: () => void;
-  inactive?: boolean;
   busy?: boolean;
 };
 
@@ -25,7 +33,15 @@ const isPage = (href: string) => href.startsWith('/') && !href.endsWith('.pdf');
 const isExternal = (href: string) => !(isPage(href) || href.startsWith('#'));
 
 export function Button(props: LinkProps | ActionProps) {
-  const { children, tone, className, arrow } = props;
+  const {
+    children,
+    variant = 'primary',
+    tone,
+    size = 'md',
+    icon,
+    arrow,
+    className
+  } = props;
   const isAction = props.href === undefined;
   const Element: ElementType = isAction
     ? 'button'
@@ -36,7 +52,7 @@ export function Button(props: LinkProps | ActionProps) {
     ? {
         type: props.type ?? 'button',
         onClick: props.onClick,
-        'aria-disabled': props.inactive || props.busy || undefined,
+        'aria-disabled': props.busy || undefined,
         'aria-busy': props.busy || undefined
       }
     : isExternal(props.href)
@@ -47,25 +63,33 @@ export function Button(props: LinkProps | ActionProps) {
     <Element
       {...elementProps}
       className={cn(
-        'rounded-[50px] border px-4 py-1 text-sm text-ink transition-colors md:text-lg xl:px-7 xl:py-2 xl:text-2xl',
-        tone === 'yellow' &&
-          'border-brand-yellow-strong bg-brand-yellow hover:border-brand-yellow-deep hover:bg-brand-yellow-strong',
-        tone === 'blue' &&
-          'border-brand-blue-strong bg-brand-blue hover:border-brand-blue-deep hover:bg-brand-blue-strong',
-        tone === 'mint' &&
-          'border-brand-mint-strong bg-brand-mint hover:border-brand-mint-deep hover:bg-brand-mint-strong',
-        tone === 'lilac' &&
-          'border-brand-lilac-strong bg-brand-lilac hover:border-brand-lilac-deep hover:bg-brand-lilac-strong hover:text-black',
-        isAction && 'aria-disabled:cursor-not-allowed aria-disabled:opacity-50',
+        'group/button inline-flex items-center justify-center gap-2 rounded-full border text-center font-medium transition-colors duration-[120ms] ease-standard select-none aria-busy:cursor-progress aria-busy:opacity-70',
+        size === 'sm' && 'min-h-11 px-5 text-small',
+        size === 'md' && 'min-h-12 px-6 text-body',
+        size === 'lg' && 'min-h-13 px-7 text-body lg:text-body-lg',
+        variant === 'primary' &&
+          'border-brand-yellow bg-brand-yellow text-ink hover:border-brand-yellow-strong hover:bg-brand-yellow-strong',
+        variant === 'secondary' &&
+          'border-fg/70 bg-transparent text-fg hover:border-fg hover:bg-fg/10',
+        variant === 'tone' &&
+          tone === 'yellow' &&
+          'border-brand-yellow bg-brand-yellow text-ink hover:bg-brand-yellow-strong',
+        variant === 'tone' &&
+          tone === 'mint' &&
+          'border-brand-mint bg-brand-mint text-ink hover:bg-brand-mint-strong',
+        variant === 'tone' &&
+          tone === 'blue' &&
+          'border-brand-blue bg-brand-blue text-ink hover:bg-brand-blue-strong',
+        variant === 'tone' &&
+          tone === 'lilac' &&
+          'border-brand-lilac bg-brand-lilac text-ink hover:bg-brand-lilac-strong',
         className
       )}
     >
+      {icon}
       {children}
       {arrow && (
-        <>
-          {' '}
-          <span aria-hidden="true">&gt;&gt;</span>
-        </>
+        <ArrowIcon className="size-5 shrink-0 transition-transform duration-[220ms] ease-standard motion-reduce:transition-none pointer-fine:group-hover/button:translate-x-[3px]" />
       )}
     </Element>
   );

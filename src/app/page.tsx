@@ -1,23 +1,23 @@
-import { AboutSchoolSection } from '@/components/home/about-school-section';
-import { AboutTeacherSection } from '@/components/home/about-teacher-section';
-import { CommentsSection } from '@/components/home/comments-section';
 import { FaqSection } from '@/components/home/faq-section';
-import { GalleryTeaser } from '@/components/home/gallery-teaser';
+import { GalleryStrip } from '@/components/home/gallery-strip';
+import { Hero } from '@/components/home/hero';
+import { InstructorSection } from '@/components/home/instructor-section';
 import { OffersSection } from '@/components/home/offers-section';
-import { WelcomeSection } from '@/components/home/welcome-section';
-import { ContactSection } from '@/components/sections/contact-section';
+import { ReviewsSection } from '@/components/home/reviews-section';
+import { StepsSection } from '@/components/home/steps-section';
+import { FinalCta } from '@/components/sections/final-cta';
 
 export default function HomePage() {
   return (
     <>
-      <WelcomeSection />
-      <AboutSchoolSection />
+      <Hero />
       <OffersSection />
-      <AboutTeacherSection />
-      <CommentsSection />
+      <StepsSection />
+      <InstructorSection />
+      <ReviewsSection />
       <FaqSection />
-      <ContactSection />
-      <GalleryTeaser />
+      <GalleryStrip />
+      <FinalCta />
     </>
   );
 }

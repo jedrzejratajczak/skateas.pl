@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
 import { Footer } from '@/components/layout/footer';
-import { site } from '@/content/site';
+import { documents } from '@/content/documents';
+import { offerLinks } from '@/content/navigation';
 
 import { render } from '../../support/render';
 
@@ -10,18 +11,19 @@ describe('Footer', () => {
   const html = render(<Footer />);
 
   it('opens every document in a new tab', () => {
-    for (const path of [
-      site.documents.privacyPolicy,
-      site.documents.rules,
-      site.documents.participationConsent,
-      site.documents.tripConsent
-    ]) {
+    for (const document of documents) {
       assert.ok(
         html.includes(
-          `href="${path}" target="_blank" rel="noreferrer noopener"`
+          `href="${document.href}" target="_blank" rel="noreferrer noopener"`
         ),
-        path
+        document.href
       );
+    }
+  });
+
+  it('links every offer page and the documents page', () => {
+    for (const href of [...offerLinks.map(link => link.href), '/dokumenty']) {
+      assert.ok(html.includes(`href="${href}"`), href);
     }
   });
 
@@ -31,6 +33,6 @@ describe('Footer', () => {
   });
 
   it('shows the current year', () => {
-    assert.match(html, new RegExp(`>${new Date().getFullYear()} © Copyright `));
+    assert.match(html, new RegExp(`${new Date().getFullYear()}`));
   });
 });

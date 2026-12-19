@@ -1,9 +1,9 @@
 import { ContactSection } from '@/components/sections/contact-section';
-import { NextSectionLink } from '@/components/ui/next-section-link';
-import { PhoneReveal } from '@/components/ui/phone-reveal';
-import { Section } from '@/components/ui/section';
-import { Title } from '@/components/ui/title';
-import { anchors } from '@/content/anchors';
+import { ItemCards } from '@/components/sections/lesson-sections';
+import { OfferHero } from '@/components/sections/offer-hero';
+import { Button } from '@/components/ui/button';
+import { WhatsAppButton } from '@/components/ui/contact-actions';
+import { cooperationPage as page } from '@/content/events';
 import { pageMetadata } from '@/lib/metadata';
 
 export const metadata = pageMetadata({
@@ -17,26 +17,35 @@ export const metadata = pageMetadata({
 export default function CooperationPage() {
   return (
     <>
-      <Section className="flex flex-col gap-10 text-center font-roboto text-xs text-white sm:text-base xl:text-xl">
-        <Title
-          level="h1"
-          title="Współpraca"
-          titleClassName="text-brand-yellow"
-        />
-        <p>
-          Jestem otwarty na stałą współpracę w okresie wakacyjnym z miastami,
-          fundacjami, stowarzyszeniami i innymi organizacjami. Wspólnie możemy
-          zorganizować warsztaty, zajęcia oraz eventy skateboardowe, które będą
-          doskonałą okazją do promowania aktywności fizycznej i rozwijania pasji
-          wśród dzieci i młodzieży. Jeśli szukasz partnera do realizacji
-          kreatywnych projektów i inicjatyw sportowych, zapraszam do współpracy!
-        </p>
-        <p>Skontaktuj się ze mną przez WhatsApp:</p>
-        <PhoneReveal />
-        <p>lub przez formularz kontaktowy</p>
-        <NextSectionLink target={anchors.contact} />
-      </Section>
-      <ContactSection />
+      <OfferHero
+        title={page.title}
+        subtitle={page.subtitle}
+        tone="mint"
+        lead={page.lead}
+        image={{
+          src: '/home/gallery/gallery11.webp',
+          alt: 'Dzieci oglądają pokaz jazdy na deskorolce'
+        }}
+        actions={
+          <>
+            <Button href="#kontakt" size="lg" arrow>
+              Porozmawiajmy
+            </Button>
+            <WhatsAppButton size="lg" />
+          </>
+        }
+      />
+      <ItemCards
+        title="Co możemy"
+        subtitle="zrobić razem"
+        tone="mint"
+        items={page.formats}
+      />
+      <ContactSection
+        title="Porozmawiajmy"
+        subtitle="o współpracy"
+        placeholder="Organizacja, termin i rodzaj wydarzenia"
+      />
     </>
   );
 }

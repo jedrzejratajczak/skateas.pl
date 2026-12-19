@@ -1,13 +1,22 @@
+import { locations } from '@/content/locations';
 import { site } from '@/content/site';
+
+const offer = (name: string, price: string, url: string) => ({
+  '@type': 'Offer',
+  price,
+  priceCurrency: 'PLN',
+  url: `${site.url}${url}`,
+  itemOffered: { '@type': 'Service', name }
+});
 
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'SportsActivityLocation',
   name: site.name,
-  description: 'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu',
+  description: 'Zajęcia z deskorolki dla dzieci we Wrocławiu',
   url: site.url,
   logo: `${site.url}/home/logo.webp`,
-  image: `${site.url}/home/skate.webp`,
+  image: `${site.url}/home/gallery/gallery13.webp`,
   email: site.email,
   address: {
     '@type': 'PostalAddress',
@@ -15,7 +24,19 @@ const organization = {
     addressRegion: 'dolnośląskie',
     addressCountry: 'PL'
   },
-  areaServed: 'Wrocław',
+  areaServed: ['Wrocław', ...locations.map(location => location.name)],
+  makesOffer: [
+    offer(
+      'Zajęcia grupowe z deskorolki, miesięcznie',
+      '300',
+      '/oferta/grupowe'
+    ),
+    offer(
+      'Zajęcia indywidualne z deskorolki, 60 minut',
+      '120',
+      '/oferta/indywidualne'
+    )
+  ],
   sameAs: [site.socials.facebook, site.socials.instagram]
 };
 

@@ -1,22 +1,19 @@
 import '@/styles/globals.css';
 
 import type { Metadata, Viewport } from 'next';
-import { Inter, Poetsen_One, Roboto } from 'next/font/google';
+import { Poetsen_One, Roboto } from 'next/font/google';
 import type { ReactNode } from 'react';
 
+import { SignupProvider } from '@/components/forms/signup';
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
 import { PageTransition } from '@/components/layout/page-transition';
+import { StickyCta } from '@/components/layout/sticky-cta';
 import { StructuredData } from '@/components/layout/structured-data';
+import { RevealObserver } from '@/components/ui/reveal-observer';
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
 import { baseOpenGraph } from '@/lib/metadata';
-
-const inter = Inter({
-  subsets: ['latin', 'latin-ext'],
-  display: 'swap',
-  variable: '--font-inter-face'
-});
 
 const roboto = Roboto({
   subsets: ['latin', 'latin-ext'],
@@ -32,7 +29,7 @@ const poetsenOne = Poetsen_One({
 });
 
 const description =
-  'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu. Zajęcia z deskorolki, nauka jazdy na deskorolce, aktywność na świeżym powietrzu. Zapisz dziecko na zajęcia!';
+  'Zajęcia z deskorolki dla dzieci we Wrocławiu z licencjonowanym instruktorem PSF. Grupy 300 zł miesięcznie, lekcje indywidualne 120 zł. Sprzęt na zajęciach w cenie. Zapisz dziecko!';
 
 export const viewport: Viewport = {
   themeColor: '#171717'
@@ -48,8 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     ...baseOpenGraph,
     title: 'Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
-    description:
-      'Profesjonalna szkoła deskorolki dla dzieci we Wrocławiu. Zapisz dziecko na zajęcia z deskorolki!',
+    description,
     url: '/'
   },
   icons: {
@@ -144,25 +140,28 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       lang="pl"
       data-scroll-behavior="smooth"
       className={cn(
-        inter.variable,
         poetsenOne.variable,
         roboto.variable,
-        'has-[dialog[open]]:overflow-hidden motion-safe:scroll-smooth'
+        'scroll-pt-20 has-[[data-menu-open]]:overflow-hidden has-[dialog[open]]:overflow-hidden motion-safe:scroll-smooth'
       )}
     >
-      <body className="bg-surface font-inter">
+      <body className="bg-surface font-sans text-fg antialiased">
         <StructuredData />
         <a
           href="#tresc"
-          className="sr-only z-50 rounded-full bg-brand-yellow px-4 py-2 text-ink focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+          className="sr-only z-50 rounded-full bg-brand-yellow px-5 py-3 font-medium text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Przejdź do treści
         </a>
-        <Navbar />
-        <main id="tresc">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
+        <SignupProvider>
+          <Navbar />
+          <main id="tresc">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <Footer />
+          <StickyCta />
+        </SignupProvider>
+        <RevealObserver />
       </body>
     </html>
   );
