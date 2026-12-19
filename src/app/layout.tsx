@@ -142,11 +142,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="pl"
+      data-scroll-behavior="smooth"
       className={cn(
         inter.variable,
         poetsenOne.variable,
         roboto.variable,
-        'has-[dialog[open]]:overflow-hidden'
+        'has-[dialog[open]]:overflow-hidden motion-safe:scroll-smooth'
       )}
     >
       <body className="bg-surface font-inter">
