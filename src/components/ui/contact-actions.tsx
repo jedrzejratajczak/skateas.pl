@@ -24,7 +24,14 @@ export function WhatsAppButton({
     <Button
       variant={variant}
       size={size}
-      icon={<WhatsAppIcon className="size-5 shrink-0 text-whatsapp" />}
+      icon={
+        <WhatsAppIcon
+          className={cn(
+            'size-5 shrink-0',
+            variant === 'primary' ? 'text-ink' : 'text-whatsapp'
+          )}
+        />
+      }
       onClick={() => {
         window.open(whatsappUrl(site.phone.href), '_blank', 'noopener');
       }}

@@ -97,6 +97,7 @@
   }
 
   html {
+    color-scheme: dark;
     background-color: var(--color-surface);
     color: var(--color-fg);
     -webkit-tap-highlight-color: transparent;

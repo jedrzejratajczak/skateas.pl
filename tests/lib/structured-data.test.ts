@@ -55,25 +55,43 @@ describe('faqPage', () => {
 });
 
 describe('service', () => {
-  it('prices the service in złoty with its unit', () => {
+  it('lists every price in złoty with its unit', () => {
     const data = service({
       name: 'Zajęcia',
       description: 'Opis',
-      path: '/oferta/grupowe',
-      price: '300',
-      unitText: 'miesięcznie'
+      path: '/oferta/indywidualne',
+      prices: [
+        { price: '120', unitText: 'za lekcję' },
+        { price: '100', unitText: 'od osoby' }
+      ]
     });
-    assert.equal(data.offers?.price, '300');
-    assert.equal(data.offers?.priceCurrency, 'PLN');
-    assert.equal(data.offers?.priceSpecification?.unitText, 'miesięcznie');
+    assert.deepEqual(
+      data.offers?.map(offer => [
+        offer.price,
+        offer.priceCurrency,
+        offer.priceSpecification.unitText
+      ]),
+      [
+        ['120', 'PLN', 'za lekcję'],
+        ['100', 'PLN', 'od osoby']
+      ]
+    );
   });
 
-  it('leaves the offer out when there is no fixed price', () => {
+  it('leaves the offers out when there is no fixed price', () => {
     const data = service({
       name: 'Warsztaty',
       description: 'Opis',
       path: '/oferta/warsztaty'
     });
     assert.equal('offers' in data, false);
+  });
+
+  it('serves Wrocław and Rawicz', () => {
+    const data = service({ name: 'A', description: 'B', path: '/x' });
+    assert.deepEqual(
+      data.areaServed.map(area => area.name),
+      ['Wrocław', 'Rawicz']
+    );
   });
 });

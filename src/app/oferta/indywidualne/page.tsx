@@ -35,8 +35,13 @@ export default function IndividualLessonsPage() {
           description:
             'Lekcje jeden na jeden albo w 2-3 osoby z programem dopasowanym do umiejętności.',
           path: '/oferta/indywidualne',
-          price: '120',
-          unitText: 'za lekcję 60 minut'
+          prices: [
+            { price: '120', unitText: 'za lekcję 60 minut' },
+            {
+              price: '100',
+              unitText: 'od osoby za lekcję 60 minut w 2-3 osoby'
+            }
+          ]
         })}
       />
       <OfferHero
@@ -75,7 +80,8 @@ export default function IndividualLessonsPage() {
         signupLabel={page.signupLabel}
         related={[
           { href: '/oferta/grupowe', label: 'Wolisz zajęcia w grupie?' },
-          { href: '/oferta/cennik', label: 'Zobacz cennik' }
+          { href: '/oferta/cennik', label: 'Zobacz cennik' },
+          { href: '/kontakt', label: 'Masz pytanie? Napisz' }
         ]}
       />
     </>

@@ -52,11 +52,8 @@ export function useSignup() {
 export function SignupProvider({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<LessonKind>('group');
-  const close = useCallback(() => setOpen(false), []);
   const openSignup = useCallback((next?: LessonKind) => {
-    if (next) {
-      setKind(next);
-    }
+    setKind(next ?? 'group');
     setOpen(true);
   }, []);
   const {
@@ -68,8 +65,13 @@ export function SignupProvider({ children }: { children: ReactNode }) {
     onExpire,
     onSubmit,
     onChange,
-    dismiss
-  } = useFormSubmission('lesson', { onSent: close });
+    dismiss,
+    reset
+  } = useFormSubmission('lesson', { onSent: () => setOpen(false) });
+  const close = () => {
+    setOpen(false);
+    reset();
+  };
   const value = useMemo(() => ({ open, openSignup }), [open, openSignup]);
 
   return (

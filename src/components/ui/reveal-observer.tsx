@@ -38,6 +38,7 @@ function Observer() {
       }
       if (pending.size === 0) {
         window.removeEventListener('scroll', schedule);
+        window.removeEventListener('resize', schedule);
       }
     };
     const schedule = () => {

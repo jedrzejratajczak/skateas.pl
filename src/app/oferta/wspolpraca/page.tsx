@@ -5,6 +5,7 @@ import { OfferHero } from '@/components/sections/offer-hero';
 import { Button } from '@/components/ui/button';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { cooperationPage as page } from '@/content/events';
+import { cooperationPhoto } from '@/content/images';
 import { pageMetadata } from '@/lib/metadata';
 import { breadcrumbs } from '@/lib/structured-data';
 
@@ -23,12 +24,9 @@ export default function CooperationPage() {
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}
-        tone="mint"
+        tone="lilac"
         lead={page.lead}
-        image={{
-          src: '/home/gallery/gallery11.webp',
-          alt: 'Dzieci oglądają pokaz jazdy na deskorolce'
-        }}
+        image={cooperationPhoto}
         actions={
           <>
             <Button href="#kontakt" size="lg" arrow>
@@ -41,7 +39,7 @@ export default function CooperationPage() {
       <ItemCards
         title="Co możemy"
         subtitle="zrobić razem"
-        tone="mint"
+        tone="lilac"
         items={page.formats}
       />
       <ContactSection

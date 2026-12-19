@@ -69,13 +69,18 @@ export function Gallery({ photos }: { photos: Picture[] }) {
         step(distance < 0 ? 1 : -1);
       }
     };
+    const onPointerCancel = () => {
+      swipeStart = null;
+    };
     window.addEventListener('keydown', onKeyDown);
     element.addEventListener('pointerdown', onPointerDown);
     element.addEventListener('pointerup', onPointerUp);
+    element.addEventListener('pointercancel', onPointerCancel);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       element.removeEventListener('pointerdown', onPointerDown);
       element.removeEventListener('pointerup', onPointerUp);
+      element.removeEventListener('pointercancel', onPointerCancel);
     };
   }, [isOpen, count]);
 

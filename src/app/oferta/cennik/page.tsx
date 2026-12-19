@@ -42,7 +42,7 @@ function PriceCard({ card }: { card: PricingCard }) {
       <dl className="flex flex-col gap-4">
         {card.pricePoints.map(point => (
           <div key={point.description} className="flex flex-col">
-            <dt className="text-price font-medium text-fg tabular-nums lg:text-price-lg">
+            <dt className="text-price font-bold text-fg tabular-nums lg:text-price-lg">
               {point.price}
             </dt>
             <dd className="text-small text-fg-subtle">{point.description}</dd>

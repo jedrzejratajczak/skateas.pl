@@ -51,7 +51,7 @@ export function Button(props: LinkProps | ActionProps) {
   const elementProps = isAction
     ? {
         type: props.type ?? 'button',
-        onClick: props.onClick,
+        onClick: props.busy ? undefined : props.onClick,
         'aria-disabled': props.busy || undefined,
         'aria-busy': props.busy || undefined
       }
@@ -63,7 +63,7 @@ export function Button(props: LinkProps | ActionProps) {
     <Element
       {...elementProps}
       className={cn(
-        'group/button inline-flex items-center justify-center gap-2 rounded-full border text-center font-medium transition-colors duration-[120ms] ease-standard select-none aria-busy:cursor-progress aria-busy:opacity-70',
+        'group/button inline-flex items-center justify-center gap-2 rounded-full border text-center font-medium transition-[color,background-color,border-color,scale] duration-[120ms] ease-standard select-none aria-busy:cursor-progress aria-busy:opacity-70 motion-safe:active:scale-[0.98]',
         size === 'sm' && 'min-h-11 px-5 text-small',
         size === 'md' && 'min-h-12 px-6 text-body',
         size === 'lg' && 'min-h-13 px-7 text-body lg:text-body-lg',

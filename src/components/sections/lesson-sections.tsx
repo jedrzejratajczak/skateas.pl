@@ -121,7 +121,10 @@ export function LocationsSection() {
               </span>
               <span className="flex flex-col">
                 <span className="font-medium text-fg">{location.name}</span>
-                <span className="text-small text-fg-subtle group-hover/location:text-brand-blue">
+                <span className="text-small text-fg-subtle">
+                  {location.area}
+                </span>
+                <span className="text-small text-brand-blue group-hover/location:underline">
                   Otwórz w Mapach Google
                 </span>
               </span>
@@ -151,7 +154,7 @@ export function TermsSection({
       <div
         data-sticky-hide=""
         data-reveal=""
-        className="flex flex-col gap-6 rounded-card border border-line bg-surface-soft p-7 sm:p-10 lg:p-12"
+        className="flex flex-col gap-6 rounded-card border border-line bg-surface-soft p-5 sm:p-10 lg:p-12"
       >
         <SectionHeading title={title} subtitle="i zapisy" reveal={false}>
           {text}

@@ -9,6 +9,7 @@ import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { anchors } from '@/content/anchors';
 import { site, socialLinks } from '@/content/site';
+import type { Tone } from '@/lib/tone';
 
 type ContactSectionProps = {
   level?: 'h1' | 'h2';
@@ -16,6 +17,7 @@ type ContactSectionProps = {
   subtitle?: string;
   intro?: string;
   placeholder?: string;
+  tone?: Tone;
 };
 
 export function ContactSection({
@@ -23,7 +25,8 @@ export function ContactSection({
   title = 'Napisz',
   subtitle = 'do nas',
   intro = 'Najszybciej odpowiadamy na WhatsApp. Możesz też zadzwonić, napisać maila albo wysłać wiadomość przez formularz.',
-  placeholder
+  placeholder,
+  tone = 'lilac'
 }: ContactSectionProps) {
   return (
     <Section
@@ -36,7 +39,7 @@ export function ContactSection({
           size={level === 'h1' ? 'hero' : 'title'}
           title={title}
           subtitle={subtitle}
-          tone="lilac"
+          tone={tone}
           reveal={level === 'h2'}
         >
           {intro}

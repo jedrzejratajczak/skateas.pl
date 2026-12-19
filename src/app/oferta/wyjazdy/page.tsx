@@ -79,6 +79,7 @@ export default function TripsPage() {
       <ContactSection
         title="Zapytaj"
         subtitle="o wyjazd"
+        tone="blue"
         placeholder="Który wyjazd Cię interesuje?"
       />
     </>

@@ -17,14 +17,14 @@ function FooterLink({ href, children }: { href: string; children: ReactNode }) {
           href={href}
           target="_blank"
           rel="noreferrer noopener"
-          className="inline-flex min-h-9 items-center text-small text-fg-muted transition-colors duration-[120ms] hover:text-brand-yellow"
+          className="inline-flex min-h-11 items-center text-small text-fg-muted transition-colors duration-[120ms] hover:text-brand-yellow lg:min-h-9"
         >
           {children}
         </a>
       ) : (
         <Link
           href={href}
-          className="inline-flex min-h-9 items-center text-small text-fg-muted transition-colors duration-[120ms] hover:text-brand-yellow"
+          className="inline-flex min-h-11 items-center text-small text-fg-muted transition-colors duration-[120ms] hover:text-brand-yellow lg:min-h-9"
         >
           {children}
         </Link>
@@ -60,7 +60,7 @@ export function Footer() {
             <span className="font-display text-card text-fg">{site.name}</span>
           </Link>
           <p className="max-w-xs text-small text-fg-subtle">
-            Zajęcia z deskorolki dla dzieci we Wrocławiu. Jeździj z nami!
+            Szkoła deskorolki dla dzieci we Wrocławiu. Jeździj z nami!
           </p>
           <ul className="-ms-2.5 flex gap-1">
             {socialLinks.map(link => {

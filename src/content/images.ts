@@ -113,4 +113,11 @@ export const galleryPhotos: Picture[] = [
   )
 ];
 
+export const cooperationPhoto = picture(
+  '/home/gallery/gallery11.webp',
+  2048,
+  1536,
+  'Dzieci oglądają pokaz jazdy na deskorolce'
+);
+
 export const galleryStrip = galleryPhotos.slice(0, 4);

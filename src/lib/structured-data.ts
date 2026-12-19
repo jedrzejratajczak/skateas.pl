@@ -28,6 +28,7 @@ export function siteGraph() {
         logo: absolute('/home/logo.webp'),
         image: absolute('/og/home.jpg'),
         email: site.email,
+        priceRange: '100-300 zł',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Wrocław',
@@ -76,20 +77,20 @@ export function faqPage(questions: { title: string; answer: string }[]) {
   };
 }
 
+type ServicePrice = { price: string; unitText: string };
+
 type ServiceInput = {
   name: string;
   description: string;
   path: string;
-  price?: string;
-  unitText?: string;
+  prices?: ServicePrice[];
 };
 
 export function service({
   name,
   description,
   path,
-  price,
-  unitText
+  prices = []
 }: ServiceInput) {
   return {
     '@context': 'https://schema.org',
@@ -99,22 +100,23 @@ export function service({
     serviceType: 'Nauka jazdy na deskorolce',
     url: absolute(path),
     provider: { '@id': ORGANIZATION_ID },
-    areaServed: { '@type': 'City', name: 'Wrocław' },
-    ...(price && {
-      offers: {
+    areaServed: [
+      { '@type': 'City', name: 'Wrocław' },
+      { '@type': 'City', name: 'Rawicz' }
+    ],
+    ...(prices.length > 0 && {
+      offers: prices.map(({ price, unitText }) => ({
         '@type': 'Offer',
         price,
         priceCurrency: 'PLN',
         url: absolute(path),
-        ...(unitText && {
-          priceSpecification: {
-            '@type': 'UnitPriceSpecification',
-            price,
-            priceCurrency: 'PLN',
-            unitText
-          }
-        })
-      }
+        priceSpecification: {
+          '@type': 'UnitPriceSpecification',
+          price,
+          priceCurrency: 'PLN',
+          unitText
+        }
+      }))
     })
   };
 }

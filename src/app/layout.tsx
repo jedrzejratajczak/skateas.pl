@@ -54,8 +54,7 @@ export const metadata: Metadata = {
       {
         rel: 'icon',
         type: 'image/x-icon',
-        url: '/favicon_blue/favicon.ico',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/favicon.ico'
       },
       {
         rel: 'icon',
@@ -66,8 +65,7 @@ export const metadata: Metadata = {
       {
         rel: 'apple-touch-icon',
         type: 'image/png',
-        url: '/favicon_blue/apple-touch-icon.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/apple-touch-icon.png'
       },
       {
         rel: 'apple-touch-icon',
@@ -79,8 +77,7 @@ export const metadata: Metadata = {
         rel: 'icon',
         type: 'image/png',
         sizes: '192x192',
-        url: '/favicon_blue/android-chrome-192x192.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/android-chrome-192x192.png'
       },
       {
         rel: 'icon',
@@ -93,8 +90,7 @@ export const metadata: Metadata = {
         rel: 'icon',
         type: 'image/png',
         sizes: '512x512',
-        url: '/favicon_blue/android-chrome-512x512.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/android-chrome-512x512.png'
       },
       {
         rel: 'icon',
@@ -107,8 +103,7 @@ export const metadata: Metadata = {
         rel: 'icon',
         type: 'image/png',
         sizes: '32x32',
-        url: '/favicon_blue/favicon-32x32.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/favicon-32x32.png'
       },
       {
         rel: 'icon',
@@ -121,8 +116,7 @@ export const metadata: Metadata = {
         rel: 'icon',
         type: 'image/png',
         sizes: '16x16',
-        url: '/favicon_blue/favicon-16x16.png',
-        media: '(prefers-color-scheme: light)'
+        url: '/favicon_blue/favicon-16x16.png'
       },
       {
         rel: 'icon',

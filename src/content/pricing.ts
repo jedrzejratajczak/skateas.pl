@@ -26,7 +26,7 @@ export const pricingCards: PricingCard[] = [
     features: [
       'Nauka w grupie rówieśników',
       'Regularne terminy',
-      'Podział na grupy wiekowe',
+      'Grupy dopasowane do poziomu',
       'Rozwój umiejętności społecznych'
     ],
     action: {

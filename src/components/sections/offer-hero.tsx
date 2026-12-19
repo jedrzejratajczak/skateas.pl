@@ -43,7 +43,7 @@ export function OfferHero({
         </p>
         {price && (
           <p className="flex flex-col gap-1">
-            <span className="text-price font-medium text-fg tabular-nums lg:text-price-lg">
+            <span className="text-price font-bold text-fg tabular-nums lg:text-price-lg">
               {price}
             </span>
             {priceNote && (
@@ -60,7 +60,7 @@ export function OfferHero({
         share="morph"
         default="none"
       >
-        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface-raised lg:aspect-[4/5]">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-card bg-surface-raised lg:aspect-square">
           <Image
             src={image.src}
             alt={image.alt}

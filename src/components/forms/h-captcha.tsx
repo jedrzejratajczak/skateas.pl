@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 
-import { site } from '@/content/site';
+import { PhoneReveal } from '@/components/ui/contact-actions';
 import { HCAPTCHA_SITE_KEY } from '@/lib/captcha';
+import { cn } from '@/lib/cn';
 
 const READY_CALLBACK = 'onHCaptchaReady';
 const SCRIPT_URL = `https://js.hcaptcha.com/1/api.js?render=explicit&hl=pl&onload=${READY_CALLBACK}`;
@@ -136,20 +137,20 @@ export function HCaptcha({ onVerify, onExpire, error }: HCaptchaProps) {
 
   return (
     <div className="flex flex-col items-start gap-2">
-      <div ref={container} className="min-h-[76px]" />
+      <div ref={container} className={cn(!failed && 'min-h-[76px]')} />
       {error && (
         <span role="alert" className="text-small text-danger">
           {error}
         </span>
       )}
       {failed && (
-        <p role="alert" className="max-w-[303px] text-small text-danger">
-          Nie udało się załadować zabezpieczenia formularza. Odśwież stronę albo
-          zadzwoń:{' '}
-          <a href={site.phone.href} className="underline">
-            {site.phone.label}
-          </a>
-        </p>
+        <div className="flex flex-col items-start gap-1">
+          <p role="alert" className="max-w-sm text-small text-danger">
+            Nie udało się załadować zabezpieczenia formularza. Odśwież stronę
+            albo skontaktuj się z nami bezpośrednio:
+          </p>
+          <PhoneReveal />
+        </div>
       )}
     </div>
   );

@@ -33,8 +33,7 @@ export default function GroupLessonsPage() {
           description:
             'Regularne zajęcia z jazdy na deskorolce w grupach dopasowanych do poziomu.',
           path: '/oferta/grupowe',
-          price: '300',
-          unitText: 'miesięcznie'
+          prices: [{ price: '300', unitText: 'miesięcznie' }]
         })}
       />
       <OfferHero
@@ -78,7 +77,8 @@ export default function GroupLessonsPage() {
             href: '/oferta/indywidualne',
             label: 'Wolisz lekcje indywidualne?'
           },
-          { href: '/oferta/cennik', label: 'Zobacz cennik' }
+          { href: '/oferta/cennik', label: 'Zobacz cennik' },
+          { href: '/kontakt', label: 'Masz pytanie? Napisz' }
         ]}
       />
     </>

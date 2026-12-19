@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 
-import { galleryPhotos, heroPhoto } from '@/content/images';
-import { offers } from '@/content/offers';
+import { cooperationPhoto, galleryPhotos, heroPhoto } from '@/content/images';
+import { cooperation, offers } from '@/content/offers';
 import { routes } from '@/content/routes';
 import { site } from '@/content/site';
 
@@ -15,6 +15,9 @@ const imagesFor = (path: string) => {
   }
   if (path === '/galeria') {
     return galleryPhotos.map(photo => photo.src);
+  }
+  if (path === cooperation.href) {
+    return [cooperationPhoto.src];
   }
   const offer = offers.find(item => item.href === path);
   return offer ? [offer.image] : [];
