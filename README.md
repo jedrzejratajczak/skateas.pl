@@ -13,11 +13,11 @@ pnpm dev
 
 | Polecenie | Co robi |
 |---|---|
-| `pnpm lint` | Biome (lint i format) oraz `tsc` |
+| `pnpm lint` | Biome (lint i format), typy tras Next (`next typegen`) i `tsc` |
 | `pnpm format` | poprawki Biome |
-| `pnpm test` | testy `node:test` z katalogu `tests/` |
+| `pnpm test` | testy `node:test` z katalogu `tests/`; testy z `tests/build/` sprawdzają `out/` i bez buildu są pomijane |
 | `pnpm build` | statyczny eksport do `out/` |
-| `pnpm check` | wszystko powyżej po kolei |
+| `pnpm check` | lint, build i testy po kolei |
 
 ## Struktura
 
@@ -27,7 +27,7 @@ src/
   components/
     layout/     menu i stopka
     ui/         klocki wielokrotnego użytku (przycisk, sekcja, tytuł, dialog, karuzela...)
-    forms/      pola, hCaptcha, formularz kontaktowy, zapisy na zajęcia i obóz
+    forms/      pola, hCaptcha, formularz kontaktowy, zapisy na zajęcia
     sections/   sekcje wspólne dla wielu stron
     home/       sekcje strony głównej
   content/      treści i dane (nawigacja, cennik, FAQ, zdjęcia, lokalizacje...)
@@ -41,6 +41,6 @@ Treści zmienia się w `src/content/`. Schematy formularzy w `src/lib/forms/sche
 
 ## Produkcja
 
-- Netlify buduje `pnpm build` i publikuje `out/` (`netlify.toml`), obrazki skaluje Netlify Image CDN.
+- Netlify uruchamia `pnpm check` i publikuje `out/`; nagłówki bezpieczeństwa, cache i przekierowania są w `netlify.toml`, obrazki skaluje Netlify Image CDN.
 - Funkcja `/api/emails` potrzebuje zmiennych `HCAPTCHA_SECRET` i `RESEND_API_KEY`.
-- Zależności instaluje pnpm z politykami supply chain (`pnpm-workspace.yaml`): wydania starsze niż 7 dni, bez skryptów instalacyjnych, kontrola atestacji.
+- Zależności instaluje pnpm z politykami supply chain (`pnpm-workspace.yaml`): tylko wydania starsze niż 7 dni (wyjątki w `minimumReleaseAgeExclude`), bez skryptów instalacyjnych, kontrola atestacji.
