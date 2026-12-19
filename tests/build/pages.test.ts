@@ -58,6 +58,37 @@ describe('built pages', { skip }, () => {
         assert.doesNotMatch(html, phonePattern);
       });
 
+      it('has a search-friendly title and description', () => {
+        const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';
+        const description =
+          html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
+        assert.ok(title.length >= 20 && title.length <= 75, title);
+        assert.ok(
+          description.length >= 70 && description.length <= 165,
+          `${description.length}: ${description}`
+        );
+      });
+
+      it('shares with a large preview image', () => {
+        assert.match(meta(html, 'og:image') ?? '', /\/og\/[a-z]+\.jpg$/);
+        assert.match(
+          html,
+          /<meta name="twitter:card" content="summary_large_image"/
+        );
+      });
+
+      it('ships valid structured data', () => {
+        const blocks = [
+          ...html.matchAll(
+            /<script type="application\/ld\+json">(.*?)<\/script>/g
+          )
+        ].map(match => JSON.parse(match[1] ?? ''));
+        assert.ok(blocks.length >= 1);
+        if (route.path !== '/') {
+          assert.ok(blocks.some(block => block['@type'] === 'BreadcrumbList'));
+        }
+      });
+
       it('loads no third-party script up front', () => {
         assert.ok(!html.includes('hcaptcha.com/1/api.js'));
         assert.ok(!html.includes('fonts.googleapis.com'));

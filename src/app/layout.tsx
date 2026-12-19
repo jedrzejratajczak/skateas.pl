@@ -29,7 +29,7 @@ const poetsenOne = Poetsen_One({
 });
 
 const description =
-  'Zajęcia z deskorolki dla dzieci we Wrocławiu z licencjonowanym instruktorem PSF. Grupy 300 zł miesięcznie, lekcje indywidualne 120 zł. Sprzęt na zajęciach w cenie. Zapisz dziecko!';
+  'Zajęcia z deskorolki dla dzieci we Wrocławiu z licencjonowanym instruktorem PSF. Grupy 300 zł miesięcznie, lekcje 120 zł. Sprzęt w cenie. Zapisz dziecko!';
 
 export const viewport: Viewport = {
   themeColor: '#171717'
@@ -37,14 +37,15 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: 'Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
+  title:
+    'Zajęcia z deskorolki dla dzieci we Wrocławiu | Akademia Skateboardingu',
   description,
-  keywords:
-    'zajęcia z deskorolki dla dzieci Wrocław, szkoła deskorolki dla dzieci, nauka jazdy na deskorolce dla dzieci, aktywność na świeżym powietrzu, skateboard Wrocław',
   alternates: { canonical: '/' },
+  twitter: { card: 'summary_large_image' },
   openGraph: {
     ...baseOpenGraph,
-    title: 'Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
+    title:
+      'Zajęcia z deskorolki dla dzieci we Wrocławiu | Akademia Skateboardingu',
     description,
     url: '/'
   },

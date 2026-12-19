@@ -68,9 +68,9 @@ function OfferCard({ offer }: { offer: Offer }) {
 export function OffersSection() {
   return (
     <Section id={anchors.offers} className="flex flex-col gap-8 lg:gap-10">
-      <SectionHeading title="Wybierz" subtitle="swoje zajęcia">
-        Od pierwszych kroków na desce po wyjazdy na skateparki w innych
-        miastach.
+      <SectionHeading title="Nauka jazdy" subtitle="na deskorolce">
+        Zajęcia prowadzimy we Wrocławiu na skateparkach Biskupin i Sołtysowice
+        oraz w Rawiczu. Wybierz formę, która pasuje do Twojego dziecka.
       </SectionHeading>
       <ul
         data-reveal=""

@@ -1,4 +1,5 @@
 import { SignupButton } from '@/components/forms/signup';
+import { JsonLd } from '@/components/layout/structured-data';
 import {
   BenefitList,
   ItemCards,
@@ -10,15 +11,14 @@ import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { groupLessons as page } from '@/content/lessons';
 import { offerByKey } from '@/content/offers';
 import { pageMetadata } from '@/lib/metadata';
+import { breadcrumbs, service } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/grupowe',
-  title:
-    'Zajęcia grupowe z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
+  title: 'Zajęcia grupowe z deskorolki dla dzieci we Wrocławiu',
   description:
-    'Grupowe zajęcia z deskorolki dla dzieci we Wrocławiu: grupy podstawowe, średnio zaawansowane i zaawansowane. 300 zł miesięcznie, sprzęt na zajęciach w cenie.',
-  keywords:
-    'zajęcia grupowe deskorolka, grupa deskorolkowa dla dzieci Wrocław, nauka jazdy na deskorolce w grupie'
+    'Grupowe zajęcia z deskorolki dla dzieci we Wrocławiu na trzech poziomach. 300 zł miesięcznie, deskorolka, kask i ochraniacze w cenie. Zapisz dziecko online.',
+  image: 'grupowe'
 });
 
 const offer = offerByKey('group');
@@ -26,6 +26,17 @@ const offer = offerByKey('group');
 export default function GroupLessonsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs('/oferta/grupowe', 'Zajęcia grupowe')} />
+      <JsonLd
+        data={service({
+          name: 'Zajęcia grupowe z deskorolki dla dzieci',
+          description:
+            'Regularne zajęcia z jazdy na deskorolce w grupach dopasowanych do poziomu.',
+          path: '/oferta/grupowe',
+          price: '300',
+          unitText: 'miesięcznie'
+        })}
+      />
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}
@@ -62,6 +73,13 @@ export default function GroupLessonsPage() {
         text={page.terms}
         kind="group"
         signupLabel={page.signupLabel}
+        related={[
+          {
+            href: '/oferta/indywidualne',
+            label: 'Wolisz lekcje indywidualne?'
+          },
+          { href: '/oferta/cennik', label: 'Zobacz cennik' }
+        ]}
       />
     </>
   );

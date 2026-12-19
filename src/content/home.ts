@@ -18,7 +18,7 @@ export const steps = [
   },
   {
     title: 'Zapisz dziecko',
-    text: 'Wypełnij krótki formularz albo napisz na WhatsApp i podaj dni, które Wam pasują. Termin i skatepark potwierdzimy telefonicznie.'
+    text: 'Wypełnij krótki formularz albo napisz na WhatsApp i podaj dni, które Wam pasują. Termin i skatepark (Biskupin, Sołtysowice albo Rawicz) potwierdzimy telefonicznie.'
   },
   {
     title: 'Przyjdź na zajęcia',

@@ -1,3 +1,4 @@
+import { JsonLd } from '@/components/layout/structured-data';
 import { ContactSection } from '@/components/sections/contact-section';
 import { ItemCards } from '@/components/sections/lesson-sections';
 import { OfferHero } from '@/components/sections/offer-hero';
@@ -6,14 +7,14 @@ import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { workshops as page } from '@/content/events';
 import { offerByKey } from '@/content/offers';
 import { pageMetadata } from '@/lib/metadata';
+import { breadcrumbs, service } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/warsztaty',
-  title: 'Warsztaty deskorolkowe dla grup | Akademia Skateboardingu',
+  title: 'Warsztaty deskorolkowe dla szkół, kolonii i na urodziny',
   description:
-    'Warsztaty deskorolkowe dla grup 10-15 osób: szkoły, kolonie, eventy i urodziny. Zapewniamy sprzęt, instruktorów i przeszkody. Program dopasowany do uczestników.',
-  keywords:
-    'warsztaty deskorolkowe, warsztaty skateboardowe dla szkół, deskorolka na kolonie, urodziny na skateparku'
+    'Warsztaty deskorolkowe dla grup 10-15 osób: szkoły, kolonie, eventy i urodziny. Zapewniamy sprzęt, instruktorów i przeszkody. Zapytaj o wycenę.',
+  image: 'warsztaty'
 });
 
 const offer = offerByKey('workshops');
@@ -21,6 +22,15 @@ const offer = offerByKey('workshops');
 export default function WorkshopsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs('/oferta/warsztaty', 'Warsztaty')} />
+      <JsonLd
+        data={service({
+          name: 'Warsztaty deskorolkowe dla grup',
+          description:
+            'Warsztaty dla grup 10-15 osób ze sprzętem, instruktorami i przeszkodami.',
+          path: '/oferta/warsztaty'
+        })}
+      />
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}

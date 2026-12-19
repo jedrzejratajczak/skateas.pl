@@ -1,6 +1,8 @@
+import Link from 'next/link';
+
 import { SignupButton } from '@/components/forms/signup';
 import { PhoneReveal, WhatsAppButton } from '@/components/ui/contact-actions';
-import { CheckIcon, MapPinIcon } from '@/components/ui/icons';
+import { ArrowIcon, CheckIcon, MapPinIcon } from '@/components/ui/icons';
 import { Section } from '@/components/ui/section';
 import { SectionHeading } from '@/components/ui/section-heading';
 import { anchors } from '@/content/anchors';
@@ -135,12 +137,14 @@ export function TermsSection({
   title,
   text,
   kind,
-  signupLabel
+  signupLabel,
+  related
 }: {
   title: string;
   text: string;
   kind: LessonKind;
   signupLabel: string;
+  related: { href: string; label: string }[];
 }) {
   return (
     <Section id={anchors.terms}>
@@ -159,6 +163,19 @@ export function TermsSection({
           <WhatsAppButton size="lg" />
         </div>
         <PhoneReveal className="self-start" />
+        <ul className="flex flex-col gap-1 border-t border-line pt-5 sm:flex-row sm:gap-6">
+          {related.map(link => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                className="group/related inline-flex min-h-11 items-center gap-2 font-medium text-fg hover:text-brand-yellow"
+              >
+                {link.label}
+                <ArrowIcon className="size-5 transition-transform duration-[220ms] ease-standard motion-reduce:transition-none pointer-fine:group-hover/related:translate-x-[3px]" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </Section>
   );

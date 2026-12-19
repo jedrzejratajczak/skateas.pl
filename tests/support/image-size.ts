@@ -28,5 +28,19 @@ export function imageSize(path: string) {
   if (data.readUInt32BE(0) === 0x89504e47) {
     return { width: data.readUInt32BE(16), height: data.readUInt32BE(20) };
   }
+  if (data.readUInt16BE(0) === 0xffd8) {
+    let offset = 2;
+    while (offset < data.length) {
+      const marker = data.readUInt16BE(offset);
+      const length = data.readUInt16BE(offset + 2);
+      if (marker >= 0xffc0 && marker <= 0xffc3) {
+        return {
+          width: data.readUInt16BE(offset + 7),
+          height: data.readUInt16BE(offset + 5)
+        };
+      }
+      offset += 2 + length;
+    }
+  }
   throw new Error(`Unsupported image format: ${path}`);
 }

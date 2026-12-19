@@ -1,4 +1,5 @@
 import { SignupButton } from '@/components/forms/signup';
+import { JsonLd } from '@/components/layout/structured-data';
 import {
   BenefitList,
   ItemCards,
@@ -10,14 +11,14 @@ import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { individualLessons as page } from '@/content/lessons';
 import { offerByKey } from '@/content/offers';
 import { pageMetadata } from '@/lib/metadata';
+import { breadcrumbs, service } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/indywidualne',
-  title: 'Zajęcia indywidualne z deskorolki Wrocław | Akademia Skateboardingu',
+  title: 'Lekcje indywidualne jazdy na deskorolce we Wrocławiu',
   description:
-    'Indywidualne lekcje jazdy na deskorolce we Wrocławiu dla dzieci i dorosłych. 120 zł za 60 minut, program dopasowany do umiejętności, elastyczne terminy.',
-  keywords:
-    'zajęcia indywidualne deskorolka, lekcje jazdy na deskorolce Wrocław, instruktor deskorolki'
+    'Lekcje jazdy na deskorolce jeden na jeden we Wrocławiu dla dzieci i dorosłych. 120 zł za 60 minut, w 2-3 osoby 100 zł od osoby. Elastyczne terminy.',
+  image: 'indywidualne'
 });
 
 const offer = offerByKey('individual');
@@ -25,6 +26,19 @@ const offer = offerByKey('individual');
 export default function IndividualLessonsPage() {
   return (
     <>
+      <JsonLd
+        data={breadcrumbs('/oferta/indywidualne', 'Zajęcia indywidualne')}
+      />
+      <JsonLd
+        data={service({
+          name: 'Lekcje indywidualne jazdy na deskorolce',
+          description:
+            'Lekcje jeden na jeden albo w 2-3 osoby z programem dopasowanym do umiejętności.',
+          path: '/oferta/indywidualne',
+          price: '120',
+          unitText: 'za lekcję 60 minut'
+        })}
+      />
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}
@@ -59,6 +73,10 @@ export default function IndividualLessonsPage() {
         text={page.terms}
         kind="individual"
         signupLabel={page.signupLabel}
+        related={[
+          { href: '/oferta/grupowe', label: 'Wolisz zajęcia w grupie?' },
+          { href: '/oferta/cennik', label: 'Zobacz cennik' }
+        ]}
       />
     </>
   );

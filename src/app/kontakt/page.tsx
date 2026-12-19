@@ -1,23 +1,26 @@
+import { JsonLd } from '@/components/layout/structured-data';
 import { ContactSection } from '@/components/sections/contact-section';
 import { pageMetadata } from '@/lib/metadata';
+import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/kontakt',
-  title:
-    'Kontakt - Zajęcia z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
+  title: 'Kontakt i zapisy na zajęcia z deskorolki we Wrocławiu',
   description:
-    'Skontaktuj się z Akademią Skateboardingu. Zajęcia z deskorolki dla dzieci we Wrocławiu. Zapytaj o terminy, ceny i dostępność miejsc.',
-  keywords:
-    'kontakt szkoła deskorolki, zajęcia z deskorolki dla dzieci Wrocław, skateboard instruktor kontakt'
+    'Zapisy i pytania o zajęcia z deskorolki we Wrocławiu. Napisz na WhatsApp, zadzwoń albo wyślij wiadomość przez formularz.',
+  image: 'home'
 });
 
 export default function ContactPage() {
   return (
-    <ContactSection
-      level="h1"
-      title="Kontakt"
-      subtitle="napisz do nas"
-      intro="Masz pytanie o zajęcia, terminy albo ceny? Najszybciej odpowiadamy na WhatsApp. Możesz też zadzwonić, napisać maila albo wysłać wiadomość przez formularz."
-    />
+    <>
+      <JsonLd data={breadcrumbs('/kontakt', 'Kontakt')} />
+      <ContactSection
+        level="h1"
+        title="Kontakt"
+        subtitle="napisz do nas"
+        intro="Masz pytanie o zajęcia, terminy albo ceny? Najszybciej odpowiadamy na WhatsApp. Możesz też zadzwonić, napisać maila albo wysłać wiadomość przez formularz."
+      />
+    </>
   );
 }

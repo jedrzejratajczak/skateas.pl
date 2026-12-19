@@ -1,6 +1,7 @@
 import Link from 'next/link';
 
 import { SignupButton } from '@/components/forms/signup';
+import { JsonLd } from '@/components/layout/structured-data';
 import { FinalCta } from '@/components/sections/final-cta';
 import { Button } from '@/components/ui/button';
 import { ArrowIcon, CheckIcon, FileIcon } from '@/components/ui/icons';
@@ -14,15 +15,14 @@ import {
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
 import { pageMetadata } from '@/lib/metadata';
+import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/cennik',
-  title:
-    'Cennik zajęć z deskorolki dla dzieci Wrocław | Akademia Skateboardingu',
+  title: 'Cennik zajęć z deskorolki we Wrocławiu',
   description:
     'Cennik zajęć z deskorolki we Wrocławiu: grupowe 300 zł miesięcznie, indywidualne 120 zł za 60 minut, w 2-3 osoby 100 zł od osoby. Sprzęt w cenie.',
-  keywords:
-    'cennik zajęcia deskorolka, cena nauka jazdy deskorolka, zajęcia z deskorolki dla dzieci Wrocław, szkoła deskorolki cennik'
+  image: 'home'
 });
 
 function PriceCard({ card }: { card: PricingCard }) {
@@ -83,6 +83,7 @@ function PriceCard({ card }: { card: PricingCard }) {
 export default function PricingPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs('/oferta/cennik', 'Cennik')} />
       <Section className="flex flex-col gap-8 pt-8 lg:gap-12 lg:pt-14">
         <div data-sticky-anchor>
           <SectionHeading

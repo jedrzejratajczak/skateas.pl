@@ -1,3 +1,4 @@
+import { JsonLd } from '@/components/layout/structured-data';
 import { ContactSection } from '@/components/sections/contact-section';
 import { ItemCards } from '@/components/sections/lesson-sections';
 import { OfferHero } from '@/components/sections/offer-hero';
@@ -9,15 +10,14 @@ import { trips as page } from '@/content/events';
 import { offerByKey } from '@/content/offers';
 import { site } from '@/content/site';
 import { pageMetadata } from '@/lib/metadata';
+import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/wyjazdy',
-  title:
-    'Wyjazdy jednodniowe na skateparki | Zajęcia z deskorolki dla dzieci Wrocław',
+  title: 'Wyjazdy na skateparki dla dzieci z Wrocławia',
   description:
-    'Wyjazdy jednodniowe na skateparki w Polsce dla młodych skaterów. Zwiedzaj nowe miejsca i rozwijaj umiejętności na deskorolce. Aktywność na świeżym powietrzu.',
-  keywords:
-    'wyjazdy skateboard, skateparki Polska, zajęcia z deskorolki dla dzieci, aktywność na świeżym powietrzu, nauka jazdy na deskorolce'
+    'Jednodniowe wyjazdy na skateparki w Rawiczu, Lesznie, Opolu i innych miastach. Nowe przeszkody i dzień z deską w grupie. Zapytaj o najbliższy termin.',
+  image: 'wyjazdy'
 });
 
 const offer = offerByKey('trips');
@@ -25,6 +25,7 @@ const offer = offerByKey('trips');
 export default function TripsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs('/oferta/wyjazdy', 'Wyjazdy')} />
       <OfferHero
         title={page.title}
         subtitle={page.subtitle}
