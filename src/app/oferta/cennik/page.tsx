@@ -101,17 +101,12 @@ export default function PricingPage() {
             size="hero"
             title="Cennik"
             subtitle="zajęć"
-            reveal={false}
           >
             Proste ceny bez ukrytych kosztów. Deskorolkę, kask i ochraniacze
             dostaniesz na każdych zajęciach.
           </SectionHeading>
         </div>
-        <ul
-          data-reveal=""
-          data-reveal-group=""
-          className="grid gap-4 lg:grid-cols-3 lg:gap-6"
-        >
+        <ul className="grid gap-4 lg:grid-cols-3 lg:gap-6">
           {pricingCards.map(card => (
             <PriceCard key={card.title} card={card} />
           ))}
@@ -119,11 +114,7 @@ export default function PricingPage() {
       </Section>
       <Section className="flex flex-col gap-8 lg:gap-10">
         <SectionHeading title="Dobrze" subtitle="wiedzieć" tone="blue" />
-        <dl
-          data-reveal=""
-          data-reveal-group=""
-          className="grid gap-4 sm:grid-cols-2 lg:gap-6"
-        >
+        <dl className="grid gap-4 sm:grid-cols-2 lg:gap-6">
           {pricingNotes.map(note => (
             <div
               key={note.title}

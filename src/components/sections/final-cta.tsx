@@ -11,10 +11,17 @@ export function FinalCta({ kind }: { kind?: LessonKind }) {
     <div
       data-surface="light"
       data-sticky-hide=""
-      className="bg-brand-yellow text-ink"
+      className="relative overflow-hidden bg-brand-yellow text-ink"
     >
-      <Section className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
-        <div data-reveal="" className="flex flex-col gap-4">
+      <p
+        aria-hidden="true"
+        data-fx="marquee"
+        className="pointer-events-none absolute -bottom-6 left-0 font-display text-[7rem] leading-none whitespace-nowrap text-transparent select-none [-webkit-text-stroke:2px_rgb(120_53_15/0.18)] lg:text-[10rem]"
+      >
+        JEŹDZIJ Z NAMI • JEŹDZIJ Z NAMI • JEŹDZIJ Z NAMI • JEŹDZIJ Z NAMI •
+      </p>
+      <Section className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-4">
           <h2 className="font-display text-title lg:text-title-lg">
             <span className="text-brand-yellow-ink">Gotowi na</span>
             <span className="block ps-5 lg:ps-10">

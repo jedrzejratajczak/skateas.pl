@@ -26,7 +26,6 @@ export default function GalleryPage() {
           title="Galeria"
           subtitle="zdjęć"
           tone="mint"
-          reveal={false}
         >
           Zajęcia, warsztaty, wyjazdy i zawody. Zobacz, jak nasi uczniowie uczą
           się nowych trików i świetnie się przy tym bawią.

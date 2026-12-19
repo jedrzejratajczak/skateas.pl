@@ -83,7 +83,6 @@
   --duration-fast: 120ms;
   --duration-base: 220ms;
   --duration-slow: 300ms;
-  --duration-reveal: 320ms;
   --duration-morph: 360ms;
 }
 
@@ -170,45 +169,6 @@
     transition: grid-template-rows var(--duration-base) var(--ease-standard);
   }
 
-  [data-reveal="hidden"] {
-    opacity: 0;
-    translate: 0 12px;
-  }
-
-  [data-reveal="shown"] {
-    transition:
-      opacity var(--duration-reveal) var(--ease-enter),
-      translate var(--duration-reveal) var(--ease-enter);
-  }
-
-  [data-reveal="hidden"][data-reveal-group] {
-    opacity: 1;
-    translate: none;
-  }
-
-  [data-reveal="hidden"][data-reveal-group] > * {
-    opacity: 0;
-    translate: 0 12px;
-  }
-
-  [data-reveal="shown"][data-reveal-group] > * {
-    transition:
-      opacity var(--duration-reveal) var(--ease-enter),
-      translate var(--duration-reveal) var(--ease-enter);
-  }
-
-  [data-reveal="shown"][data-reveal-group] > :nth-child(2) {
-    transition-delay: 50ms;
-  }
-
-  [data-reveal="shown"][data-reveal-group] > :nth-child(3) {
-    transition-delay: 100ms;
-  }
-
-  [data-reveal="shown"][data-reveal-group] > :nth-child(n + 4) {
-    transition-delay: 150ms;
-  }
-
   dialog {
     opacity: 0;
     transition:
@@ -281,6 +241,199 @@
   @keyframes morph-blur {
     30% {
       filter: blur(3px);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-fx="scribble"] path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: fx-draw 700ms var(--ease-enter) 300ms forwards;
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-fx="hero-main"] {
+      animation: fx-hero-main linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    [data-fx="hero-side"] {
+      animation: fx-hero-side linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+
+    [data-fx="line-a"] {
+      animation: fx-line-a linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    [data-fx="line-b"] {
+      animation: fx-line-b linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 40%;
+    }
+
+    [data-fx="inner-parallax"] {
+      scale: 1.12;
+      animation: fx-inner-parallax linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    [data-fx="draw"] :is(path, circle) {
+      stroke-dasharray: 1;
+      animation: fx-draw-scrub linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 40%;
+    }
+
+    [data-fx="number"] {
+      animation:
+        fx-float linear both,
+        fx-fill linear both;
+      animation-timeline: view(), view();
+      animation-range:
+        cover 0% cover 100%,
+        cover 35% cover 55%;
+    }
+
+    [data-fx="deal"] {
+      animation: fx-deal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+
+    [data-fx="marquee"] {
+      animation: fx-marquee linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+  }
+
+  @keyframes fx-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fx-draw-scrub {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes fx-hero-main {
+    from {
+      translate: 0 0;
+      rotate: -2deg;
+    }
+    to {
+      translate: 0 -40px;
+      rotate: -4deg;
+    }
+  }
+
+  @keyframes fx-hero-side {
+    from {
+      translate: 0 0;
+      rotate: 4deg;
+    }
+    to {
+      translate: 0 -90px;
+      rotate: 9deg;
+    }
+  }
+
+  @keyframes fx-line-a {
+    from {
+      translate: 16px 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes fx-line-b {
+    from {
+      translate: -24px 0;
+    }
+    to {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes fx-inner-parallax {
+    from {
+      translate: 0 -6%;
+    }
+    to {
+      translate: 0 6%;
+    }
+  }
+
+  @keyframes fx-float {
+    from {
+      translate: 0 30px;
+    }
+    to {
+      translate: 0 -30px;
+    }
+  }
+
+  @keyframes fx-fill {
+    from {
+      color: transparent;
+    }
+    to {
+      color: var(--color-ink);
+    }
+  }
+
+  @keyframes fx-deal {
+    from {
+      translate: 0 40px;
+      rotate: var(--deal-from);
+    }
+    to {
+      translate: 0 0;
+      rotate: var(--deal-to);
+    }
+  }
+
+  @keyframes fx-marquee {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: -30% 0;
+    }
+  }
+
+  @keyframes fx-shine {
+    from {
+      opacity: 1;
+      translate: 0 0;
+    }
+    to {
+      opacity: 1;
+      translate: 500% 0;
+    }
+  }
+
+  @keyframes fx-hop {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    40% {
+      translate: 0 -5px;
     }
   }
 }

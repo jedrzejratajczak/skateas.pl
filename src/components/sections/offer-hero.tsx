@@ -36,7 +36,6 @@ export function OfferHero({
           title={title}
           subtitle={subtitle}
           tone={tone}
-          reveal={false}
         />
         <p className="max-w-prose text-lead text-fg-muted lg:text-lead-lg">
           {lead}

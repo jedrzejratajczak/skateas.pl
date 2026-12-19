@@ -4,6 +4,7 @@ import { SignupButton } from '@/components/forms/signup';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { CheckIcon, UnderlineScribble } from '@/components/ui/icons';
 import { Section } from '@/components/ui/section';
+import { Tilt } from '@/components/ui/tilt';
 import { heroLead, trustItems } from '@/content/home';
 import { heroAction, heroPhoto } from '@/content/images';
 
@@ -43,12 +44,15 @@ export function Hero() {
           ))}
         </ul>
       </div>
-      <div className="relative isolate mx-auto w-full max-w-md pb-8 sm:pb-10 lg:max-w-none">
+      <Tilt className="relative isolate mx-auto w-full max-w-md pb-8 sm:pb-10 lg:max-w-none">
         <div
           aria-hidden="true"
           className="absolute inset-6 -z-10 rounded-full bg-[radial-gradient(closest-side,rgb(251_210_77/0.14),transparent)]"
         />
-        <figure className="-rotate-2 rounded-control bg-fg p-2 pb-5 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] sm:ms-8">
+        <figure
+          data-fx="hero-main"
+          className="-rotate-2 rounded-control bg-fg p-2 pb-5 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] sm:ms-8"
+        >
           <div className="relative aspect-[4/3] overflow-hidden rounded-[0.25rem] bg-surface-raised lg:aspect-[4/5]">
             <Image
               src={heroPhoto.src}
@@ -60,7 +64,10 @@ export function Hero() {
             />
           </div>
         </figure>
-        <figure className="absolute -bottom-2 -left-2 hidden w-44 rotate-[4deg] rounded-control bg-fg p-1.5 pb-4 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] sm:block lg:-left-6 lg:w-52">
+        <figure
+          data-fx="hero-side"
+          className="absolute -bottom-2 -left-2 hidden w-44 rotate-[4deg] rounded-control bg-fg p-1.5 pb-4 shadow-[0_18px_40px_-12px_rgb(0_0_0/0.75)] sm:block lg:-left-6 lg:w-52"
+        >
           <div className="relative aspect-[3/2] overflow-hidden rounded-[0.25rem] bg-surface-raised">
             <Image
               src={heroAction.src}
@@ -71,7 +78,10 @@ export function Hero() {
             />
           </div>
         </figure>
-      </div>
+        <p className="absolute -top-5 right-0 grid size-24 rotate-6 place-items-center rounded-full border-2 border-dashed border-brand-yellow-ink/40 bg-brand-yellow p-2 text-center font-display text-body leading-tight text-ink shadow-lg lg:-right-3 lg:size-28 lg:text-body-lg">
+          Licencja PSF
+        </p>
+      </Tilt>
     </Section>
   );
 }

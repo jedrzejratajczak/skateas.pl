@@ -15,11 +15,7 @@ export function StepsSection() {
           tone="mint"
           onLight
         />
-        <ol
-          data-reveal=""
-          data-reveal-group=""
-          className="grid gap-4 md:grid-cols-3 lg:gap-6"
-        >
+        <ol className="grid gap-4 md:grid-cols-3 lg:gap-6">
           {steps.map((step, index) => (
             <li
               key={step.title}
@@ -27,6 +23,7 @@ export function StepsSection() {
             >
               <span
                 aria-hidden="true"
+                data-fx="number"
                 className="font-display text-[3.75rem] leading-none text-transparent [-webkit-text-stroke:2px_var(--color-ink)]"
               >
                 {index + 1}

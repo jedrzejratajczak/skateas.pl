@@ -151,6 +151,7 @@ export const InstagramIcon: IconType = props => (
 export function ExclamationMarks({ className }: IconProps) {
   return (
     <svg
+      data-fx="draw"
       viewBox="0 0 64 56"
       fill="none"
       stroke="currentColor"
@@ -161,16 +162,25 @@ export function ExclamationMarks({ className }: IconProps) {
       aria-hidden="true"
     >
       <g transform="rotate(-8 12 30)">
-        <path d="M9 12c0-2 1.6-3 3-3s3 1 3 3l-1.2 20c-.1 1.4-3.5 1.4-3.6 0Z" />
-        <circle cx="12" cy="41" r="2.6" />
+        <path
+          pathLength="1"
+          d="M9 12c0-2 1.6-3 3-3s3 1 3 3l-1.2 20c-.1 1.4-3.5 1.4-3.6 0Z"
+        />
+        <circle pathLength="1" cx="12" cy="41" r="2.6" />
       </g>
       <g transform="rotate(10 32 24)">
-        <path d="M28.5 4c0-2.3 1.8-3.4 3.5-3.4s3.5 1.1 3.5 3.4l-1.4 23c-.1 1.6-4.1 1.6-4.2 0Z" />
-        <circle cx="32" cy="37" r="3" />
+        <path
+          pathLength="1"
+          d="M28.5 4c0-2.3 1.8-3.4 3.5-3.4s3.5 1.1 3.5 3.4l-1.4 23c-.1 1.6-4.1 1.6-4.2 0Z"
+        />
+        <circle pathLength="1" cx="32" cy="37" r="3" />
       </g>
       <g transform="rotate(26 52 30)">
-        <path d="M49 13c0-2 1.6-3 3-3s3 1 3 3l-1.2 19c-.1 1.4-3.5 1.4-3.6 0Z" />
-        <circle cx="52" cy="41" r="2.6" />
+        <path
+          pathLength="1"
+          d="M49 13c0-2 1.6-3 3-3s3 1 3 3l-1.2 19c-.1 1.4-3.5 1.4-3.6 0Z"
+        />
+        <circle pathLength="1" cx="52" cy="41" r="2.6" />
       </g>
     </svg>
   );
@@ -179,6 +189,7 @@ export function ExclamationMarks({ className }: IconProps) {
 export function QuestionMarks({ className }: IconProps) {
   return (
     <svg
+      data-fx="draw"
       viewBox="0 0 72 56"
       fill="none"
       stroke="currentColor"
@@ -189,16 +200,25 @@ export function QuestionMarks({ className }: IconProps) {
       aria-hidden="true"
     >
       <g transform="rotate(-14 14 30)">
-        <path d="M7 20c0-5 3.5-8 7.5-8s7.5 3 7.5 7c0 5-6.5 5.5-6.5 11" />
-        <circle cx="15.5" cy="38" r="2.4" />
+        <path
+          pathLength="1"
+          d="M7 20c0-5 3.5-8 7.5-8s7.5 3 7.5 7c0 5-6.5 5.5-6.5 11"
+        />
+        <circle pathLength="1" cx="15.5" cy="38" r="2.4" />
       </g>
       <g transform="rotate(6 36 26)">
-        <path d="M27 14c0-6.5 4.5-10 9.5-10S46 8 46 13c0 6.5-8.5 7-8.5 14" />
-        <circle cx="37.5" cy="36" r="2.8" />
+        <path
+          pathLength="1"
+          d="M27 14c0-6.5 4.5-10 9.5-10S46 8 46 13c0 6.5-8.5 7-8.5 14"
+        />
+        <circle pathLength="1" cx="37.5" cy="36" r="2.8" />
       </g>
       <g transform="rotate(22 58 32)">
-        <path d="M51 22c0-5 3.5-8 7.5-8s7.5 3 7.5 7c0 5-6.5 5.5-6.5 11" />
-        <circle cx="59.5" cy="40" r="2.4" />
+        <path
+          pathLength="1"
+          d="M51 22c0-5 3.5-8 7.5-8s7.5 3 7.5 7c0 5-6.5 5.5-6.5 11"
+        />
+        <circle pathLength="1" cx="59.5" cy="40" r="2.4" />
       </g>
     </svg>
   );
@@ -207,6 +227,7 @@ export function QuestionMarks({ className }: IconProps) {
 export function UnderlineScribble({ className }: IconProps) {
   return (
     <svg
+      data-fx="scribble"
       viewBox="0 0 200 16"
       fill="none"
       stroke="currentColor"
@@ -216,8 +237,8 @@ export function UnderlineScribble({ className }: IconProps) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M3 10c40-6 88-8 132-6 22 1 42 3 62 6" />
-      <path d="M22 14c38-4 82-5 124-3" />
+      <path pathLength="1" d="M3 10c40-6 88-8 132-6 22 1 42 3 62 6" />
+      <path pathLength="1" d="M22 14c38-4 82-5 124-3" />
     </svg>
   );
 }

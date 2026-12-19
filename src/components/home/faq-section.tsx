@@ -21,7 +21,7 @@ export function FaqSection() {
           pomożemy.
         </SectionHeading>
       </div>
-      <div data-reveal="" className="border-t border-line">
+      <div className="border-t border-line">
         {questions.map((question, index) => (
           <AccordionItem
             key={question.title}

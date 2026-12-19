@@ -18,22 +18,13 @@ describe('SectionHeading', () => {
 
   it('defaults to h2 in yellow', () => {
     const html = render(<SectionHeading title="Cennik" />);
-    assert.match(html, /<h2[^>]*><span class="[^"]*text-brand-yellow/);
+    assert.match(html, /<h2[^>]*><span data-fx="line-a" class="[^"]*text-brand-yellow/);
   });
 
   it('colours the first line with the tone', () => {
     const html = render(<SectionHeading title="Wyjazdy" tone="blue" />);
     assert.ok(html.includes('text-brand-blue'));
     assert.ok(!html.includes('text-brand-yellow'));
-  });
-
-  it('marks itself for the scroll reveal unless told not to', () => {
-    assert.ok(render(<SectionHeading title="A" />).includes('data-reveal=""'));
-    assert.ok(
-      !render(<SectionHeading title="A" reveal={false} />).includes(
-        'data-reveal'
-      )
-    );
   });
 
   it('renders the intro as a paragraph under the heading', () => {

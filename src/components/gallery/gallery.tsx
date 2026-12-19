@@ -86,7 +86,7 @@ export function Gallery({ photos }: { photos: Picture[] }) {
 
   return (
     <>
-      <ul data-reveal="" className="columns-2 gap-3 lg:columns-3 lg:gap-4">
+      <ul className="columns-2 gap-3 lg:columns-3 lg:gap-4">
         {photos.map((photo, index) => (
           <li key={photo.src} className="mb-3 break-inside-avoid lg:mb-4">
             <button

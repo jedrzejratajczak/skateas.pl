@@ -19,10 +19,7 @@ export function ReviewsSection() {
   return (
     <Section id={anchors.reviews} className="flex flex-col gap-8 lg:gap-10">
       <SectionHeading title="Co mówią" subtitle="o zajęciach" tone="blue" />
-      <ul
-        data-reveal=""
-        className="grid gap-4 md:grid-cols-2 lg:gap-6 xl:grid-cols-3"
-      >
+      <ul className="grid gap-4 md:grid-cols-2 lg:gap-6 xl:grid-cols-3">
         {reviews.map((review, index) => {
           const tone = TONES[index % TONES.length];
           const lead = index === 0;
@@ -36,7 +33,7 @@ export function ReviewsSection() {
             >
               <figure
                 className={cn(
-                  'flex h-full flex-col gap-4 rounded-card border border-t-2 border-line bg-surface-soft p-6 lg:p-7',
+                  'group/review flex h-full flex-col gap-4 rounded-card border border-t-2 border-line bg-surface-soft p-6 lg:p-7',
                   lead && 'bg-surface-raised',
                   tone === 'yellow' && 'border-t-brand-yellow',
                   tone === 'mint' && 'border-t-brand-mint',
@@ -48,7 +45,7 @@ export function ReviewsSection() {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      '-mt-5 font-display text-[4rem] leading-none',
+                      '-mt-5 font-display text-[4rem] leading-none transition-transform duration-[300ms] ease-standard motion-reduce:transition-none pointer-fine:group-hover/review:-rotate-12',
                       tone === 'yellow' && 'text-brand-yellow',
                       tone === 'mint' && 'text-brand-mint',
                       tone === 'blue' && 'text-brand-blue',

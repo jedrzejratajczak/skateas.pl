@@ -11,7 +11,6 @@ type SectionHeadingProps = {
   size?: 'hero' | 'title';
   align?: 'start' | 'center';
   id?: string;
-  reveal?: boolean;
   onLight?: boolean;
   className?: string;
   children?: ReactNode;
@@ -25,14 +24,12 @@ export function SectionHeading({
   size = 'title',
   align = 'start',
   id,
-  reveal = true,
   onLight = false,
   className,
   children
 }: SectionHeadingProps) {
   return (
     <div
-      data-reveal={reveal ? '' : undefined}
       className={cn(
         'flex flex-col gap-4 lg:gap-5',
         align === 'center' && 'items-center text-center',
@@ -41,6 +38,7 @@ export function SectionHeading({
     >
       <Heading id={id} className="font-display text-balance">
         <span
+          data-fx="line-a"
           className={cn(
             'block',
             size === 'hero'
@@ -60,6 +58,7 @@ export function SectionHeading({
         </span>
         {subtitle && (
           <span
+            data-fx="line-b"
             className={cn(
               'block',
               onLight ? 'text-ink' : 'text-fg',

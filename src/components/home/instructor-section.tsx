@@ -15,10 +15,7 @@ export function InstructorSection() {
       id={anchors.instructor}
       className="grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr] lg:gap-16"
     >
-      <div
-        data-reveal=""
-        className="relative mx-auto w-full max-w-xs md:max-w-sm"
-      >
+      <div className="relative mx-auto w-full max-w-xs md:max-w-sm">
         <ExclamationMarks className="absolute -top-8 -right-2 z-10 w-16 text-fg lg:w-20" />
         <div className="relative aspect-[5/9] overflow-hidden rounded-t-full rounded-b-card bg-brand-yellow">
           <p className="absolute inset-x-0 top-[9%] text-center font-display text-title text-brand-blue-ink">
@@ -30,6 +27,7 @@ export function InstructorSection() {
               alt={instructorPhoto.alt}
               fill
               sizes="(min-width: 768px) 384px, 320px"
+              data-fx="inner-parallax"
               className="object-contain object-bottom"
             />
           </div>

@@ -40,7 +40,6 @@ export function ContactSection({
           title={title}
           subtitle={subtitle}
           tone={tone}
-          reveal={level === 'h2'}
         >
           {intro}
         </SectionHeading>

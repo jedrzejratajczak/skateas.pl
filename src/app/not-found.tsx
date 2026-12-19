@@ -18,7 +18,6 @@ export default function NotFound() {
         size="hero"
         title="Ups!"
         subtitle="nie ma takiej strony"
-        reveal={false}
       >
         Strona mogła zostać przeniesiona albo adres zawiera literówkę.
       </SectionHeading>

@@ -10,7 +10,6 @@ import { Navbar } from '@/components/layout/navbar';
 import { PageTransition } from '@/components/layout/page-transition';
 import { StickyCta } from '@/components/layout/sticky-cta';
 import { StructuredData } from '@/components/layout/structured-data';
-import { RevealObserver } from '@/components/ui/reveal-observer';
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
 import { baseOpenGraph } from '@/lib/metadata';
@@ -154,7 +153,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Footer />
           <StickyCta />
         </SignupProvider>
-        <RevealObserver />
       </body>
     </html>
   );

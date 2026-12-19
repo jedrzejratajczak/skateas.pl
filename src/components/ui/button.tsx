@@ -68,7 +68,7 @@ export function Button(props: LinkProps | ActionProps) {
         size === 'md' && 'min-h-12 px-6 text-body',
         size === 'lg' && 'min-h-13 px-7 text-body lg:text-body-lg',
         variant === 'primary' &&
-          'border-brand-yellow bg-brand-yellow text-ink hover:border-brand-yellow-strong hover:bg-brand-yellow-strong',
+          'relative overflow-hidden border-brand-yellow bg-brand-yellow text-ink before:pointer-events-none before:absolute before:inset-y-0 before:-left-1/2 before:w-1/3 before:-skew-x-12 before:bg-white/40 before:opacity-0 hover:border-brand-yellow-strong hover:bg-brand-yellow-strong motion-safe:pointer-fine:hover:before:animate-[fx-shine_700ms_ease-out]',
         variant === 'secondary' &&
           'border-fg/70 bg-transparent text-fg hover:border-fg hover:bg-fg/10',
         variant === 'ink' && 'border-ink bg-ink text-fg hover:bg-ink/85',

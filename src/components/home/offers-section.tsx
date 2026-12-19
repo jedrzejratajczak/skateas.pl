@@ -31,13 +31,16 @@ function OfferCard({ offer }: { offer: Offer }) {
           default="none"
         >
           <div className="relative m-3 size-24 shrink-0 overflow-hidden rounded-panel bg-ink/10 sm:mb-0 sm:aspect-[16/10] sm:h-auto sm:w-auto">
-            <Image
-              src={offer.image}
-              alt=""
-              fill
-              sizes="(min-width: 1280px) 260px, (min-width: 640px) 50vw, 96px"
-              className="object-cover"
-            />
+            <div className="absolute inset-0 transition-transform duration-[500ms] ease-standard motion-reduce:transition-none pointer-fine:group-hover/card:scale-[1.06]">
+              <Image
+                data-fx="inner-parallax"
+                src={offer.image}
+                alt=""
+                fill
+                sizes="(min-width: 1280px) 260px, (min-width: 640px) 50vw, 96px"
+                className="object-cover"
+              />
+            </div>
           </div>
         </ViewTransition>
         <div className="flex flex-1 flex-col gap-2 py-3 pe-4 sm:gap-3 sm:p-5 lg:p-6">
@@ -65,19 +68,12 @@ export function OffersSection() {
         Zajęcia prowadzimy we Wrocławiu na skateparkach Biskupin i Sołtysowice
         oraz w Rawiczu. Wybierz formę, która pasuje do Twojego dziecka.
       </SectionHeading>
-      <ul
-        data-reveal=""
-        data-reveal-group=""
-        className="grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4"
-      >
+      <ul className="grid gap-4 sm:grid-cols-2 lg:gap-6 xl:grid-cols-4">
         {offers.map(offer => (
           <OfferCard key={offer.key} offer={offer} />
         ))}
       </ul>
-      <div
-        data-reveal=""
-        className="flex flex-col gap-5 rounded-card border border-dashed border-line-strong bg-surface-soft/80 p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8"
-      >
+      <div className="flex flex-col gap-5 rounded-card border border-dashed border-line-strong bg-surface-soft/80 p-6 sm:flex-row sm:items-center sm:justify-between lg:p-8">
         <div className="flex flex-col gap-1">
           <p className="text-small font-medium text-brand-lilac">
             Dla szkół, fundacji i miast

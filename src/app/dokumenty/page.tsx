@@ -24,16 +24,11 @@ export default function DocumentsPage() {
           size="hero"
           title="Dokumenty"
           subtitle="do pobrania"
-          reveal={false}
         >
           Wszystkie dokumenty są w formacie PDF. Numer konta do przelewu
           znajdziesz w regulaminie.
         </SectionHeading>
-        <ul
-          data-reveal=""
-          data-reveal-group=""
-          className="grid gap-4 md:grid-cols-2 lg:gap-6"
-        >
+        <ul className="grid gap-4 md:grid-cols-2 lg:gap-6">
           {documents.map(document => (
             <li key={document.href}>
               <a

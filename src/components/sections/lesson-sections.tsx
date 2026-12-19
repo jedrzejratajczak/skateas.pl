@@ -35,8 +35,6 @@ export function ItemCards({
         {children}
       </SectionHeading>
       <ul
-        data-reveal=""
-        data-reveal-group=""
         className={cn(
           'grid gap-4 lg:gap-6',
           items.length === 3 && 'md:grid-cols-3',
@@ -86,11 +84,7 @@ export function BenefitList({
   return (
     <Section className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
       <SectionHeading title={title} subtitle={subtitle} tone="mint" />
-      <ul
-        data-reveal=""
-        data-reveal-group=""
-        className="grid gap-6 sm:grid-cols-2"
-      >
+      <ul className="grid gap-6 sm:grid-cols-2">
         {items.map(item => (
           <li key={item.title} className="flex gap-4">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-brand-mint/15 text-brand-mint">
@@ -113,11 +107,7 @@ export function LocationsSection() {
       <SectionHeading title="Gdzie" subtitle="jeździmy" tone="blue">
         {locationsNote}
       </SectionHeading>
-      <ul
-        data-reveal=""
-        data-reveal-group=""
-        className="grid gap-4 md:grid-cols-3 lg:gap-6"
-      >
+      <ul className="grid gap-4 md:grid-cols-3 lg:gap-6">
         {locations.map(location => (
           <li key={location.name}>
             <a
@@ -127,7 +117,7 @@ export function LocationsSection() {
               className="group/location flex min-h-20 items-center gap-4 rounded-card border border-line bg-surface-soft p-5 transition-colors duration-[120ms] hover:border-brand-blue"
             >
               <span className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-blue/15 text-brand-blue">
-                <MapPinIcon className="size-5" />
+                <MapPinIcon className="size-5 motion-safe:group-hover/location:animate-[fx-hop_500ms_ease-out]" />
               </span>
               <span className="flex flex-col">
                 <span className="font-medium text-fg">{location.name}</span>
