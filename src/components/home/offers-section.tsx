@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ViewTransition } from 'react';
 
 import { Button } from '@/components/ui/button';
 import { DoubleGreaterThanMark } from '@/components/ui/marks';
@@ -7,6 +8,7 @@ import { Section } from '@/components/ui/section';
 import { anchors } from '@/content/anchors';
 import { type OfferCard as OfferCardData, offerCards } from '@/content/offers';
 import { cn } from '@/lib/cn';
+import { photoTransitionName } from '@/lib/view-transition';
 
 function OfferCard({ offer }: { offer: OfferCardData }) {
   return (
@@ -22,15 +24,21 @@ function OfferCard({ offer }: { offer: OfferCardData }) {
           offer.lowered && 'md:translate-y-32'
         )}
       >
-        <div className="relative mx-auto h-[70px] w-[70px] overflow-hidden rounded-full md:h-[170px] md:w-[170px]">
-          <Image
-            src={offer.image}
-            alt=""
-            className="pointer-events-none rounded-full object-cover object-center"
-            fill
-            sizes="(min-width: 768px) 170px, 70px"
-          />
-        </div>
+        <ViewTransition
+          name={photoTransitionName(offer.image)}
+          share="morph"
+          default="none"
+        >
+          <div className="relative mx-auto h-[70px] w-[70px] overflow-hidden rounded-full md:h-[170px] md:w-[170px]">
+            <Image
+              src={offer.image}
+              alt=""
+              className="pointer-events-none rounded-full object-cover object-center"
+              fill
+              sizes="(min-width: 768px) 170px, 70px"
+            />
+          </div>
+        </ViewTransition>
         <div className="gap-3 md:flex md:max-w-[200px] md:flex-col">
           <h2
             className={cn(

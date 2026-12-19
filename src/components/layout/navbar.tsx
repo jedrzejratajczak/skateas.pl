@@ -51,7 +51,7 @@ export function Navbar() {
     <header>
       <nav
         aria-label="Menu główne"
-        className="fixed z-40 flex w-full flex-col items-center justify-between border-b border-line bg-surface"
+        className="fixed z-40 flex w-full flex-col items-center justify-between border-b border-line bg-surface [view-transition-name:site-header]"
       >
         <div className="m-auto flex w-full max-w-[2000px] justify-between px-5 py-2">
           <Brand />

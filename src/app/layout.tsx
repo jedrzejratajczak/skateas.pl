@@ -6,6 +6,7 @@ import type { ReactNode } from 'react';
 
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
+import { PageTransition } from '@/components/layout/page-transition';
 import { StructuredData } from '@/components/layout/structured-data';
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
@@ -157,7 +158,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Przejdź do treści
         </a>
         <Navbar />
-        <main id="tresc">{children}</main>
+        <main id="tresc">
+          <PageTransition>{children}</PageTransition>
+        </main>
         <Footer />
       </body>
     </html>
