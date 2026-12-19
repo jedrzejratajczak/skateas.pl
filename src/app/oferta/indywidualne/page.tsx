@@ -15,9 +15,9 @@ import { breadcrumbs, service } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/indywidualne',
-  title: 'Lekcje indywidualne jazdy na deskorolce we Wrocławiu',
+  title: 'Lekcje indywidualne jazdy na deskorolce: Wrocław i Rawicz',
   description:
-    'Lekcje jazdy na deskorolce jeden na jeden we Wrocławiu dla dzieci i dorosłych. 120 zł za 60 minut, w 2-3 osoby 100 zł od osoby. Elastyczne terminy.',
+    'Lekcje jazdy na deskorolce jeden na jeden we Wrocławiu i w Rawiczu dla dzieci i dorosłych. 120 zł za 60 minut, w 2-3 osoby 100 zł od osoby. Elastyczne terminy.',
   image: 'indywidualne'
 });
 

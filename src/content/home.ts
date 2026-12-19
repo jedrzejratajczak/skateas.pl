@@ -1,9 +1,9 @@
 export const heroLead =
-  'Twoje dziecko stawia pierwsze kroki na desce albo szlifuje kolejne triki pod okiem licencjonowanego instruktora Polish Skate Federation. Nie musisz kupować sprzętu: deskorolkę, kask i ochraniacze dostanie na zajęciach.';
+  'Twoje dziecko stawia pierwsze kroki na desce albo szlifuje kolejne triki pod okiem certyfikowanego instruktora. Jeździmy we Wrocławiu i w Rawiczu, a sprzętu nie musisz kupować: deskorolkę, kask i ochraniacze dostanie na zajęciach.';
 
 export const trustItems = [
-  'Licencjonowany instruktor PSF',
-  'Zajęcia we Wrocławiu od 2021 r.',
+  'Certyfikowany instruktor deskorolki',
+  'Zajęcia od 2021 r.',
   'Deskorolka, kask i ochraniacze w cenie',
   'Zła pogoda: przełożenie bez opłat'
 ];
@@ -27,7 +27,7 @@ export const instructor = {
   name: 'Adam',
   paragraphs: [
     'Cześć, jestem Adam! Na deskorolce jeżdżę od 2009 roku. To, co zaczęło się jako zajawka, stało się częścią mojego życia: dzięki desce poznałem wspaniałych ludzi i odwiedziłem wiele ciekawych miejsc. Teraz dzielę się tym z innymi.',
-    'Zajęcia prowadzę od 2021 roku i mam certyfikat licencjonowanego instruktora Polish Skate Federation. Prowadzę regularne zajęcia we Wrocławiu, warsztaty dla szkół i fundacji oraz wyjazdy do innych miast.'
+    'Zajęcia prowadzę od 2021 roku i mam certyfikat ukończenia kursu instruktora deskorolki Polish Skate Federation, zorganizowanego przez Polski Związek Sportów Wrotkarskich. Prowadzę regularne zajęcia we Wrocławiu, warsztaty dla szkół i fundacji oraz wyjazdy do innych miast.'
   ],
   quote:
     'Ogromną częścią skateboardingu, zarówno fizycznie, jak i kulturowo, jest odkrywanie rzeczy, o których nie wiedziałeś, że ich szukasz.',
@@ -35,6 +35,6 @@ export const instructor = {
   facts: [
     { value: '2009', label: 'jeżdżę na desce od' },
     { value: '2021', label: 'uczę od' },
-    { value: 'PSF', label: 'licencja instruktora' }
+    { value: '2020', label: 'certyfikat instruktora' }
   ]
 };

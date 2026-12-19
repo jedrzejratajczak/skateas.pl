@@ -29,7 +29,8 @@ export const documents: DocumentEntry[] = [
   },
   {
     title: 'Certyfikat instruktora',
-    description: 'Licencja instruktora Polish Skate Federation.',
+    description:
+      'Certyfikat ukończenia kursu instruktora deskorolki Polish Skate Federation (2020).',
     href: site.documents.certificate
   }
 ];

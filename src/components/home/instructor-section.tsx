@@ -64,7 +64,7 @@ export function InstructorSection() {
           icon={<FileIcon className="size-5" />}
           className="self-start"
         >
-          Zobacz certyfikat PSF (PDF)
+          Zobacz certyfikat instruktora (PDF)
         </Button>
         <figure className="mt-2 max-w-prose border-s-2 border-brand-yellow ps-5">
           <blockquote className="font-display text-body-lg text-fg lg:text-lead-lg">

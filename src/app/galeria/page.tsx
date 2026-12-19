@@ -9,9 +9,9 @@ import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/galeria',
-  title: 'Galeria zdjęć z zajęć z deskorolki we Wrocławiu',
+  title: 'Galeria zdjęć z zajęć z deskorolki',
   description:
-    'Zdjęcia z zajęć, warsztatów, wyjazdów i zawodów Akademii Skateboardingu. Zobacz, jak dzieci uczą się jazdy na deskorolce we Wrocławiu.',
+    'Zdjęcia z zajęć, warsztatów, wyjazdów i zawodów Akademii Skateboardingu. Zobacz, jak dzieci uczą się jazdy na deskorolce.',
   image: 'galeria'
 });
 

@@ -29,7 +29,7 @@ const poetsenOne = Poetsen_One({
 });
 
 const description =
-  'Zajęcia z deskorolki dla dzieci we Wrocławiu z licencjonowanym instruktorem PSF. Grupy 300 zł miesięcznie, lekcje 120 zł. Sprzęt w cenie. Zapisz dziecko!';
+  'Zajęcia z deskorolki dla dzieci we Wrocławiu i w Rawiczu z certyfikowanym instruktorem. Grupy 300 zł miesięcznie, lekcje 120 zł. Sprzęt w cenie.';
 
 export const viewport: Viewport = {
   themeColor: '#171717'
@@ -37,15 +37,13 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title:
-    'Zajęcia z deskorolki dla dzieci we Wrocławiu | Akademia Skateboardingu',
+  title: 'Zajęcia z deskorolki dla dzieci: Wrocław i Rawicz',
   description,
   alternates: { canonical: '/' },
   twitter: { card: 'summary_large_image' },
   openGraph: {
     ...baseOpenGraph,
-    title:
-      'Zajęcia z deskorolki dla dzieci we Wrocławiu | Akademia Skateboardingu',
+    title: 'Zajęcia z deskorolki dla dzieci: Wrocław i Rawicz',
     description,
     url: '/'
   },

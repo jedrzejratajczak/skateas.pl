@@ -60,7 +60,8 @@ export function Footer() {
             <span className="font-display text-card text-fg">{site.name}</span>
           </Link>
           <p className="max-w-xs text-small text-fg-subtle">
-            Szkoła deskorolki dla dzieci we Wrocławiu. Jeździj z nami!
+            Szkoła deskorolki dla dzieci we Wrocławiu i w Rawiczu. Jeździj z
+            nami!
           </p>
           <ul className="-ms-2.5 flex gap-1">
             {socialLinks.map(link => {

@@ -10,7 +10,7 @@ export const metadata = pageMetadata({
   path: '/dokumenty',
   title: 'Dokumenty do pobrania: regulamin i zgody',
   description:
-    'Regulamin, zgoda na udział w zajęciach, zgoda na wycieczkę, polityka prywatności i certyfikat instruktora Akademii Skateboardingu we Wrocławiu.',
+    'Regulamin, zgoda na udział w zajęciach, zgoda na wycieczkę, polityka prywatności i certyfikat instruktora Akademii Skateboardingu.',
   image: 'home'
 });
 
