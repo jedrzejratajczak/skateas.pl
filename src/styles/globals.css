@@ -178,6 +178,10 @@
   animation: none;
 }
 
+::view-transition-group(.morph) {
+  z-index: 50;
+}
+
 ::view-transition-old(site-header) {
   display: none;
 }
