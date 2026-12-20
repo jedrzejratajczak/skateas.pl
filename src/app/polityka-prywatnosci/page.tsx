@@ -12,7 +12,7 @@ import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/polityka-prywatnosci',
-  title: 'Polityka prywatności Akademii Skateboardingu',
+  title: 'Polityka prywatności',
   description:
     'Jakie dane przetwarza Akademia Skateboardingu, w jakim celu i na jakiej podstawie, komu je przekazujemy i jakie masz prawa zgodnie z RODO.',
   image: 'home'

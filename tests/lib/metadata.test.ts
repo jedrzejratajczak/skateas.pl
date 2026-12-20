@@ -12,18 +12,23 @@ describe('pageMetadata', () => {
     image: 'galeria'
   });
 
-  it('uses the title as given, without a template', () => {
-    assert.deepEqual(metadata.title, { absolute: 'Galeria zdjęć z zajęć' });
+  it('leaves the brand suffix to the root title template', () => {
+    assert.equal(metadata.title, 'Galeria zdjęć z zajęć');
   });
 
   it('points the canonical address and the social preview at the page', () => {
     assert.equal(metadata.alternates?.canonical, '/galeria');
     assert.deepEqual(metadata.openGraph, {
       ...baseOpenGraph,
-      title: 'Galeria zdjęć z zajęć',
+      title: 'Galeria zdjęć z zajęć | Akademia Skateboardingu',
       description: 'Zdjęcia z zajęć',
       url: '/galeria',
-      images: [{ ...ogImage('galeria'), alt: 'Galeria zdjęć z zajęć' }]
+      images: [
+        {
+          ...ogImage('galeria'),
+          alt: 'Galeria zdjęć z zajęć | Akademia Skateboardingu'
+        }
+      ]
     });
   });
 

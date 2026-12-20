@@ -18,7 +18,7 @@ import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/wyjazdy',
-  title: 'Wyjazdy na skateparki dla dzieci z Wrocławia',
+  title: 'Wyjazdy na skateparki z Wrocławia',
   description:
     'Jednodniowe wyjazdy na skateparki w Rawiczu, Lesznie, Opolu i innych miastach. Nowe przeszkody i dzień z deską w grupie. Zapytaj o najbliższy termin.',
   image: 'wyjazdy'

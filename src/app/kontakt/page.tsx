@@ -5,7 +5,7 @@ import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/kontakt',
-  title: 'Kontakt i zapisy na zajęcia z deskorolki dla dzieci',
+  title: 'Kontakt',
   description:
     'Zapisy i pytania o zajęcia z deskorolki we Wrocławiu i w Rawiczu. Napisz na WhatsApp, zadzwoń albo wyślij wiadomość przez formularz.',
   image: 'home'

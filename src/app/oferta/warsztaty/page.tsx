@@ -12,7 +12,7 @@ import { breadcrumbs, service } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/warsztaty',
-  title: 'Warsztaty deskorolkowe dla szkół, kolonii i na urodziny',
+  title: 'Warsztaty deskorolkowe: szkoły, kolonie, urodziny',
   description:
     'Warsztaty deskorolkowe dla grup 10-15 osób: szkoły, kolonie, eventy i urodziny. Zapewniamy sprzęt, instruktorów i przeszkody. Zapytaj o wycenę.',
   image: 'warsztaty'
