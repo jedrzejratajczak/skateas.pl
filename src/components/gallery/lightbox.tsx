@@ -278,7 +278,7 @@ export function Lightbox({
               className="absolute inset-y-0 right-4 my-auto hidden sm:grid lg:right-6"
             />
           </div>
-          <div className="pointer-events-none relative z-10 flex items-center justify-center gap-6 px-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] *:pointer-events-auto sm:hidden">
+          <div className="pointer-events-none relative z-10 flex items-center justify-center gap-6 px-4 pb-[max(2rem,env(safe-area-inset-bottom))] *:pointer-events-auto sm:hidden">
             <StepButton
               direction="prev"
               onClick={() => go(-1)}

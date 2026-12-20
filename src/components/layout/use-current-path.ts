@@ -2,7 +2,9 @@
 
 import { usePathname } from 'next/navigation';
 
+export const normalizePath = (pathname: string) =>
+  pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+
 export function useCurrentPath() {
-  const pathname = usePathname() ?? '/';
-  return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return normalizePath(usePathname() ?? '/');
 }

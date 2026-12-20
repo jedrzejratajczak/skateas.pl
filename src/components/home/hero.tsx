@@ -1,6 +1,6 @@
 import Image from 'next/image';
 
-import { SignupButton } from '@/components/forms/signup';
+import { SignupLink } from '@/components/forms/signup-link';
 import { CircleSticker } from '@/components/ui/circle-sticker';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { CheckIcon, UnderlineScribble } from '@/components/ui/icons';
@@ -41,9 +41,9 @@ export function Hero() {
           data-fx="rise-sm"
           className="flex flex-col gap-3 sm:flex-row sm:flex-wrap"
         >
-          <SignupButton size="lg" arrow className="sm:whitespace-nowrap">
+          <SignupLink size="lg" arrow className="sm:whitespace-nowrap">
             Zapisz dziecko na zajęcia
-          </SignupButton>
+          </SignupLink>
           <WhatsAppButton size="lg" className="sm:whitespace-nowrap" />
         </div>
         <ul data-fx="rise-sm" className="flex flex-col gap-3">

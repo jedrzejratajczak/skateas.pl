@@ -17,7 +17,7 @@ type CommonProps = {
   className?: string;
 };
 
-type LinkProps = CommonProps & { href: string };
+type LinkProps = CommonProps & { href: string; current?: boolean };
 
 type ActionProps = CommonProps & {
   href?: never;
@@ -54,7 +54,10 @@ export function Button(props: LinkProps | ActionProps) {
       }
     : isExternal(props.href)
       ? { href: props.href, target: '_blank', rel: 'noreferrer noopener' }
-      : { href: props.href };
+      : {
+          href: props.href,
+          'aria-current': props.current ? 'page' : undefined
+        };
 
   return (
     <Element

@@ -1,6 +1,7 @@
 'use client';
 
 import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { useCurrentPath } from '@/components/layout/use-current-path';
 import { Button } from '@/components/ui/button';
 import { CloseButton, Dialog } from '@/components/ui/dialog';
 import { FileIcon } from '@/components/ui/icons';
@@ -35,6 +36,12 @@ const describe = (anchor: HTMLAnchorElement): OpenDocument => {
 
 export function PdfViewerProvider({ children }: { children: ReactNode }) {
   const [current, setCurrent] = useState<OpenDocument | null>(null);
+  const pathname = useCurrentPath();
+  const [shownPath, setShownPath] = useState(pathname);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    setCurrent(null);
+  }
   const [loaded, setLoaded] = useState(false);
   const closeButton = useRef<HTMLButtonElement>(null);
   const primaryAction = useRef<HTMLDivElement>(null);

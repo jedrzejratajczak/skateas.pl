@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { SignupButton } from '@/components/forms/signup';
+import { SIGNUP_PATH, SignupLink } from '@/components/forms/signup-link';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { FacebookIcon, InstagramIcon } from '@/components/ui/icons';
 import { isGroup, navigation } from '@/content/navigation';
@@ -73,12 +73,13 @@ export function MobileMenu({
   onNavigate,
   close
 }: MobileMenuProps) {
+  const pathname = useCurrentPath();
   return (
     <div
       id={id}
       inert={!open}
       className={cn(
-        'fixed inset-x-0 top-16 z-40 flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain bg-surface motion-reduce:transition-none lg:hidden',
+        'fixed inset-x-0 top-16 bottom-0 z-40 flex flex-col overflow-y-auto overscroll-contain bg-surface motion-reduce:transition-none lg:hidden',
         instant
           ? 'transition-none'
           : 'transition-[opacity,translate] duration-[300ms] ease-enter',
@@ -125,10 +126,25 @@ export function MobileMenu({
           onNavigate={onNavigate}
         />
       </ul>
-      <div className="mt-auto flex flex-col gap-3 border-t border-line px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-        <div className="grid gap-3" onClickCapture={close}>
-          <SignupButton>Zapisz dziecko</SignupButton>
-          <WhatsAppButton />
+      <div className="mt-auto flex flex-col gap-3 border-t border-line px-5 pt-5 pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <div className="grid gap-3">
+          <div
+            className="grid"
+            onClickCapture={() => {
+              if (pathname === SIGNUP_PATH) {
+                close();
+              } else {
+                onNavigate(SIGNUP_PATH);
+              }
+            }}
+          >
+            <SignupLink current={pathname === SIGNUP_PATH}>
+              Zapisz dziecko
+            </SignupLink>
+          </div>
+          <div className="grid" onClickCapture={close}>
+            <WhatsAppButton />
+          </div>
         </div>
         <ul className="flex justify-center gap-2">
           {socialLinks.map(({ network, label, href }) => {

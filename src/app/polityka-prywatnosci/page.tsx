@@ -96,7 +96,7 @@ export default function PrivacyPolicyPage() {
                 key={section.id}
                 id={section.id}
                 aria-labelledby={`${section.id}-title`}
-                className="flex scroll-mt-24 flex-col gap-4"
+                className="flex flex-col gap-4"
               >
                 <h2
                   id={`${section.id}-title`}

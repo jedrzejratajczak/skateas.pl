@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { SignupButton } from '@/components/forms/signup';
+import { SignupLink } from '@/components/forms/signup-link';
 import { PhoneReveal, WhatsAppButton } from '@/components/ui/contact-actions';
 import {
   ArrowIcon,
@@ -188,9 +188,9 @@ export function TermsSection({
           {text}
         </SectionHeading>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-          <SignupButton kind={kind} variant="ink" size="lg" arrow>
+          <SignupLink kind={kind} variant="ink" size="lg" arrow>
             {signupLabel}
-          </SignupButton>
+          </SignupLink>
           <WhatsAppButton variant="ink-outline" size="lg" />
         </div>
         <PhoneReveal onLight className="self-start" />
