@@ -1,5 +1,5 @@
 export const heroLead =
-  'Twoje dziecko stawia pierwsze kroki na desce albo szlifuje kolejne triki pod okiem certyfikowanego instruktora. Jeździmy na skateparkach we Wrocławiu i w Rawiczu.';
+  'Od pierwszych kroków na desce po kolejne triki pod okiem certyfikowanego instruktora. Prowadzimy zajęcia grupowe dla dzieci oraz indywidualne dla dzieci i dorosłych we Wrocławiu i w Rawiczu.';
 
 export const trustItems = [
   'Zajęcia od 2021 r.',

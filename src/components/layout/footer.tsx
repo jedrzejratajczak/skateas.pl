@@ -71,8 +71,7 @@ export function Footer() {
             </span>
           </Link>
           <p className="max-w-xs text-small text-fg-subtle">
-            Szkoła deskorolki dla dzieci we Wrocławiu i w Rawiczu. Jeździj z
-            nami!
+            Szkoła deskorolki we Wrocławiu i w Rawiczu. Jeździj z nami!
           </p>
           <ul className="-ms-2.5 flex gap-1">
             {socialLinks.map(link => {

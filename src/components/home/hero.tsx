@@ -18,15 +18,15 @@ export function Hero() {
             data-fx="rise"
             className="block text-hero text-fg lg:text-hero-lg"
           >
-            Zajęcia z deskorolki
+            Nauka jazdy
           </span>
           <span
             data-fx="rise"
             className="block ps-6 text-hero text-brand-yellow [--rise-delay:80ms] lg:ps-12 lg:text-hero-lg"
           >
-            dla{' '}
+            na{' '}
             <span className="relative inline-block">
-              dzieci
+              deskorolce
               <UnderlineScribble className="absolute inset-x-0 -bottom-2 h-3 w-full text-fg/85 lg:-bottom-3 lg:h-4" />
             </span>
           </span>
@@ -42,7 +42,7 @@ export function Hero() {
           className="flex flex-col gap-3 sm:flex-row sm:flex-wrap"
         >
           <SignupLink size="lg" arrow className="sm:whitespace-nowrap">
-            Zapisz dziecko na zajęcia
+            Zapisz na zajęcia
           </SignupLink>
           <WhatsAppButton size="lg" className="sm:whitespace-nowrap" />
         </div>

@@ -56,9 +56,9 @@ export function OffersSection() {
   return (
     <Section id={anchors.offers} className="flex flex-col gap-8 lg:gap-10">
       <div className="flex items-end justify-between gap-6">
-        <SectionHeading title="Nauka jazdy" subtitle="na deskorolce">
+        <SectionHeading title="Wybierz" subtitle="swoje zajęcia">
           Zajęcia prowadzimy we Wrocławiu na skateparkach Biskupin i Sołtysowice
-          oraz w Rawiczu. Wybierz formę, która pasuje do Twojego dziecka.
+          oraz w Rawiczu.
         </SectionHeading>
         <SkateboardDoodle className="hidden w-32 shrink-0 -rotate-6 text-fg/85 sm:block lg:w-40" />
       </div>
