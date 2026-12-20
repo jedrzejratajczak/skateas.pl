@@ -5,6 +5,7 @@ import { describe, it } from 'node:test';
 
 import { routes } from '@/content/routes';
 import { site } from '@/content/site';
+import { inlineScriptHashes, pathsForPage } from '@/lib/security-headers';
 
 const OUT = join(import.meta.dirname, '../../out');
 const skip = existsSync(OUT) ? false : 'run pnpm build first';
@@ -117,6 +118,35 @@ describe('built pages', { skip }, () => {
         sitemap.includes(`<loc>${new URL(route.path, site.url).href}</loc>`),
         route.path
       );
+    }
+  });
+
+  it('gives every exported page a hashed policy without inline script allowance', () => {
+    const headers = readFileSync(join(OUT, '_headers'), 'utf8');
+    const policies = new Map(
+      headers
+        .trim()
+        .split('\n\n')
+        .map(rule => {
+          const [path = '', line = ''] = rule.split('\n');
+          return [path, line.replace('  Content-Security-Policy: ', '')];
+        })
+    );
+    for (const route of routes) {
+      const file =
+        route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`;
+      const html = htmlFor(route.path);
+      for (const path of pathsForPage(file)) {
+        const scripts =
+          policies
+            .get(path)
+            ?.split('; ')
+            .find(part => part.startsWith('script-src ')) ?? '';
+        assert.ok(!scripts.includes('unsafe-inline'), path);
+        for (const hash of inlineScriptHashes(html)) {
+          assert.ok(scripts.includes(hash), `${path} ${hash}`);
+        }
+      }
     }
   });
 });
