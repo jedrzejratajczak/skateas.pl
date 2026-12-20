@@ -157,10 +157,7 @@ export default function PricingPage() {
     <>
       <JsonLd data={breadcrumbs('/oferta/cennik', 'Cennik')} />
       <Section className="flex flex-col gap-8 pt-8 lg:gap-12 lg:pt-14">
-        <div
-          data-sticky-anchor
-          className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between"
-        >
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <SectionHeading
             level="h1"
             size="hero"

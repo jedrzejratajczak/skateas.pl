@@ -3,10 +3,11 @@ import Link from 'next/link';
 
 import { site } from '@/content/site';
 
-export function Brand() {
+export function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <Link
       href="/"
+      onClick={onClick}
       className="group/brand flex min-h-11 items-center gap-2.5 text-fg transition-colors duration-[120ms] hover:text-brand-yellow"
     >
       <Image

@@ -10,7 +10,6 @@ export function FinalCta({ kind }: { kind?: LessonKind }) {
   return (
     <div
       data-surface="light"
-      data-sticky-hide=""
       className="relative mt-6 bg-brand-yellow text-ink"
     >
       <TornEdge side="top" className="text-brand-yellow" />

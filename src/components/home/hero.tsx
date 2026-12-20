@@ -38,7 +38,6 @@ export function Hero() {
           {heroLead}
         </p>
         <div
-          data-sticky-anchor
           data-fx="rise-sm"
           className="flex flex-col gap-3 sm:flex-row sm:flex-wrap"
         >

@@ -69,7 +69,7 @@ export function Lightbox({
   onClose: () => void;
 }) {
   const viewer = useRef<HTMLDivElement>(null);
-  const didSwipe = useRef(false);
+  const backdropPress = useRef<{ x: number; y: number } | null>(null);
   const count = photos.length;
   const current = index === null ? null : photos[index];
   const isOpen = index !== null;
@@ -139,7 +139,6 @@ export function Lightbox({
     };
     const onPointerDown = (event: PointerEvent) => {
       swipeStart = event.clientX;
-      didSwipe.current = false;
     };
     const onPointerUp = (event: PointerEvent) => {
       if (swipeStart === null) {
@@ -147,7 +146,6 @@ export function Lightbox({
       }
       const distance = event.clientX - swipeStart;
       swipeStart = null;
-      didSwipe.current = Math.abs(distance) >= TAP_SLOP_PX;
       if (Math.abs(distance) >= SWIPE_PX) {
         onStep(distance < 0 ? 1 : -1);
       }
@@ -181,12 +179,29 @@ export function Lightbox({
             type="button"
             tabIndex={-1}
             aria-hidden="true"
-            onClick={() => {
-              if (didSwipe.current) {
-                didSwipe.current = false;
+            onPointerDown={event => {
+              if (event.button !== 0) {
                 return;
               }
-              onClose();
+              backdropPress.current = { x: event.clientX, y: event.clientY };
+            }}
+            onPointerCancel={() => {
+              backdropPress.current = null;
+            }}
+            onPointerUp={event => {
+              const press = backdropPress.current;
+              backdropPress.current = null;
+              if (
+                press &&
+                Math.hypot(event.clientX - press.x, event.clientY - press.y) <
+                  TAP_SLOP_PX
+              ) {
+                if (event.pointerType === 'mouse') {
+                  onClose();
+                } else {
+                  window.setTimeout(onClose, 0);
+                }
+              }
             }}
             className="absolute inset-0 cursor-zoom-out"
           />
