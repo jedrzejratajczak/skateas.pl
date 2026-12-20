@@ -25,6 +25,17 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   const pathname = useCurrentPath();
+  const [shownPath, setShownPath] = useState(pathname);
+  const [instantClose, setInstantClose] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
+  if (shownPath !== pathname) {
+    setShownPath(pathname);
+    if (open) {
+      setOpen(false);
+      setInstantClose(true);
+    }
+    setPendingHref(null);
+  }
   const active = group.links.some(link => link.href === pathname);
   const timer = useRef(0);
   const openedByHoverAt = useRef(0);
@@ -47,6 +58,7 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
       window.clearTimeout(timer.current);
       timer.current = window.setTimeout(() => {
         openedByHoverAt.current = Date.now();
+        setInstantClose(false);
         setOpen(true);
       }, OPEN_DELAY_MS);
     };
@@ -132,6 +144,7 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
             return;
           }
           openedByHoverAt.current = 0;
+          setInstantClose(false);
           setOpen(current => !current);
         }}
       >
@@ -147,7 +160,10 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
         id={listId}
         inert={!open}
         className={cn(
-          'absolute top-full left-0 z-20 mt-2 flex w-64 flex-col rounded-panel border-2 border-t-4 border-line-strong border-t-brand-yellow bg-surface-soft p-2 shadow-hard-lg transition-[opacity,translate] duration-[220ms] ease-standard before:absolute before:inset-x-0 before:-top-3 before:h-3 motion-reduce:transition-none',
+          'absolute top-full left-0 z-20 mt-2 flex w-64 flex-col rounded-panel border-2 border-t-4 border-line-strong border-t-brand-yellow bg-surface-soft p-2 shadow-hard-lg before:absolute before:inset-x-0 before:-top-3 before:h-3 motion-reduce:transition-none',
+          instantClose
+            ? 'transition-none'
+            : 'transition-[opacity,translate] duration-[220ms] ease-standard',
           open ? 'opacity-100' : 'pointer-events-none -translate-y-1 opacity-0'
         )}
       >
@@ -158,11 +174,20 @@ function MenuGroup({ group }: { group: NavigationGroup }) {
               aria-current={pathname === href ? 'page' : undefined}
               className={cn(
                 'flex min-h-11 items-center rounded-input px-3 text-body font-medium transition-colors duration-[120ms] hover:bg-fg/10 hover:text-brand-yellow',
-                pathname === href ? 'text-brand-yellow' : 'text-fg'
+                pendingHref === href && 'bg-brand-yellow/10',
+                pathname === href || pendingHref === href
+                  ? 'text-brand-yellow'
+                  : 'text-fg'
               )}
               onClick={() => {
                 clearTimer();
-                setOpen(false);
+                if (href === pathname) {
+                  setInstantClose(false);
+                  setPendingHref(null);
+                  setOpen(false);
+                } else {
+                  setPendingHref(href);
+                }
               }}
             >
               {name}

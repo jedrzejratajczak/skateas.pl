@@ -16,10 +16,21 @@ export function Navbar() {
   const pathname = useCurrentPath();
   const [open, setOpen] = useState(false);
   const [shownPath, setShownPath] = useState(pathname);
+  const [instantClose, setInstantClose] = useState(false);
+  const [pendingHref, setPendingHref] = useState<string | null>(null);
   if (shownPath !== pathname) {
     setShownPath(pathname);
-    setOpen(false);
+    if (open) {
+      setOpen(false);
+      setInstantClose(true);
+    }
+    setPendingHref(null);
   }
+  const close = () => {
+    setInstantClose(false);
+    setPendingHref(null);
+    setOpen(false);
+  };
   const toggle = useRef<HTMLButtonElement>(null);
   const menuId = useId();
   const Icon = open ? CloseIcon : MenuIcon;
@@ -31,12 +42,16 @@ export function Navbar() {
     const desktop = window.matchMedia(DESKTOP_QUERY);
     const closeOnDesktop = () => {
       if (desktop.matches) {
+        setInstantClose(false);
+        setPendingHref(null);
         setOpen(false);
       }
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         toggle.current?.focus();
+        setInstantClose(false);
+        setPendingHref(null);
         setOpen(false);
       }
     };
@@ -56,7 +71,7 @@ export function Navbar() {
         className="fixed inset-x-0 top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md [view-transition-name:site-header]"
       >
         <div className="mx-auto flex h-16 w-full max-w-page items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
-          <Brand />
+          <Brand onClick={open && pathname === '/' ? close : undefined} />
           <DesktopMenu />
           <div className="hidden lg:block">
             <SignupButton size="sm">Zapisz dziecko</SignupButton>
@@ -68,7 +83,11 @@ export function Navbar() {
             aria-label={open ? 'Zamknij menu' : 'Otwórz menu'}
             aria-expanded={open}
             aria-controls={menuId}
-            onClick={() => setOpen(current => !current)}
+            onClick={() => {
+              setInstantClose(false);
+              setPendingHref(null);
+              setOpen(current => !current);
+            }}
           >
             <Icon className="size-7" />
           </button>
@@ -94,7 +113,14 @@ export function Navbar() {
           </div>
         )}
       </nav>
-      <MobileMenu id={menuId} open={open} close={() => setOpen(false)} />
+      <MobileMenu
+        id={menuId}
+        open={open}
+        instant={instantClose}
+        pendingHref={pendingHref}
+        onNavigate={setPendingHref}
+        close={close}
+      />
       <div className="h-16" />
     </header>
   );

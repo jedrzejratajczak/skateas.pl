@@ -11,33 +11,52 @@ import { cn } from '@/lib/cn';
 
 import { useCurrentPath } from './use-current-path';
 
-type MobileMenuProps = { id: string; open: boolean; close: () => void };
+type MobileMenuProps = {
+  id: string;
+  open: boolean;
+  instant: boolean;
+  pendingHref: string | null;
+  onNavigate: (href: string) => void;
+  close: () => void;
+};
 
 function MenuLink({
   href,
   name,
   close,
+  pendingHref,
+  onNavigate,
   nested = false
 }: {
   href: string;
   name: string;
   close: () => void;
+  pendingHref: string | null;
+  onNavigate: (href: string) => void;
   nested?: boolean;
 }) {
   const pathname = useCurrentPath();
-  const current = pathname === href;
+  const current = pathname === (href.split('#')[0] || '/');
+  const pending = pendingHref === href;
   return (
     <li>
       <Link
         href={href}
         aria-current={current ? 'page' : undefined}
-        onClick={close}
+        onClick={() => {
+          if (current) {
+            close();
+          } else {
+            onNavigate(href);
+          }
+        }}
         className={cn(
           'flex min-h-12 items-center rounded-input px-3 transition-colors duration-[120ms] hover:bg-fg/10',
+          pending && 'bg-brand-yellow/15',
           nested
             ? 'text-body-lg font-medium'
             : 'font-display text-card tracking-[0.02em]',
-          current ? 'text-brand-yellow' : 'text-fg'
+          current || pending ? 'text-brand-yellow' : 'text-fg'
         )}
       >
         {name}
@@ -46,14 +65,26 @@ function MenuLink({
   );
 }
 
-export function MobileMenu({ id, open, close }: MobileMenuProps) {
+export function MobileMenu({
+  id,
+  open,
+  instant,
+  pendingHref,
+  onNavigate,
+  close
+}: MobileMenuProps) {
   return (
     <div
       id={id}
       inert={!open}
       className={cn(
-        'fixed inset-x-0 top-16 z-40 flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain bg-surface transition-[opacity,translate] duration-[300ms] ease-enter motion-reduce:transition-none lg:hidden',
-        open ? 'opacity-100' : 'pointer-events-none translate-x-4 opacity-0'
+        'fixed inset-x-0 top-16 z-40 flex h-[calc(100dvh-4rem)] flex-col overflow-y-auto overscroll-contain bg-surface motion-reduce:transition-none lg:hidden',
+        instant
+          ? 'transition-none'
+          : 'transition-[opacity,translate] duration-[300ms] ease-enter',
+        open
+          ? 'opacity-100 [view-transition-name:mobile-menu]'
+          : 'pointer-events-none translate-x-4 opacity-0'
       )}
     >
       <ul className="flex flex-col gap-1 px-3 py-4">
@@ -65,15 +96,34 @@ export function MobileMenu({ id, open, close }: MobileMenuProps) {
               </p>
               <ul className="ms-3 flex flex-col border-l-2 border-line ps-2">
                 {item.links.map(link => (
-                  <MenuLink key={link.href} {...link} close={close} nested />
+                  <MenuLink
+                    key={link.href}
+                    {...link}
+                    close={close}
+                    pendingHref={pendingHref}
+                    onNavigate={onNavigate}
+                    nested
+                  />
                 ))}
               </ul>
             </li>
           ) : (
-            <MenuLink key={item.href} {...item} close={close} />
+            <MenuLink
+              key={item.href}
+              {...item}
+              close={close}
+              pendingHref={pendingHref}
+              onNavigate={onNavigate}
+            />
           )
         )}
-        <MenuLink href="/dokumenty" name="Dokumenty" close={close} />
+        <MenuLink
+          href="/dokumenty"
+          name="Dokumenty"
+          close={close}
+          pendingHref={pendingHref}
+          onNavigate={onNavigate}
+        />
       </ul>
       <div className="mt-auto flex flex-col gap-3 border-t border-line px-5 pt-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <div className="grid gap-3" onClickCapture={close}>
