@@ -13,10 +13,10 @@ const picture = (
 ): Picture => ({ src, width, height, alt });
 
 export const heroPhoto = picture(
-  '/home/gallery/gallery6.webp',
-  2000,
-  1333,
-  'Instruktor asekuruje dziecko na rampie'
+  '/home/gallery/gallery3.webp',
+  1204,
+  806,
+  'Wysoki skok na deskorolce na tle lasu'
 );
 
 export const heroSidePhoto = picture(

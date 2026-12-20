@@ -32,9 +32,9 @@ export const offers: Offer[] = [
     key: 'individual',
     title: 'Zajęcia indywidualne',
     href: '/oferta/indywidualne',
-    image: '/home/gallery/gallery10.webp',
-    imageAlt: 'Młodzież z deskorolkami podczas warsztatów w plenerze',
-    imageFocus: '75% 25%',
+    image: '/home/gallery/gallery6.webp',
+    imageAlt: 'Instruktor asekuruje ucznia na deskorolce na rampie',
+    imageFocus: '18% 50%',
     price: '120 zł / 60 min',
     priceNote: '100 zł od osoby przy 2-3 osobach',
     summary:

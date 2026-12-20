@@ -74,7 +74,7 @@ export function Hero() {
                   fill
                   preload
                   sizes="(min-width: 1024px) 460px, (min-width: 640px) 420px, 100vw"
-                  className="object-cover object-[25%_50%]"
+                  className="object-cover object-center"
                 />
               </div>
             </figure>
