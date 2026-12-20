@@ -8,9 +8,9 @@ import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/zapisy',
-  title: 'Zapisy na zajęcia z deskorolki dla dzieci: Wrocław i Rawicz',
+  title: 'Zapisy na zajęcia z deskorolki',
   description:
-    'Formularz zapisu na zajęcia z deskorolki dla dzieci we Wrocławiu i w Rawiczu. Po zgłoszeniu skontaktujemy się i ustalimy termin oraz skatepark.',
+    'Formularz zapisu na zajęcia z deskorolki we Wrocławiu i w Rawiczu. Po zgłoszeniu skontaktujemy się i ustalimy termin oraz skatepark.',
   image: 'home'
 });
 

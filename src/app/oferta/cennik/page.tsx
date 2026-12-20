@@ -24,7 +24,7 @@ import { breadcrumbs } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/cennik',
-  title: 'Cennik zajęć z deskorolki dla dzieci',
+  title: 'Cennik zajęć z deskorolki',
   description:
     'Cennik zajęć z deskorolki we Wrocławiu i w Rawiczu: grupowe 300 zł miesięcznie, indywidualne 120 zł za 60 minut, w 2-3 osoby 100 zł od osoby. Sprzęt w cenie.',
   image: 'home'

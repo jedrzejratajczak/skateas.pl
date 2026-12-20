@@ -11,6 +11,8 @@ export const ogImage = (name: string) => ({
   height: OG_HEIGHT
 });
 
+export const titleTemplate = `%s | ${site.name}`;
+
 export const baseOpenGraph = {
   type: 'website',
   locale: 'pl_PL',
@@ -31,12 +33,19 @@ export function pageMetadata({
   description,
   image = 'home'
 }: PageMetadata): Metadata {
-  const images = [{ ...ogImage(image), alt: title }];
+  const shared = titleTemplate.replace('%s', title);
+  const images = [{ ...ogImage(image), alt: shared }];
   return {
-    title: { absolute: title },
+    title,
     description,
     alternates: { canonical: path },
-    openGraph: { ...baseOpenGraph, title, description, url: path, images },
-    twitter: { card: 'summary_large_image', title, description, images }
+    openGraph: {
+      ...baseOpenGraph,
+      title: shared,
+      description,
+      url: path,
+      images
+    },
+    twitter: { card: 'summary_large_image', title: shared, description, images }
   };
 }

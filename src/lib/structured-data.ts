@@ -24,7 +24,7 @@ export function siteGraph() {
         '@id': ORGANIZATION_ID,
         name: site.name,
         description:
-          'Zajęcia z deskorolki dla dzieci we Wrocławiu i w Rawiczu z certyfikowanym instruktorem deskorolki.',
+          'Szkoła deskorolki we Wrocławiu i w Rawiczu z certyfikowanym instruktorem deskorolki.',
         url: site.url,
         logo: absolute('/home/logo.webp'),
         image: absolute('/og/home.jpg'),

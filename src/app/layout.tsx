@@ -13,7 +13,7 @@ import { SmoothWheel } from '@/components/layout/smooth-wheel';
 import { StructuredData } from '@/components/layout/structured-data';
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
-import { baseOpenGraph, ogImage } from '@/lib/metadata';
+import { baseOpenGraph, ogImage, titleTemplate } from '@/lib/metadata';
 
 const roboto = Roboto({
   subsets: ['latin', 'latin-ext'],
@@ -36,7 +36,7 @@ const caveat = Caveat({
 });
 
 const description =
-  'Zajęcia z deskorolki dla dzieci we Wrocławiu i w Rawiczu z certyfikowanym instruktorem. Grupy 300 zł miesięcznie, lekcje 120 zł. Sprzęt w cenie.';
+  'Szkoła deskorolki we Wrocławiu i w Rawiczu z certyfikowanym instruktorem. Grupy dla dzieci 300 zł miesięcznie, lekcje indywidualne 120 zł. Sprzęt w cenie.';
 
 export const viewport: Viewport = {
   themeColor: '#111214'
@@ -44,19 +44,24 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: 'Zajęcia z deskorolki dla dzieci: Wrocław i Rawicz',
+  title: {
+    default:
+      'Akademia Skateboardingu: nauka jazdy na deskorolce, Wrocław i Rawicz',
+    template: titleTemplate
+  },
   description,
   alternates: { canonical: '/' },
   twitter: { card: 'summary_large_image' },
   openGraph: {
     ...baseOpenGraph,
-    title: 'Zajęcia z deskorolki dla dzieci: Wrocław i Rawicz',
+    title:
+      'Akademia Skateboardingu: nauka jazdy na deskorolce, Wrocław i Rawicz',
     description,
     url: '/',
     images: [
       {
         ...ogImage('home'),
-        alt: 'Zajęcia z deskorolki dla dzieci: Wrocław i Rawicz'
+        alt: 'Akademia Skateboardingu: nauka jazdy na deskorolce, Wrocław i Rawicz'
       }
     ]
   },

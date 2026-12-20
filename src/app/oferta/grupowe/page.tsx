@@ -16,7 +16,7 @@ import { breadcrumbs, service } from '@/lib/structured-data';
 
 export const metadata = pageMetadata({
   path: '/oferta/grupowe',
-  title: 'Zajęcia grupowe z deskorolki dla dzieci: Wrocław i Rawicz',
+  title: 'Zajęcia grupowe z deskorolki dla dzieci',
   description:
     'Grupowe zajęcia z deskorolki dla dzieci we Wrocławiu i w Rawiczu na trzech poziomach. 300 zł miesięcznie, deskorolka, kask i ochraniacze w cenie.',
   image: 'grupowe'

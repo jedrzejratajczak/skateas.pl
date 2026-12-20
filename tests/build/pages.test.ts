@@ -65,6 +65,12 @@ describe('built pages', { skip }, () => {
           html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? '';
         assert.ok(title.length >= 20 && title.length <= 75, title);
         assert.ok(
+          route.path === '/'
+            ? title.startsWith('Akademia Skateboardingu')
+            : title.endsWith(' | Akademia Skateboardingu'),
+          title
+        );
+        assert.ok(
           description.length >= 70 && description.length <= 165,
           `${description.length}: ${description}`
         );
