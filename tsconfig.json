@@ -30,6 +30,7 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "netlify/**/*.mts",
+    "scripts/**/*.ts",
     "tests/**/*.ts",
     "tests/**/*.tsx",
     ".next/types/**/*.ts",
