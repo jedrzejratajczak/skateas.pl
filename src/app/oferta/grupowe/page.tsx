@@ -1,4 +1,4 @@
-import { SignupButton } from '@/components/forms/signup';
+import { SignupLink } from '@/components/forms/signup-link';
 import { JsonLd } from '@/components/layout/structured-data';
 import {
   BenefitList,
@@ -49,9 +49,9 @@ export default function GroupLessonsPage() {
         }}
         actions={
           <>
-            <SignupButton kind="group" size="lg" arrow>
+            <SignupLink kind="group" size="lg" arrow>
               {page.signupLabel}
-            </SignupButton>
+            </SignupLink>
             <WhatsAppButton size="lg" />
           </>
         }

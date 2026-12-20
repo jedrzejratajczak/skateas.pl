@@ -1,18 +1,13 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 
-import { SignupProvider } from '@/components/forms/signup';
 import { Navbar } from '@/components/layout/navbar';
 import { offerLinks } from '@/content/navigation';
 
 import { render, tagWith } from '../../support/render';
 
 describe('Navbar', () => {
-  const html = render(
-    <SignupProvider>
-      <Navbar />
-    </SignupProvider>
-  );
+  const html = render(<Navbar />);
   const navbar = html.slice(
     html.indexOf('<header>'),
     html.indexOf('</header>')
@@ -52,7 +47,10 @@ describe('Navbar', () => {
     }
   });
 
-  it('offers the signup action in the header', () => {
-    assert.match(navbar, /Zapisz dziecko/);
+  it('links the signup page from the header and the mobile menu', () => {
+    assert.equal(
+      [...navbar.matchAll(/href="\/zapisy"[^>]*>Zapisz dziecko/g)].length,
+      2
+    );
   });
 });

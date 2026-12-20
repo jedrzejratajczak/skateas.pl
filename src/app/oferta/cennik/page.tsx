@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { SignupButton } from '@/components/forms/signup';
+import { SignupLink } from '@/components/forms/signup-link';
 import { JsonLd } from '@/components/layout/structured-data';
 import { FinalCta } from '@/components/sections/final-cta';
 import { Button } from '@/components/ui/button';
@@ -120,12 +120,12 @@ function PriceCard({ card, index }: { card: PricingCard; index: number }) {
         </ul>
         <div className="mt-auto flex flex-col gap-3 pt-2">
           {card.action.type === 'signup' ? (
-            <SignupButton
+            <SignupLink
               kind={card.action.kind}
               variant={featured ? 'primary' : 'secondary'}
             >
               {card.action.label}
-            </SignupButton>
+            </SignupLink>
           ) : (
             <Button
               href={card.action.href}

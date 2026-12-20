@@ -15,7 +15,7 @@ export function Section({ children, className, id, labelledBy }: SectionProps) {
       id={id}
       aria-labelledby={labelledBy}
       className={cn(
-        'mx-auto w-full max-w-page scroll-mt-20 px-5 py-14 sm:px-8 lg:px-12 lg:py-22',
+        'mx-auto w-full max-w-page px-5 py-14 sm:px-8 lg:px-12 lg:py-22',
         className
       )}
     >

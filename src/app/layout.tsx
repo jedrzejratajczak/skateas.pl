@@ -5,15 +5,15 @@ import { Barlow_Condensed, Caveat, Roboto } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { PdfViewerProvider } from '@/components/documents/pdf-viewer';
-import { SignupProvider } from '@/components/forms/signup';
 import { Footer } from '@/components/layout/footer';
 import { Navbar } from '@/components/layout/navbar';
 import { PageTransition } from '@/components/layout/page-transition';
+import { SmoothAnchors } from '@/components/layout/smooth-anchors';
 import { SmoothWheel } from '@/components/layout/smooth-wheel';
 import { StructuredData } from '@/components/layout/structured-data';
 import { site } from '@/content/site';
 import { cn } from '@/lib/cn';
-import { baseOpenGraph } from '@/lib/metadata';
+import { baseOpenGraph, ogImage } from '@/lib/metadata';
 
 const roboto = Roboto({
   subsets: ['latin', 'latin-ext'],
@@ -52,7 +52,13 @@ export const metadata: Metadata = {
     ...baseOpenGraph,
     title: 'Zajęcia z deskorolki dla dzieci: Wrocław i Rawicz',
     description,
-    url: '/'
+    url: '/',
+    images: [
+      {
+        ...ogImage('home'),
+        alt: 'Zajęcia z deskorolki dla dzieci: Wrocław i Rawicz'
+      }
+    ]
   },
   icons: {
     icon: [
@@ -138,31 +144,30 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="pl"
-      data-scroll-behavior="smooth"
       className={cn(
         barlowCondensed.variable,
         caveat.variable,
         roboto.variable,
-        'scroll-pt-20 has-[[data-menu-open]]:overflow-hidden has-[dialog[open]]:overflow-hidden motion-safe:scroll-smooth'
+        'scroll-pt-20 has-[[data-menu-open]]:overflow-hidden has-[dialog[open]]:overflow-hidden'
       )}
     >
       <body className="bg-surface font-sans text-fg antialiased">
         <StructuredData />
         <a
           href="#tresc"
+          data-scroll="instant"
           className="sr-only z-50 rounded-full bg-brand-yellow px-5 py-3 font-medium text-ink focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           Przejdź do treści
         </a>
         <PdfViewerProvider>
-          <SignupProvider>
-            <Navbar />
-            <main id="tresc" className="overflow-x-clip">
-              <PageTransition>{children}</PageTransition>
-            </main>
-            <Footer />
-            <SmoothWheel />
-          </SignupProvider>
+          <Navbar />
+          <main id="tresc" className="overflow-x-clip">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <Footer />
+          <SmoothWheel />
+          <SmoothAnchors />
         </PdfViewerProvider>
       </body>
     </html>

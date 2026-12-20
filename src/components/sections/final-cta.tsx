@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import { SignupButton } from '@/components/forms/signup';
+import { SignupLink } from '@/components/forms/signup-link';
 import { WhatsAppButton } from '@/components/ui/contact-actions';
 import { Section } from '@/components/ui/section';
 import { TornEdge } from '@/components/ui/torn-edge';
@@ -41,9 +41,9 @@ export function FinalCta({ kind }: { kind?: LessonKind }) {
           </p>
         </div>
         <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
-          <SignupButton kind={kind} variant="ink" size="lg" arrow>
+          <SignupLink kind={kind} variant="ink" size="lg" arrow>
             Zapisz dziecko
-          </SignupButton>
+          </SignupLink>
           <WhatsAppButton variant="ink-outline" size="lg" />
           <Link
             href="/kontakt"

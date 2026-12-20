@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { SignupButton } from '@/components/forms/signup';
+import { SIGNUP_PATH, SignupLink } from '@/components/forms/signup-link';
 import { CloseIcon, HeaderBoard, MenuIcon } from '@/components/ui/icons';
 
 import { Brand } from './brand';
@@ -74,7 +74,9 @@ export function Navbar() {
           <Brand onClick={open && pathname === '/' ? close : undefined} />
           <DesktopMenu />
           <div className="hidden lg:block">
-            <SignupButton size="sm">Zapisz dziecko</SignupButton>
+            <SignupLink size="sm" current={pathname === SIGNUP_PATH}>
+              Zapisz dziecko
+            </SignupLink>
           </div>
           <button
             ref={toggle}

@@ -248,28 +248,6 @@
     }
   }
 
-  @media (max-width: 47.99rem) {
-    dialog [data-dialog-panel][data-variant="sheet"],
-    dialog[open] [data-dialog-panel][data-variant="sheet"] {
-      transition: translate 320ms var(--ease-standard);
-    }
-
-    dialog:not([open]) [data-dialog-panel][data-variant="sheet"] {
-      opacity: 1;
-      translate: 0 100%;
-      scale: 1;
-    }
-
-    @starting-style {
-      dialog[open] [data-dialog-panel][data-variant="sheet"] {
-        opacity: 1;
-        translate: 0 100%;
-        scale: 1;
-        rotate: 0deg;
-      }
-    }
-  }
-
   ::view-transition-old(mobile-menu) {
     animation: 180ms var(--ease-exit) 150ms both mobile-menu-exit;
   }
@@ -289,6 +267,10 @@
     animation:
       210ms var(--ease-enter) 150ms both page-fade,
       360ms var(--ease-enter) both page-rise;
+  }
+
+  main[data-traverse] {
+    animation: 180ms var(--ease-enter) both page-fade;
   }
 
   ::view-transition-group(.morph) {
